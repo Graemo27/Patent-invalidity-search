@@ -3,7 +3,9 @@ import LandingPage from './unAuth/LandingPage';
 
 function App() {
   return (
-    <LandingPage />
+    <div className="app-container">
+      <LandingPage />
+    </div>
   );
 }
 

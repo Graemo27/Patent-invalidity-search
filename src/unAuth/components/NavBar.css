@@ -1,39 +1,82 @@
+/* Navbar Base */
 .navbar {
-  background-color: #333;
-  padding: 1rem 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  background-color: #ffffff;
+  padding: 20px 64px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Wrapper */
+.navbar-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
   width: 100%;
 }
 
+/* Container */
 .navbar-container {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
 }
 
-.navbar-logo h2 {
-  color: white;
-  margin: 0;
+/* Left Side (Logo) */
+.navbar-logo {
+  display: flex;
+  align-items: center;
 }
 
+.logo-icon {
+  height: 56px; /* your earlier scale */
+  width: auto;
+  object-fit: contain;
+}
+
+/* Right Side (Links + Button) */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Menu */
 .navbar-menu {
   display: flex;
+  align-items: center;
   list-style: none;
+  gap: 32px;
   margin: 0;
   padding: 0;
-  gap: 2rem;
 }
 
 .navbar-menu li a {
-  color: white;
   text-decoration: none;
-  transition: color 0.3s;
+  font-size: 18px;
+  font-weight: 400;
+  color: #111;
+  transition: color 0.2s ease;
 }
 
 .navbar-menu li a:hover {
-  color: #61dafb;
+  color: #555;
 }
 
+/* CTA Button */
+.quote-button {
+  border: 1px solid #111;
+  background: transparent;
+  color: #111;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 12px 32px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.quote-button:hover {
+  background-color: #111;
+  color: #fff;
+}
