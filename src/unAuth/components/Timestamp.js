@@ -1,30 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './Timestamp.css';
 
 function Timestamp() {
-  const [currentTime, setCurrentTime] = useState(new Date());
+  const [youtubeUrl, setYoutubeUrl] = useState('');
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
+  const handleGenerate = () => {
+    // Placeholder functionality - will be implemented later
+    console.log('Generating timestamps for:', youtubeUrl);
+  };
 
   return (
     <div className="timestamp">
       <div className="timestamp-container">
-        <div className="time-display">
-          {currentTime.toLocaleTimeString()}
-        </div>
-        <div className="date-display">
-          {currentTime.toLocaleDateString('en-US', { 
-            weekday: 'long', 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-          })}
+        <h2 className="timestamp-title">Generate Timestamps with Bump-1.0</h2>
+        <p className="timestamp-subtitle">Enter a YouTube video URL to get AI-powered timestamps and insights</p>
+        <div className="timestamp-input-wrapper">
+          <input 
+            type="text" 
+            className="timestamp-input"
+            placeholder="https://www.youtube.com/watch?v=..."
+            value={youtubeUrl}
+            onChange={(e) => setYoutubeUrl(e.target.value)}
+          />
+          <button className="generate-button" onClick={handleGenerate}>
+            Generate
+          </button>
         </div>
       </div>
     </div>

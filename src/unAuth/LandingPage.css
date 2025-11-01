@@ -17,6 +17,13 @@
   animation: fadeIn 0.8s ease-in;
 }
 
+.section-divider {
+  height: 1px;
+  width: 100%;
+  border-top: 2px dotted #666;
+  margin: 2rem 0;
+}
+
 .landing-title {
   font-size: 4.5rem;
   font-weight: 700;

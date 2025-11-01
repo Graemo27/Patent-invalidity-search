@@ -9,8 +9,9 @@ function LandingPage() {
   return (
     <div className="landing-page">
       <NavBar />
-      <Bumpups />
       <Timestamp />
+      <div className="section-divider" />
+      <Bumpups />
       <Footer />
     </div>
   );

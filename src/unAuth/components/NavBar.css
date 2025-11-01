@@ -1,10 +1,10 @@
 /* Navbar Base */
 .navbar {
   width: 100%;
-  background-color: #ffffff;
+  background-color: #1a1a1a;
   padding: 20px 64px;
   box-sizing: border-box;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   font-family: 'Inter', sans-serif;
 }
 
@@ -34,49 +34,28 @@
   object-fit: contain;
 }
 
-/* Right Side (Links + Button) */
+/* Right Side (Button) */
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 48px;
-}
-
-/* Menu */
-.navbar-menu {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  gap: 32px;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar-menu li a {
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 400;
-  color: #111;
-  transition: color 0.2s ease;
-}
-
-.navbar-menu li a:hover {
-  color: #555;
 }
 
 /* CTA Button */
-.quote-button {
-  border: 1px solid #111;
+.ai-chatbot-button {
+  border: 2px solid #667eea;
   background: transparent;
-  color: #111;
+  color: #667eea;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 12px 32px;
-  border-radius: 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.quote-button:hover {
-  background-color: #111;
+.ai-chatbot-button:hover {
+  background-color: #667eea;
   color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }

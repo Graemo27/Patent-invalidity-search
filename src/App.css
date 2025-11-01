@@ -10,8 +10,9 @@ body {
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #191A23;
+  color: white;
   line-height: 1.5;
+  background-color: #0f0f0f;
 }
 
 /* App Container */
@@ -21,7 +22,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-center;
-  background-color: #ffffff;
+  background-color: #0f0f0f;
 }
 
 /* Content Wrapper with Max Width */
