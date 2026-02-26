@@ -1,41 +1,5 @@
-/* Global Font Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: white;
-  line-height: 1.5;
-  background-color: #0f0f0f;
-}
-
-/* App Container */
+/* App-level styles (minimal; page has its own CSS) */
 .app-container {
   min-height: 100vh;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-center;
-  background-color: #0f0f0f;
-}
-
-/* Content Wrapper with Max Width */
-.app-content {
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 64px;
-  box-sizing: border-box;
-}
-
-/* Responsive padding */
-@media (max-width: 768px) {
-  .app-content {
-    padding: 0 24px;
-  }
 }
