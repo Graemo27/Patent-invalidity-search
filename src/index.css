@@ -4,6 +4,8 @@
 @import './styles/semantic-tokens.css';
 /* 3. Sizing tokens */
 @import './styles/sizing-tokens.css';
+/* 4. Typography tokens */
+@import './styles/typography-tokens.css';
 
 body {
   margin: 0;

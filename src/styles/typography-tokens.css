@@ -1,0 +1,151 @@
+/**
+ * Typography tokens — System Foundations
+ * Token format: --[category]-[scale]-[property]
+ *
+ * Label exception: two weight variants (semibold, medium) exist at every scale.
+ * Family, font-size, and line-height are shared per scale.
+ * Weight is split: --label-[scale]-semibold-weight / --label-[scale]-medium-weight
+ */
+
+:root {
+
+  /* ========== FONT FAMILIES ========== */
+  --font-family-lumen-sans: 'Lumen Sans', sans-serif;
+  --font-family-system-ui:  system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ========== FONT WEIGHTS ========== */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+
+  /* ========== DISPLAY ========== */
+
+  /* Display Large */
+  --display-large-family:      var(--font-family-lumen-sans);
+  --display-large-weight:      var(--font-weight-semibold);
+  --display-large-font-size:   3.25rem;   /* 52px */
+  --display-large-line-height: 4rem;      /* 64px */
+
+  /* Display Medium */
+  --display-medium-family:      var(--font-family-lumen-sans);
+  --display-medium-weight:      var(--font-weight-semibold);
+  --display-medium-font-size:   2.75rem;  /* 44px */
+  --display-medium-line-height: 3.375rem; /* 54px */
+
+  /* Display Small */
+  --display-small-family:      var(--font-family-lumen-sans);
+  --display-small-weight:      var(--font-weight-semibold);
+  --display-small-font-size:   2.25rem;  /* 36px */
+  --display-small-line-height: 2.75rem;  /* 44px */
+
+  /* ========== HEADING ========== */
+
+  /* Heading Large */
+  --heading-large-family:      var(--font-family-lumen-sans);
+  --heading-large-weight:      var(--font-weight-semibold);
+  --heading-large-font-size:   2rem;     /* 32px */
+  --heading-large-line-height: 2.5rem;   /* 40px */
+
+  /* Heading Medium */
+  --heading-medium-family:      var(--font-family-lumen-sans);
+  --heading-medium-weight:      var(--font-weight-semibold);
+  --heading-medium-font-size:   1.75rem; /* 28px */
+  --heading-medium-line-height: 2.25rem; /* 36px */
+
+  /* Heading Small */
+  --heading-small-family:      var(--font-family-lumen-sans);
+  --heading-small-weight:      var(--font-weight-semibold);
+  --heading-small-font-size:   1.5rem;  /* 24px */
+  --heading-small-line-height: 2rem;    /* 32px */
+
+  /* Heading X-Small */
+  --heading-xsmall-family:      var(--font-family-lumen-sans);
+  --heading-xsmall-weight:      var(--font-weight-semibold);
+  --heading-xsmall-font-size:   1.25rem; /* 20px */
+  --heading-xsmall-line-height: 1.75rem; /* 28px */
+
+  /* ========== LABEL ========== */
+  /* Family, font-size, and line-height are shared per scale.
+     Weight is split into semibold and medium variants.          */
+
+  /* Label Large */
+  --label-large-family:           var(--font-family-system-ui);
+  --label-large-font-size:        1.125rem; /* 18px */
+  --label-large-line-height:      1.5rem;   /* 24px */
+  --label-large-semibold-weight:  var(--font-weight-semibold);
+  --label-large-medium-weight:    var(--font-weight-medium);
+
+  /* Label Medium */
+  --label-medium-family:          var(--font-family-system-ui);
+  --label-medium-font-size:       1rem;     /* 16px */
+  --label-medium-line-height:     1.25rem;  /* 20px */
+  --label-medium-semibold-weight: var(--font-weight-semibold);
+  --label-medium-medium-weight:   var(--font-weight-medium);
+
+  /* Label Small */
+  --label-small-family:           var(--font-family-system-ui);
+  --label-small-font-size:        0.875rem; /* 14px */
+  --label-small-line-height:      1.25rem;  /* 20px */
+  --label-small-semibold-weight:  var(--font-weight-semibold);
+  --label-small-medium-weight:    var(--font-weight-medium);
+
+  /* Label X-Small */
+  --label-xsmall-family:          var(--font-family-system-ui);
+  --label-xsmall-font-size:       0.75rem;  /* 12px */
+  --label-xsmall-line-height:     1rem;     /* 16px */
+  --label-xsmall-semibold-weight: var(--font-weight-semibold);
+  --label-xsmall-medium-weight:   var(--font-weight-medium);
+
+  /* ========== BODY ========== */
+
+  /* Body Large */
+  --body-large-family:      var(--font-family-system-ui);
+  --body-large-weight:      var(--font-weight-regular);
+  --body-large-font-size:   1.125rem; /* 18px */
+  --body-large-line-height: 1.75rem;  /* 28px */
+
+  /* Body Medium */
+  --body-medium-family:      var(--font-family-system-ui);
+  --body-medium-weight:      var(--font-weight-regular);
+  --body-medium-font-size:   1rem;    /* 16px */
+  --body-medium-line-height: 1.5rem;  /* 24px */
+
+  /* Body Small */
+  --body-small-family:      var(--font-family-system-ui);
+  --body-small-weight:      var(--font-weight-regular);
+  --body-small-font-size:   0.875rem; /* 14px */
+  --body-small-line-height: 1.25rem;  /* 20px */
+
+  /* Body X-Small */
+  --body-xsmall-family:      var(--font-family-system-ui);
+  --body-xsmall-weight:      var(--font-weight-regular);
+  --body-xsmall-font-size:   0.75rem; /* 12px */
+  --body-xsmall-line-height: 1rem;    /* 16px */
+
+  /* ========== PARAGRAPH ========== */
+
+  /* Paragraph Large */
+  --paragraph-large-family:      var(--font-family-system-ui);
+  --paragraph-large-weight:      var(--font-weight-regular);
+  --paragraph-large-font-size:   1.125rem; /* 18px */
+  --paragraph-large-line-height: 2rem;     /* 32px */
+
+  /* Paragraph Medium */
+  --paragraph-medium-family:      var(--font-family-system-ui);
+  --paragraph-medium-weight:      var(--font-weight-regular);
+  --paragraph-medium-font-size:   1rem;    /* 16px */
+  --paragraph-medium-line-height: 1.75rem; /* 28px */
+
+  /* Paragraph Small */
+  --paragraph-small-family:      var(--font-family-system-ui);
+  --paragraph-small-weight:      var(--font-weight-regular);
+  --paragraph-small-font-size:   0.875rem; /* 14px */
+  --paragraph-small-line-height: 1.5rem;   /* 24px */
+
+  /* Paragraph X-Small */
+  --paragraph-xsmall-family:      var(--font-family-system-ui);
+  --paragraph-xsmall-weight:      var(--font-weight-regular);
+  --paragraph-xsmall-font-size:   0.75rem; /* 12px */
+  --paragraph-xsmall-line-height: 1.25rem; /* 20px */
+
+}
