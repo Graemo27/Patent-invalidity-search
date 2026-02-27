@@ -1,6 +1,7 @@
 import React from 'react';
 import './Topbar.css';
 import Logo from '../assets/Logo.svg';
+import Button from './Button';
 
 export default function Topbar(): React.ReactElement {
   return (
@@ -10,8 +11,17 @@ export default function Topbar(): React.ReactElement {
           <img src={Logo} alt="Logo" className="topbar-logo-icon" />
         </a>
         <div className="topbar-actions">
-          <a href="#pricing" className="topbar-link">Pricing</a>
-          <button type="button" className="topbar-cta">Try our APIs</button>
+          <Button
+            tone="contrast"
+            variant="ghost"
+            size="sm"
+            onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Pricing
+          </Button>
+          <Button tone="contrast" variant="solid" size="sm">
+            Try our APIs
+          </Button>
         </div>
       </div>
     </header>

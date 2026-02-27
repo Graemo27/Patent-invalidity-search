@@ -1,7 +1,1759 @@
 {
   "schemaVersion": 1,
-  "lastModified": "2026-02-26T01:25:15.294Z",
+  "lastModified": "2026-02-27T00:33:03.421Z",
   "collections": [
+    {
+      "id": "VariableCollectionId:14591:81602",
+      "name": "*WIP* Sizing",
+      "key": "06ee4ea22f6c184848ffcb313a52bad47e9084c8",
+      "hiddenFromPublishing": false,
+      "defaultModeId": "14591:1",
+      "modes": [
+        {
+          "name": "Mode 1",
+          "modeId": "14591:1"
+        }
+      ],
+      "remote": false,
+      "variableIds": [
+        "VariableID:14601:82073",
+        "VariableID:17409:43101",
+        "VariableID:17409:43102",
+        "VariableID:14601:82074",
+        "VariableID:14601:82070",
+        "VariableID:14601:82061",
+        "VariableID:14601:82063",
+        "VariableID:14601:82069",
+        "VariableID:14601:82054",
+        "VariableID:14601:82072",
+        "VariableID:14601:82067",
+        "VariableID:17409:43103",
+        "VariableID:14601:82052",
+        "VariableID:14601:82051",
+        "VariableID:14601:82057",
+        "VariableID:17409:43104",
+        "VariableID:14601:82064",
+        "VariableID:14601:82068",
+        "VariableID:17409:43105",
+        "VariableID:17409:43106",
+        "VariableID:14601:82062",
+        "VariableID:17409:43107",
+        "VariableID:17409:43108",
+        "VariableID:17409:43109",
+        "VariableID:17409:43110",
+        "VariableID:17409:43111",
+        "VariableID:17409:43112",
+        "VariableID:17409:43113",
+        "VariableID:17409:43114",
+        "VariableID:17409:43115",
+        "VariableID:17409:43116",
+        "VariableID:17409:43117",
+        "VariableID:17409:43118",
+        "VariableID:17409:43119",
+        "VariableID:17409:43120",
+        "VariableID:17409:43121",
+        "VariableID:17409:43122",
+        "VariableID:17409:43123",
+        "VariableID:17409:43124",
+        "VariableID:17409:43126",
+        "VariableID:14591:81603",
+        "VariableID:14591:81824",
+        "VariableID:14591:81825",
+        "VariableID:14591:81826",
+        "VariableID:14591:81827",
+        "VariableID:14591:81828",
+        "VariableID:14591:81829",
+        "VariableID:14591:81830",
+        "VariableID:14591:81831",
+        "VariableID:14591:81832",
+        "VariableID:14591:81833",
+        "VariableID:16988:58247",
+        "VariableID:17409:43100",
+        "VariableID:14591:81834",
+        "VariableID:17409:43211",
+        "VariableID:17409:43212",
+        "VariableID:17409:43213",
+        "VariableID:17409:43214",
+        "VariableID:17409:43215",
+        "VariableID:17409:43216",
+        "VariableID:17409:43127",
+        "VariableID:17409:43128",
+        "VariableID:17409:43129",
+        "VariableID:17409:43130",
+        "VariableID:17409:43131",
+        "VariableID:17409:43132",
+        "VariableID:17409:43133",
+        "VariableID:17409:43134",
+        "VariableID:17409:43135",
+        "VariableID:17409:43136",
+        "VariableID:17409:43137",
+        "VariableID:17409:43138",
+        "VariableID:17409:43139",
+        "VariableID:17409:43140",
+        "VariableID:17409:43141",
+        "VariableID:17409:43142",
+        "VariableID:17409:43143",
+        "VariableID:17409:43144",
+        "VariableID:17409:43145",
+        "VariableID:17409:43146",
+        "VariableID:17409:43147",
+        "VariableID:17409:43148",
+        "VariableID:17409:43149",
+        "VariableID:14871:87696",
+        "VariableID:14601:82060",
+        "VariableID:14601:82071",
+        "VariableID:14601:82076",
+        "VariableID:14601:82077",
+        "VariableID:14601:82058",
+        "VariableID:14601:82078",
+        "VariableID:14601:82066",
+        "VariableID:14871:87697",
+        "VariableID:14601:82056",
+        "VariableID:14601:82065",
+        "VariableID:14871:87698",
+        "VariableID:14604:82144",
+        "VariableID:14601:82059",
+        "VariableID:14604:82145",
+        "VariableID:14601:82055",
+        "VariableID:14604:82146",
+        "VariableID:14601:82053",
+        "VariableID:14604:82147"
+      ],
+      "variables": [
+        {
+          "id": "VariableID:14601:82073",
+          "name": "Spacing/spacing-0",
+          "description": "",
+          "key": "c4e5261c36e4c83e40cf4c07e28ff23204d81bcc",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 0
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43101",
+          "name": "Width/width-0",
+          "description": "",
+          "key": "b939d898d1e7332f7da683e1673f608c7b39f2c5",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 0
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43102",
+          "name": "Width/width-025",
+          "description": "",
+          "key": "7fd96474fbd441bcf19a120be6097bdc87e6992b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82074",
+          "name": "Spacing/spacing-025",
+          "description": "",
+          "key": "7178e183af85b6885b72a3fda72198c4a8b8dee3",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82070",
+          "name": "Spacing/spacing-050",
+          "description": "",
+          "key": "25fe1879662f109b054476167cea4d74b2d804d3",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82061",
+          "name": "Spacing/spacing-100",
+          "description": "",
+          "key": "c769938ffa891ac5b7e81c87ba3d1b5bc70ea194",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 4
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82063",
+          "name": "Spacing/spacing-150",
+          "description": "",
+          "key": "43f291df62ff5ada89561fb3c2f55950029c383d",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 6
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82069",
+          "name": "Spacing/spacing-200",
+          "description": "",
+          "key": "e369067fe279156fea3dafd5398e7fd310feaff2",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 8
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82054",
+          "name": "Spacing/spacing-250",
+          "description": "",
+          "key": "66958697db3a36de39d588ef4ddffb19bea081b3",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 10
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82072",
+          "name": "Spacing/spacing-300",
+          "description": "",
+          "key": "b0aef54b16ec02c035f8f34004ad2b3367f55b93",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 12
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82067",
+          "name": "Spacing/spacing-350",
+          "description": "",
+          "key": "9449975e892c6192bfb0e1e563777882b905ddd3",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 14
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43103",
+          "name": "Width/width-050",
+          "description": "",
+          "key": "f41b4d5a3b4fe7ffc9afa831ccce4046e3bdc667",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82052",
+          "name": "Spacing/spacing-400",
+          "description": "",
+          "key": "57925b10153bfabe0e9959ea482e558003c742c0",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 16
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82051",
+          "name": "Spacing/spacing-500",
+          "description": "",
+          "key": "3c7044827473c6821ab6eea7ee64e839ef6ccfc8",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 20
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82057",
+          "name": "Spacing/spacing-600",
+          "description": "",
+          "key": "c54b37e9910d34f0bf559aa43cf3fec78380d78b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 24
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43104",
+          "name": "Width/width-100",
+          "description": "",
+          "key": "3e28aa5af3991bab8f4b4c559a01aaa8c02bf821",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 4
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82064",
+          "name": "Spacing/spacing-700",
+          "description": "",
+          "key": "3d95588e80a052641c22bf09684da7a41662e1cd",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 28
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82068",
+          "name": "Spacing/spacing-800",
+          "description": "",
+          "key": "12710f45d3c015e2bb5d68ca6eb88ce75c189928",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 32
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43105",
+          "name": "Width/width-150",
+          "description": "",
+          "key": "acf2e69179ee6d84ec38056b18a169bb29dcb527",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 6
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43106",
+          "name": "Width/width-200",
+          "description": "",
+          "key": "7eedb32a84712206b27d2a99d497d3cce55dbafc",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 8
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82062",
+          "name": "Spacing/spacing-900",
+          "description": "",
+          "key": "2555fa45ffa75b216a9f305a53128be45b04d6bb",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 36
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43107",
+          "name": "Width/width-250",
+          "description": "",
+          "key": "36956437229d19184a4414731fc465fb0c6c71b9",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 10
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43108",
+          "name": "Width/width-300",
+          "description": "",
+          "key": "f1150a503eb75955d3c8d2903ae82f0f05f26efb",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 12
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43109",
+          "name": "Width/width-350",
+          "description": "",
+          "key": "29a7ecf03036367b5ad84745dc761eb63bbc9de7",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 14
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43110",
+          "name": "Width/width-400",
+          "description": "",
+          "key": "e59e6ced05c9c2c620b706ae7ebd61a9780551ae",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 16
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43111",
+          "name": "Width/width-500",
+          "description": "",
+          "key": "816a8d9ac7e79ac6f0aaa745ec2847c75a99b294",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 20
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43112",
+          "name": "Width/width-600",
+          "description": "",
+          "key": "42247bb95e6ae868ebe329f6e66e1c4d840915b5",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 24
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43113",
+          "name": "Width/width-700",
+          "description": "",
+          "key": "c9b7b337749bc37eaaa93679c874b821e6c628b0",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 28
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43114",
+          "name": "Width/width-800",
+          "description": "",
+          "key": "d21352cd6e5d42f7240b8b4445f83fa963442cc0",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 32
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43115",
+          "name": "Width/width-900",
+          "description": "",
+          "key": "781dc2ea0b3e466f63d3083db59983e745b55cf2",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 36
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43116",
+          "name": "Width/width-1000",
+          "description": "",
+          "key": "a1b79e1d05b7adcdf90c028d0c2e21b11a00ea96",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 40
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43117",
+          "name": "Width/width-1100",
+          "description": "",
+          "key": "94d69f639ba9c3b6b6af90211a26aecc61654f39",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 44
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43118",
+          "name": "Width/width-1200",
+          "description": "",
+          "key": "5cb64a7927383ff11c635569e5be2284d05f5641",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 48
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43119",
+          "name": "Width/width-1400",
+          "description": "",
+          "key": "8b28920ea74cf08812fbd4b84fa116476b9e5938",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 56
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43120",
+          "name": "Width/width-1600",
+          "description": "",
+          "key": "40884f92f0e7d01d53a020085447a0c608bbb775",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 64
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43121",
+          "name": "Width/width-2000",
+          "description": "",
+          "key": "66b7e1aff0996dd95af7195fcd9ad341c9b23efc",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 80
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43122",
+          "name": "Width/width-2400",
+          "description": "",
+          "key": "356326c841f6db95ae663e682736a48a2d2937c0",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 96
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43123",
+          "name": "Width/width-2800",
+          "description": "",
+          "key": "f91bee84392a3abbc4e0203db5a75d8229b3713b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 112
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43124",
+          "name": "Width/width-3200",
+          "description": "",
+          "key": "fb15e864cb33c713a56482e6305f47bf6f5abcbd",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 128
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43126",
+          "name": "Height/height-0",
+          "description": "",
+          "key": "8fe4081af962c131b925138e12ee83d5c42fb9ce",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 0
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81603",
+          "name": "Border Radius/border-radius-0",
+          "description": "",
+          "key": "232cf409f785c47942c1e1cf1c45cd2a948a216e",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 0
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81824",
+          "name": "Border Radius/border-radius-050",
+          "description": "",
+          "key": "cef9e5baf3a61fe4361bd7d921b83c154ee33b96",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81825",
+          "name": "Border Radius/border-radius-100",
+          "description": "",
+          "key": "13ad9d0f1da9aa7672b644a496e234b0441a88fb",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 4
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81826",
+          "name": "Border Radius/border-radius-150",
+          "description": "",
+          "key": "6d6b4a1e61345877dddeec3a0a29d4f0be2f268e",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 6
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81827",
+          "name": "Border Radius/border-radius-200",
+          "description": "",
+          "key": "cf6bc41b808324279feca00876b89d465b0b6207",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 8
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81828",
+          "name": "Border Radius/border-radius-250",
+          "description": "",
+          "key": "1df8c941a4efb4f48fdad101c003d0dd9b717eba",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 10
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81829",
+          "name": "Border Radius/border-radius-300",
+          "description": "",
+          "key": "b61f6f5551f4451fb3df7d9bbb565a0963f276b0",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 12
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81830",
+          "name": "Border Radius/border-radius-350",
+          "description": "",
+          "key": "0ea75b82e11673bf323435442e57049d88f83179",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 14
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81831",
+          "name": "Border Radius/border-radius-400",
+          "description": "",
+          "key": "e166e5d5efec8349c7ed212642bb6fbc8a5f99e1",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 16
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81832",
+          "name": "Border Radius/border-radius-500",
+          "description": "",
+          "key": "8ba556e4026107ab4f2b627272acae5e3d48d08b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 20
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81833",
+          "name": "Border Radius/border-radius-600",
+          "description": "",
+          "key": "e4d33e5f319b7dbf933c64041623ae5943df3049",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 24
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:16988:58247",
+          "name": "Border Radius/border-radius-800",
+          "description": "",
+          "key": "9592f098e8e64be28183cfbfa8c7db1e4f91140c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 32
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43100",
+          "name": "Border Radius/border-radius-1000",
+          "description": "",
+          "key": "374dbdb2e3ac0301e7503f7a3b3ad480f70d9779",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 40
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14591:81834",
+          "name": "Border Radius/border-radius-full",
+          "description": "",
+          "key": "91b87790a8301032d3196cbfb155c1a94188cb2c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 9999999
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43211",
+          "name": "Border Width/border-width-0125",
+          "description": "",
+          "key": "624527195dcaceb9306aa493a510f626614d5bf1",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 0.5
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43212",
+          "name": "Border Width/border-width-025",
+          "description": "",
+          "key": "ada6eb75fc2fb27938dc328673bc2d1b5bbcf8f2",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43213",
+          "name": "Border Width/border-width-0375",
+          "description": "",
+          "key": "0f77079369a4c239b4879b907edbb65101ea42a9",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1.5
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43214",
+          "name": "Border Width/border-width-050",
+          "description": "",
+          "key": "bfd4932a8f673a1f9c5af87eb4946afb43773d7e",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43215",
+          "name": "Border Width/border-width-100",
+          "description": "",
+          "key": "a845de55325fe1d0a4986d4a49f72fe13687ee6c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 4
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43216",
+          "name": "Border Width/border-width-150",
+          "description": "",
+          "key": "245efb2eccf1d86a596d82227d0099ffd111f242",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 6
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43127",
+          "name": "Height/height-025",
+          "description": "",
+          "key": "55448f25fba14f45c7a659d329c68844753e31f6",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43128",
+          "name": "Height/height-050",
+          "description": "",
+          "key": "1832d77c7b600da8f982957ec44bbf869ae022b5",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43129",
+          "name": "Height/height-100",
+          "description": "",
+          "key": "a4efd68d2587ff7c9554ffc8242220cdc29dc35f",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 4
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43130",
+          "name": "Height/height-150",
+          "description": "",
+          "key": "d5d2e6a0556879120285d9f970365436357b75f3",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 6
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43131",
+          "name": "Height/height-200",
+          "description": "",
+          "key": "d3db84564997adcee521c727d0a05a1640de929d",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 8
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43132",
+          "name": "Height/height-250",
+          "description": "",
+          "key": "546d7564a94af39a94604afb918e4bf284d3c8a9",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 10
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43133",
+          "name": "Height/height-300",
+          "description": "",
+          "key": "e6eeab430c760f002ad00f5bb3c7a6d4cc8ccab1",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 12
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43134",
+          "name": "Height/height-350",
+          "description": "",
+          "key": "df6845847ffaa22005e3a630b344120c7e77eb79",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 14
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43135",
+          "name": "Height/height-400",
+          "description": "",
+          "key": "ec3b1727475c2b03f305b1a16819704863cd3d5c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 16
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43136",
+          "name": "Height/height-500",
+          "description": "",
+          "key": "2cd1f0dbbedf036e47f8ac4adb2b7515fe200709",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 20
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43137",
+          "name": "Height/height-600",
+          "description": "",
+          "key": "f66e7127101f97ded9405e265b5c13f8fbe48880",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 24
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43138",
+          "name": "Height/height-700",
+          "description": "",
+          "key": "d2a3d0288444c20da83aff2e91d39485543be1d1",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 28
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43139",
+          "name": "Height/height-800",
+          "description": "",
+          "key": "c7da921dad3a58d9357d76f1506702cbc620cee6",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 32
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43140",
+          "name": "Height/height-900",
+          "description": "",
+          "key": "a938a091281b931356fd2470a71c82910210bccb",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 36
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43141",
+          "name": "Height/height-1000",
+          "description": "",
+          "key": "d3d54e83c6b143daddcd1ac4e7f88e56be18cf8a",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 40
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43142",
+          "name": "Height/height-1100",
+          "description": "",
+          "key": "1f006c47e69dc24bcf639b02177972eb0cbf866c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 44
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43143",
+          "name": "Height/height-1200",
+          "description": "",
+          "key": "55376868aea0c7f3d74b52402a729c302b0170cd",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 48
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43144",
+          "name": "Height/height-1400",
+          "description": "",
+          "key": "2b6f30ed7c41dc2c6b5e5fc2c92332bb2c9542fd",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 56
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43145",
+          "name": "Height/height-1600",
+          "description": "",
+          "key": "13b88f428860b8d06722da88acf486cacb323a30",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 64
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43146",
+          "name": "Height/height-2000",
+          "description": "",
+          "key": "160d858d3cdc858780da15891585720a48646c42",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 80
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43147",
+          "name": "Height/height-2400",
+          "description": "",
+          "key": "3d55bcdb9a9b43561c8164d1741d5844f2fbece2",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 96
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43148",
+          "name": "Height/height-2800",
+          "description": "",
+          "key": "20102d507ff338a6c0435a29949bbe973567ff65",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 112
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:17409:43149",
+          "name": "Height/height-3200",
+          "description": "",
+          "key": "c8b31e0d39e5f6bef921fa7f4f30d5c88e873f57",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 128
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14871:87696",
+          "name": "Misc/Icon Size/x-small",
+          "description": "",
+          "key": "c1309bf4a326a7c9124a69f2e0285a8c2118710b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 14
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82060",
+          "name": "Spacing/spacing-1000",
+          "description": "",
+          "key": "fb29b259711453ee6929885d5171e173525f3f45",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 40
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82071",
+          "name": "Spacing/spacing-1200",
+          "description": "",
+          "key": "4702b0ff3258275967be3f1420f9ec186b02726d",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 48
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82076",
+          "name": "Misc/Icon Size/small",
+          "description": "",
+          "key": "26ed76175f0511e2103a4f707278313e2150d340",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 16
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82077",
+          "name": "Misc/Icon Size/medium",
+          "description": "",
+          "key": "dcf5c3236130a45c364df137562f48b48cf4066c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 20
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82058",
+          "name": "Spacing/spacing-1400",
+          "description": "",
+          "key": "9f7674cfe0b94b12e3d7d76eb5c7642535660f68",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 56
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82078",
+          "name": "Misc/Icon Size/large",
+          "description": "",
+          "key": "719db04fea01c900d705dbbdad1cc6b13809a7f7",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 24
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82066",
+          "name": "Spacing/spacing-1600",
+          "description": "",
+          "key": "e2d295ce88d314d91cd4f6248428cd17f65d6c9c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 64
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14871:87697",
+          "name": "Misc/Icon Size/x-large",
+          "description": "",
+          "key": "801187941dfeb4ff3da2211b4974819902e24d18",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 32
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82056",
+          "name": "Spacing/spacing-1800",
+          "description": "",
+          "key": "6230032dc1bc18b7eda4324e633651d6cd02195c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 72
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82065",
+          "name": "Spacing/spacing-2000",
+          "description": "",
+          "key": "2936cbb3a89e30fb365b119a60bbe41155b92088",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 80
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14871:87698",
+          "name": "Misc/Icon Stroke/x-small",
+          "description": "",
+          "key": "1be2c44a1a81a264e415ac5a03fc7963eac61792",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1.05
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14604:82144",
+          "name": "Misc/Icon Stroke/small",
+          "description": "",
+          "key": "dcaa7acce59236779170d7e5d7ea7845a406f37c",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1.2
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82059",
+          "name": "Spacing/spacing-2400",
+          "description": "",
+          "key": "9a8b691264bbd83261df7f3aff7eb0f0be349992",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 96
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14604:82145",
+          "name": "Misc/Icon Stroke/medium",
+          "description": "",
+          "key": "7d93c7f4e46911349f60930460eb51aafb9b7e29",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1.5
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82055",
+          "name": "Spacing/spacing-2800",
+          "description": "",
+          "key": "65d2a2a1acc077dadba630150bd14cef7a4d92c4",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 112
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14604:82146",
+          "name": "Misc/Icon Stroke/large",
+          "description": "",
+          "key": "f49d186c2e521af43c5d2da85028f6bebe5e0e69",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 1.8
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14601:82053",
+          "name": "Spacing/spacing-3200",
+          "description": "",
+          "key": "057151166c55da4a56442bce6d1595daac9bd0e7",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 128
+          },
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        },
+        {
+          "id": "VariableID:14604:82147",
+          "name": "Misc/Icon Stroke/x-large",
+          "description": "",
+          "key": "041410b263d9bc2d1cc7508fe005ef20ee8aa48b",
+          "resolvedType": "FLOAT",
+          "valuesByMode": {
+            "14591:1": 2.4
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:14591:81602"
+        }
+      ]
+    },
     {
       "id": "VariableCollectionId:16661:156456",
       "name": "*WIP* Primitives",
@@ -882,9 +2634,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.05
             }
           },
@@ -903,9 +2655,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.1
             }
           },
@@ -924,9 +2676,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.15
             }
           },
@@ -945,9 +2697,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.2
             }
           },
@@ -966,9 +2718,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.3
             }
           },
@@ -987,9 +2739,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.4
             }
           },
@@ -1008,9 +2760,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.5
             }
           },
@@ -1029,9 +2781,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.6
             }
           },
@@ -1050,9 +2802,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.7
             }
           },
@@ -1071,9 +2823,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.8
             }
           },
@@ -1092,9 +2844,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.9
             }
           },
@@ -1113,9 +2865,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "16661:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
               "a": 0.95
             }
           },
@@ -6487,7 +8239,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156708"
+              "id": "VariableID:16662:156709"
             }
           },
           "scopes": [
@@ -6510,7 +8262,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156709"
+              "id": "VariableID:16662:156710"
             }
           },
           "scopes": [
@@ -6533,7 +8285,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156710"
+              "id": "VariableID:16662:156711"
             }
           },
           "scopes": [
@@ -6556,7 +8308,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156709"
+              "id": "VariableID:16662:156710"
             }
           },
           "scopes": [
@@ -6579,7 +8331,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156710"
+              "id": "VariableID:16662:156711"
             }
           },
           "scopes": [
@@ -6602,7 +8354,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156711"
+              "id": "VariableID:16662:156712"
             }
           },
           "scopes": [
@@ -7294,7 +9046,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156705"
+              "id": "VariableID:16662:156706"
             }
           },
           "scopes": [
@@ -7317,7 +9069,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156706"
+              "id": "VariableID:16662:156707"
             }
           },
           "scopes": [
@@ -7340,7 +9092,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156706"
+              "id": "VariableID:16662:156707"
             }
           },
           "scopes": [
@@ -7363,7 +9115,7 @@
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156707"
+              "id": "VariableID:16662:156708"
             }
           },
           "scopes": [
@@ -7382,11 +9134,11 @@
           "valuesByMode": {
             "16664:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156693"
+              "id": "VariableID:17471:14793"
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16969:54933"
+              "id": "VariableID:16662:156705"
             }
           },
           "scopes": [
@@ -7405,11 +9157,11 @@
           "valuesByMode": {
             "16664:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156694"
+              "id": "VariableID:16662:156693"
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16662:156705"
+              "id": "VariableID:16662:156706"
             }
           },
           "scopes": [
@@ -8210,11 +9962,11 @@
           "valuesByMode": {
             "16664:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16984:57952"
+              "id": "VariableID:16984:57953"
             },
             "16664:3": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16984:57952"
+              "id": "VariableID:16984:57953"
             }
           },
           "scopes": [

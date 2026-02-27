@@ -30,32 +30,7 @@
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: var(--spacing-600);
-}
-
-.topbar-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 0.9375rem;
-}
-
-.topbar-link:hover {
-  text-decoration: underline;
-}
-
-.topbar-cta {
-  padding: var(--spacing-200) var(--spacing-400);
-  border-radius: var(--border-radius-full);
-  background: var(--fill-inverse);
-  color: var(--text-inverted);
-  border: none;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.topbar-cta:hover {
-  background: var(--fill-inverse-hover);
+  gap: var(--spacing-200);
 }
 
 @media (max-width: 640px) {

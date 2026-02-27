@@ -1,0 +1,172 @@
+/**
+ * Button + IconButton — Figma: Tone × Variant
+ * Tone: Brand, Critical, Contrast, Default
+ * Variant: Solid, Outline, Ghost
+ * Sizes and spacing match Figma nodes 1743-1052 (Button), 1820-6485 (IconButton).
+ * Border-radius: full (product override).
+ */
+
+/* ===== Base ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: var(--border-radius-full);
+  border: var(--border-width-025) solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ===== Text Button Sizes (Figma 1743-1052) ===== */
+.btn--lg {
+  height: 50px;
+  padding: 0 var(--spacing-500);
+  font-size: 1rem;
+  line-height: 1.25rem;
+  gap: var(--spacing-200);
+}
+.btn--md {
+  height: 44px;
+  padding: 0 var(--spacing-400);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  gap: var(--spacing-200);
+}
+.btn--sm {
+  height: 38px;
+  padding: 0 var(--spacing-400);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  gap: var(--spacing-200);
+}
+.btn--tiny {
+  height: 32px;
+  padding: 0 var(--spacing-300);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  gap: var(--spacing-150);
+}
+
+/* ===== Icon sizing (text buttons) ===== */
+.btn--lg svg, .btn--lg img { width: var(--height-500); height: var(--height-500); flex-shrink: 0; }
+.btn--md svg, .btn--md img, .btn--sm svg, .btn--sm img, .btn--tiny svg, .btn--tiny img {
+  width: var(--height-400); height: var(--height-400); flex-shrink: 0;
+}
+
+/* ===== Icon-only (Figma 1820-6485) ===== */
+.btn--icon-only { padding: 0; line-height: 0; gap: 0; }
+.btn--icon-only.btn--lg { width: 50px; height: 50px; min-width: 50px; min-height: 50px; }
+.btn--icon-only.btn--md { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+.btn--icon-only.btn--sm { width: 38px; height: 38px; min-width: 38px; min-height: 38px; }
+.btn--icon-only.btn--tiny { width: var(--height-800); height: var(--height-800); min-width: var(--height-800); min-height: var(--height-800); }
+.btn--icon-only.btn--lg svg, .btn--icon-only.btn--lg img { width: var(--height-500); height: var(--height-500); }
+.btn--icon-only.btn--md svg, .btn--icon-only.btn--md img,
+.btn--icon-only.btn--sm svg, .btn--icon-only.btn--sm img,
+.btn--icon-only.btn--tiny svg, .btn--icon-only.btn--tiny img { width: var(--height-400); height: var(--height-400); }
+
+/* ===== Tone × Variant (4 × 3) ===== */
+
+/* --- Brand --- */
+.btn--brand-solid {
+  background: var(--fill-brand);
+  color: var(--text-inverted);
+  border-color: transparent;
+}
+.btn--brand-solid:hover:not(:disabled) { background: var(--fill-brand-hover); }
+.btn--brand-solid:active:not(:disabled) {
+  background: var(--fill-brand-hover);
+  filter: brightness(0.92) saturate(1.1);
+}
+
+/* --- Critical --- */
+.btn--critical-solid {
+  background: var(--fill-red);
+  color: var(--text-inverted);
+  border-color: transparent;
+}
+.btn--critical-solid:hover:not(:disabled) { background: var(--fill-red-hover); }
+.btn--critical-solid:active:not(:disabled) {
+  background: var(--fill-red-hover);
+  filter: brightness(0.92) saturate(1.1);
+}
+
+.btn--critical-outline {
+  background: transparent;
+  color: var(--text-red);
+  border-color: var(--border-1);
+}
+.btn--critical-outline:hover:not(:disabled) {
+  background: var(--fill-transparent-hover);
+  border-color: var(--border-red);
+}
+.btn--critical-outline:active:not(:disabled) {
+  background: var(--fill-transparent-active);
+}
+
+/* --- Contrast --- */
+.btn--contrast-solid {
+  background: var(--fill-inverse);
+  color: var(--text-inverted);
+  border-color: transparent;
+}
+.btn--contrast-solid:hover:not(:disabled) { background: var(--fill-inverse-hover); }
+.btn--contrast-solid:active:not(:disabled) { background: var(--fill-inverse-active); }
+
+.btn--contrast-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-1);
+}
+.btn--contrast-outline:hover:not(:disabled) {
+  background: var(--fill-transparent-hover);
+  border-color: var(--border-1-hover);
+}
+.btn--contrast-outline:active:not(:disabled) {
+  background: var(--fill-transparent-active);
+}
+
+.btn--contrast-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: transparent;
+}
+.btn--contrast-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
+.btn--contrast-ghost:active:not(:disabled) { background: var(--fill-transparent-active); }
+
+/* --- Default --- */
+.btn--default-solid {
+  background: var(--fill-1);
+  color: var(--text-primary);
+  border-color: transparent;
+}
+.btn--default-solid:hover:not(:disabled) { background: var(--fill-1-hover); }
+.btn--default-solid:active:not(:disabled) { background: var(--fill-1-active); }
+
+.btn--default-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-1);
+}
+.btn--default-outline:hover:not(:disabled) {
+  background: var(--fill-transparent-hover);
+  border-color: var(--border-1-hover);
+}
+.btn--default-outline:active:not(:disabled) {
+  background: var(--fill-transparent-active);
+}
+
+.btn--default-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: transparent;
+}
+.btn--default-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
+.btn--default-ghost:active:not(:disabled) { background: var(--fill-transparent-active); }
