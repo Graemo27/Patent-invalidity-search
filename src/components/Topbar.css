@@ -1,0 +1,41 @@
+/* Topbar (header) */
+.topbar {
+  padding: var(--spacing-400) var(--spacing-800);
+}
+
+.topbar-inner {
+  max-width: 1512px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.topbar-logo-icon {
+  height: var(--height-700);
+  width: auto;
+  display: block;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding-left: var(--spacing-400);
+    padding-right: var(--spacing-400);
+  }
+}
