@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
-import './PatentInvaliditySearch.css';
-import Topbar from '../components/Topbar';
-import SearchRow from '../components/SearchRow';
-import Footer from '../components/Footer';
+'use client'
+
+import React, { useState } from 'react'
+import './PatentInvaliditySearch.css'
+import Topbar from '../components/Topbar'
+import SearchRow from '../components/SearchRow'
+import Footer from '../components/Footer'
 
 export default function PatentInvaliditySearch(): React.ReactElement {
-  const [patentInput, setPatentInput] = useState('');
+  const [patentInput, setPatentInput] = useState('')
 
   const handleSearch = (): void => {
-    console.log('Search:', patentInput);
-  };
+    console.log('Search:', patentInput)
+  }
 
   return (
     <div className="patent-page">
@@ -31,5 +33,5 @@ export default function PatentInvaliditySearch(): React.ReactElement {
 
       <Footer />
     </div>
-  );
+  )
 }
