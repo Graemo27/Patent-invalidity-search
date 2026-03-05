@@ -3,15 +3,18 @@
 import React from 'react'
 import './Topbar.css'
 import Button from './Button'
+import ThemeToggle from './ThemeToggle'
+import Logo from './Logo'
 
 export default function Topbar(): React.ReactElement {
   return (
     <header className="topbar">
       <div className="topbar-inner">
         <a href="/" className="topbar-logo">
-          <img src="/Logo.svg" alt="Logo" className="topbar-logo-icon" />
+          <Logo />
         </a>
         <div className="topbar-actions">
+          <ThemeToggle />
           <Button
             tone="contrast"
             variant="ghost"

@@ -6,6 +6,8 @@
 @import './styles/sizing-tokens.css';
 /* 4. Typography tokens */
 @import './styles/typography-tokens.css';
+/* 5. Shadow tokens */
+@import './styles/shadow-tokens.css';
 
 body {
   margin: 0;

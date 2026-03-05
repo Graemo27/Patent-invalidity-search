@@ -13,7 +13,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
+  background-color: var(--page);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
   color: var(--text-primary);
 }
@@ -179,36 +179,36 @@
 
 /* --- Brand --- */
 .btn--brand-solid {
-  background: var(--fill-brand);
-  color: var(--text-inverted);
+  background: var(--fill-brand-solid);
+  color: var(--text-on-fill-solid);
   border-color: transparent;
 }
-.btn--brand-solid:hover:not(:disabled) { background: var(--fill-brand-hover); }
+.btn--brand-solid:hover:not(:disabled) { background: var(--fill-brand-solid-hover); }
 .btn--brand-solid:active:not(:disabled) {
-  background: var(--fill-brand-hover);
+  background: var(--fill-brand-solid-hover);
   filter: brightness(0.92) saturate(1.1);
 }
 
 /* --- Critical --- */
 .btn--critical-solid {
-  background: var(--fill-red);
-  color: var(--text-inverted);
+  background: var(--fill-error-solid);
+  color: var(--text-on-fill-solid);
   border-color: transparent;
 }
-.btn--critical-solid:hover:not(:disabled) { background: var(--fill-red-hover); }
+.btn--critical-solid:hover:not(:disabled) { background: var(--fill-error-solid-hover); }
 .btn--critical-solid:active:not(:disabled) {
-  background: var(--fill-red-hover);
+  background: var(--fill-error-solid-hover);
   filter: brightness(0.92) saturate(1.1);
 }
 
 .btn--critical-outline {
   background: transparent;
-  color: var(--text-red);
-  border-color: var(--border-1);
+  color: var(--text-error);
+  border-color: var(--border-subtle);
 }
 .btn--critical-outline:hover:not(:disabled) {
   background: var(--fill-transparent-hover);
-  border-color: var(--border-red);
+  border-color: var(--border-error-default);
 }
 .btn--critical-outline:active:not(:disabled) {
   background: var(--fill-transparent-active);
@@ -217,7 +217,7 @@
 /* --- Contrast --- */
 .btn--contrast-solid {
   background: var(--fill-inverse);
-  color: var(--text-inverted);
+  color: var(--text-on-fill-inverse);
   border-color: transparent;
 }
 .btn--contrast-solid:hover:not(:disabled) { background: var(--fill-inverse-hover); }
@@ -226,11 +226,11 @@
 .btn--contrast-outline {
   background: transparent;
   color: var(--text-primary);
-  border-color: var(--border-1);
+  border-color: var(--border-subtle);
 }
 .btn--contrast-outline:hover:not(:disabled) {
   background: var(--fill-transparent-hover);
-  border-color: var(--border-1-hover);
+  border-color: var(--border-subtle-hover);
 }
 .btn--contrast-outline:active:not(:disabled) {
   background: var(--fill-transparent-active);
@@ -246,21 +246,21 @@
 
 /* --- Default --- */
 .btn--default-solid {
-  background: var(--fill-1);
+  background: var(--fill-subtle);
   color: var(--text-primary);
   border-color: transparent;
 }
-.btn--default-solid:hover:not(:disabled) { background: var(--fill-1-hover); }
-.btn--default-solid:active:not(:disabled) { background: var(--fill-1-active); }
+.btn--default-solid:hover:not(:disabled) { background: var(--fill-subtle-hover); }
+.btn--default-solid:active:not(:disabled) { background: var(--fill-subtle-active); }
 
 .btn--default-outline {
   background: transparent;
   color: var(--text-primary);
-  border-color: var(--border-1);
+  border-color: var(--border-subtle);
 }
 .btn--default-outline:hover:not(:disabled) {
   background: var(--fill-transparent-hover);
-  border-color: var(--border-1-hover);
+  border-color: var(--border-subtle-hover);
 }
 .btn--default-outline:active:not(:disabled) {
   background: var(--fill-transparent-active);
@@ -274,6 +274,17 @@
 .btn--default-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
 .btn--default-ghost:active:not(:disabled) { background: var(--fill-transparent-active); }
 
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./src/components/ThemeToggle.css ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+.theme-toggle {
+  color: var(--icon-secondary);
+}
+
+.theme-toggle:hover:not(:disabled) {
+  color: var(--icon-primary);
+}
+
 /*!**************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./src/components/SearchRow.css ***!
   \**************************************************************************************************************************************************************************************************************************************************************************/
@@ -286,8 +297,9 @@
   width: 100%;
   border-radius: var(--border-radius-full);
   overflow: hidden;
-  box-shadow: 0 var(--border-width-025) 3px var(--fill-transparent-2);
-  border: var(--border-width-025) solid var(--border-1);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  border: var(--border-width-025) solid var(--border-subtle);
 }
 
 .search-input-wrap {
@@ -295,7 +307,6 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-100);
-  background: var(--surface-1);
 }
 
 .search-input {
@@ -311,7 +322,7 @@
 }
 
 .search-input::placeholder {
-  color: var(--misc-input-text-placeholder);
+  color: var(--text-placeholder);
 }
 
 .search-input:focus {

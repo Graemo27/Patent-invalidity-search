@@ -7,8 +7,9 @@
   width: 100%;
   border-radius: var(--border-radius-full);
   overflow: hidden;
-  box-shadow: 0 var(--border-width-025) 3px var(--fill-transparent-2);
-  border: var(--border-width-025) solid var(--border-1);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  border: var(--border-width-025) solid var(--border-subtle);
 }
 
 .search-input-wrap {
@@ -16,7 +17,6 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-100);
-  background: var(--surface-1);
 }
 
 .search-input {
@@ -32,7 +32,7 @@
 }
 
 .search-input::placeholder {
-  color: var(--misc-input-text-placeholder);
+  color: var(--text-placeholder);
 }
 
 .search-input:focus {

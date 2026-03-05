@@ -1,0 +1,7 @@
+.theme-toggle {
+  color: var(--icon-secondary);
+}
+
+.theme-toggle:hover:not(:disabled) {
+  color: var(--icon-primary);
+}
