@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastModified": "2026-03-05T09:19:55.568Z",
+  "lastModified": "2026-03-05T19:02:29.087Z",
   "collections": [
     {
       "id": "VariableCollectionId:17740:30484",
@@ -184,7 +184,9 @@
         "VariableID:17740:32806",
         "VariableID:17740:32805",
         "VariableID:17740:32818",
+        "VariableID:17792:24046",
         "VariableID:17740:33236",
+        "VariableID:17793:24047",
         "VariableID:17740:33200",
         "VariableID:17740:33211",
         "VariableID:17740:33192",
@@ -542,9 +544,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.098,
-              "g": 0.098,
-              "b": 0.098,
+              "r": 0.1255,
+              "g": 0.1255,
+              "b": 0.1255,
               "a": 1
             }
           },
@@ -563,9 +565,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.1255,
-              "g": 0.1255,
-              "b": 0.1255,
+              "r": 0.1529,
+              "g": 0.1529,
+              "b": 0.1529,
               "a": 1
             }
           },
@@ -584,9 +586,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.1569,
-              "g": 0.1569,
-              "b": 0.1569,
+              "r": 0.1843,
+              "g": 0.1843,
+              "b": 0.1843,
               "a": 1
             }
           },
@@ -605,9 +607,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.1804,
-              "g": 0.1804,
-              "b": 0.1804,
+              "r": 0.2078,
+              "g": 0.2078,
+              "b": 0.2078,
               "a": 1
             }
           },
@@ -626,9 +628,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.2039,
-              "g": 0.2039,
-              "b": 0.2039,
+              "r": 0.2353,
+              "g": 0.2353,
+              "b": 0.2353,
               "a": 1
             }
           },
@@ -647,9 +649,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.2353,
-              "g": 0.2353,
-              "b": 0.2353,
+              "r": 0.2667,
+              "g": 0.2667,
+              "b": 0.2667,
               "a": 1
             }
           },
@@ -668,9 +670,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.2863,
-              "g": 0.2863,
-              "b": 0.2863,
+              "r": 0.3137,
+              "g": 0.3137,
+              "b": 0.3137,
               "a": 1
             }
           },
@@ -689,9 +691,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.3804,
-              "g": 0.3804,
-              "b": 0.3804,
+              "r": 0.4039,
+              "g": 0.4039,
+              "b": 0.4039,
               "a": 1
             }
           },
@@ -710,9 +712,9 @@
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:0": {
-              "r": 0.4353,
-              "g": 0.4353,
-              "b": 0.4353,
+              "r": 0.4549,
+              "g": 0.4549,
+              "b": 0.4549,
               "a": 1
             }
           },
@@ -3811,6 +3813,25 @@
           "variableCollectionId": "VariableCollectionId:17740:30484"
         },
         {
+          "id": "VariableID:17792:24046",
+          "name": "new/solids/misc/outset-light",
+          "description": "",
+          "key": "8407d2198147d4d24782d8aa7494711742fdb124",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32828"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:30484"
+        },
+        {
           "id": "VariableID:17740:33236",
           "name": "new/alphas/black/1",
           "description": "",
@@ -3822,6 +3843,27 @@
               "g": 0.098,
               "b": 0.098,
               "a": 0.05
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:30484"
+        },
+        {
+          "id": "VariableID:17793:24047",
+          "name": "new/solids/misc/outset-dark",
+          "description": "",
+          "key": "f09b625f67490bbc49b23eb7467d42a449efc333",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:0": {
+              "r": 0.098,
+              "g": 0.098,
+              "b": 0.098,
+              "a": 1
             }
           },
           "scopes": [
@@ -6011,6 +6053,7 @@
         "VariableID:17781:24075",
         "VariableID:17781:24076",
         "VariableID:17740:33375",
+        "VariableID:17791:24239",
         "VariableID:17744:24143",
         "VariableID:17744:24144",
         "VariableID:17740:33378",
@@ -6021,10 +6064,19 @@
         "VariableID:17740:33387",
         "VariableID:17740:33379",
         "VariableID:17740:33380",
+        "VariableID:17791:24240",
         "VariableID:17740:33381",
         "VariableID:17740:33383",
+        "VariableID:17791:24241",
         "VariableID:17781:24077",
         "VariableID:17781:24078",
+        "VariableID:17791:24242",
+        "VariableID:17791:24243",
+        "VariableID:17791:24244",
+        "VariableID:17791:24245",
+        "VariableID:17791:24246",
+        "VariableID:17791:24247",
+        "VariableID:17791:24249",
         "VariableID:17781:24079",
         "VariableID:17740:33431",
         "VariableID:17740:33435",
@@ -6054,7 +6106,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -6077,7 +6129,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -6100,7 +6152,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -6123,7 +6175,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32829"
+              "id": "VariableID:17740:32832"
             }
           },
           "scopes": [
@@ -6146,7 +6198,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -6165,11 +6217,11 @@
           "valuesByMode": {
             "17740:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32828"
+              "id": "VariableID:17792:24046"
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32833"
+              "id": "VariableID:17793:24047"
             }
           },
           "scopes": [
@@ -6192,7 +6244,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -6215,7 +6267,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32829"
+              "id": "VariableID:17740:32832"
             }
           },
           "scopes": [
@@ -6353,7 +6405,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -6376,7 +6428,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -6399,7 +6451,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -6468,7 +6520,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32857"
+              "id": "VariableID:17740:32900"
             }
           },
           "scopes": [
@@ -6491,7 +6543,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32810"
+              "id": "VariableID:17740:32857"
             }
           },
           "scopes": [
@@ -6514,7 +6566,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32809"
+              "id": "VariableID:17740:32810"
             }
           },
           "scopes": [
@@ -6537,7 +6589,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16661:156531"
+              "id": "VariableID:17740:32792"
             }
           },
           "scopes": [
@@ -6560,7 +6612,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16661:156532"
+              "id": "VariableID:17740:32791"
             }
           },
           "scopes": [
@@ -6583,7 +6635,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16661:156526"
+              "id": "VariableID:17740:32850"
             }
           },
           "scopes": [
@@ -6606,7 +6658,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16661:156527"
+              "id": "VariableID:17740:32948"
             }
           },
           "scopes": [
@@ -6629,7 +6681,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:16661:156528"
+              "id": "VariableID:17740:32797"
             }
           },
           "scopes": [
@@ -6698,7 +6750,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32941"
+              "id": "VariableID:17740:32929"
             }
           },
           "scopes": [
@@ -6721,7 +6773,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32927"
+              "id": "VariableID:17740:32941"
             }
           },
           "scopes": [
@@ -6744,7 +6796,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32876"
+              "id": "VariableID:17740:32927"
             }
           },
           "scopes": [
@@ -6813,7 +6865,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32875"
+              "id": "VariableID:17740:32839"
             }
           },
           "scopes": [
@@ -6836,7 +6888,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32924"
+              "id": "VariableID:17740:32875"
             }
           },
           "scopes": [
@@ -6859,7 +6911,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32837"
+              "id": "VariableID:17740:32924"
             }
           },
           "scopes": [
@@ -6928,7 +6980,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32861"
+              "id": "VariableID:17740:32830"
             }
           },
           "scopes": [
@@ -6951,7 +7003,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32835"
+              "id": "VariableID:17740:32861"
             }
           },
           "scopes": [
@@ -6974,7 +7026,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32937"
+              "id": "VariableID:17740:32835"
             }
           },
           "scopes": [
@@ -7043,7 +7095,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32940"
+              "id": "VariableID:17740:32897"
             }
           },
           "scopes": [
@@ -7066,7 +7118,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32895"
+              "id": "VariableID:17740:32940"
             }
           },
           "scopes": [
@@ -7089,7 +7141,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32894"
+              "id": "VariableID:17740:32895"
             }
           },
           "scopes": [
@@ -7595,7 +7647,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32829"
+              "id": "VariableID:17740:32832"
             }
           },
           "scopes": [
@@ -7618,7 +7670,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -7641,7 +7693,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -7660,11 +7712,11 @@
           "valuesByMode": {
             "17740:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32828"
+              "id": "VariableID:17792:24046"
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32833"
+              "id": "VariableID:17793:24047"
             }
           },
           "scopes": [
@@ -7986,7 +8038,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32829"
+              "id": "VariableID:17740:32832"
             }
           },
           "scopes": [
@@ -8009,7 +8061,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -8032,7 +8084,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -8055,7 +8107,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -8078,7 +8130,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -8101,7 +8153,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -8124,7 +8176,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32833"
             }
           },
           "scopes": [
@@ -8143,7 +8195,7 @@
           "valuesByMode": {
             "17740:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32828"
+              "id": "VariableID:17740:32849"
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
@@ -8166,11 +8218,11 @@
           "valuesByMode": {
             "17740:1": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32828"
+              "id": "VariableID:17740:32909"
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32832"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -8193,7 +8245,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -8216,7 +8268,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -8239,7 +8291,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -8262,7 +8314,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32880"
+              "id": "VariableID:17740:32832"
             }
           },
           "scopes": [
@@ -8285,7 +8337,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32829"
             }
           },
           "scopes": [
@@ -8308,7 +8360,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -8331,7 +8383,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -8354,7 +8406,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -8377,7 +8429,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -8400,7 +8452,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -8423,7 +8475,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -8446,7 +8498,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32825"
+              "id": "VariableID:17740:32902"
             }
           },
           "scopes": [
@@ -8469,7 +8521,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -8492,7 +8544,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32825"
+              "id": "VariableID:17740:32902"
             }
           },
           "scopes": [
@@ -8584,7 +8636,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32810"
+              "id": "VariableID:17740:32857"
             }
           },
           "scopes": [
@@ -8607,7 +8659,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32809"
+              "id": "VariableID:17740:32810"
             }
           },
           "scopes": [
@@ -8630,7 +8682,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32808"
+              "id": "VariableID:17740:32809"
             }
           },
           "scopes": [
@@ -8653,7 +8705,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32809"
+              "id": "VariableID:17740:32810"
             }
           },
           "scopes": [
@@ -8676,7 +8728,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32808"
+              "id": "VariableID:17740:32809"
             }
           },
           "scopes": [
@@ -8699,7 +8751,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32950"
+              "id": "VariableID:17740:32808"
             }
           },
           "scopes": [
@@ -8722,7 +8774,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32808"
+              "id": "VariableID:17740:32809"
             }
           },
           "scopes": [
@@ -8745,7 +8797,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32797"
+              "id": "VariableID:17740:32948"
             }
           },
           "scopes": [
@@ -8768,7 +8820,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32796"
+              "id": "VariableID:17740:32797"
             }
           },
           "scopes": [
@@ -8791,7 +8843,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32794"
+              "id": "VariableID:17740:32796"
             }
           },
           "scopes": [
@@ -8814,7 +8866,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32796"
+              "id": "VariableID:17740:32797"
             }
           },
           "scopes": [
@@ -8837,7 +8889,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32794"
+              "id": "VariableID:17740:32796"
             }
           },
           "scopes": [
@@ -8860,7 +8912,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32793"
+              "id": "VariableID:17740:32794"
             }
           },
           "scopes": [
@@ -8883,7 +8935,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32794"
+              "id": "VariableID:17740:32796"
             }
           },
           "scopes": [
@@ -8906,7 +8958,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32927"
+              "id": "VariableID:17740:32941"
             }
           },
           "scopes": [
@@ -8929,7 +8981,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32876"
+              "id": "VariableID:17740:32927"
             }
           },
           "scopes": [
@@ -8952,7 +9004,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32952"
+              "id": "VariableID:17740:32876"
             }
           },
           "scopes": [
@@ -8975,7 +9027,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32876"
+              "id": "VariableID:17740:32927"
             }
           },
           "scopes": [
@@ -8998,7 +9050,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32952"
+              "id": "VariableID:17740:32876"
             }
           },
           "scopes": [
@@ -9021,7 +9073,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32917"
+              "id": "VariableID:17740:32952"
             }
           },
           "scopes": [
@@ -9044,7 +9096,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32952"
+              "id": "VariableID:17740:32876"
             }
           },
           "scopes": [
@@ -9067,7 +9119,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32924"
+              "id": "VariableID:17740:32875"
             }
           },
           "scopes": [
@@ -9090,7 +9142,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32837"
+              "id": "VariableID:17740:32924"
             }
           },
           "scopes": [
@@ -9113,7 +9165,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32942"
+              "id": "VariableID:17740:32837"
             }
           },
           "scopes": [
@@ -9136,7 +9188,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32837"
+              "id": "VariableID:17740:32924"
             }
           },
           "scopes": [
@@ -9159,7 +9211,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32942"
+              "id": "VariableID:17740:32837"
             }
           },
           "scopes": [
@@ -9182,7 +9234,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32911"
+              "id": "VariableID:17740:32942"
             }
           },
           "scopes": [
@@ -9205,7 +9257,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32942"
+              "id": "VariableID:17740:32837"
             }
           },
           "scopes": [
@@ -9228,7 +9280,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32835"
+              "id": "VariableID:17740:32861"
             }
           },
           "scopes": [
@@ -9251,7 +9303,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32937"
+              "id": "VariableID:17740:32835"
             }
           },
           "scopes": [
@@ -9274,7 +9326,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32856"
+              "id": "VariableID:17740:32937"
             }
           },
           "scopes": [
@@ -9297,7 +9349,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32937"
+              "id": "VariableID:17740:32835"
             }
           },
           "scopes": [
@@ -9320,7 +9372,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32856"
+              "id": "VariableID:17740:32937"
             }
           },
           "scopes": [
@@ -9343,7 +9395,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32925"
+              "id": "VariableID:17740:32856"
             }
           },
           "scopes": [
@@ -9366,7 +9418,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32856"
+              "id": "VariableID:17740:32937"
             }
           },
           "scopes": [
@@ -9389,7 +9441,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32895"
+              "id": "VariableID:17740:32940"
             }
           },
           "scopes": [
@@ -9412,7 +9464,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32894"
+              "id": "VariableID:17740:32895"
             }
           },
           "scopes": [
@@ -9435,7 +9487,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32871"
+              "id": "VariableID:17740:32894"
             }
           },
           "scopes": [
@@ -9458,7 +9510,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32894"
+              "id": "VariableID:17740:32895"
             }
           },
           "scopes": [
@@ -9481,7 +9533,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32871"
+              "id": "VariableID:17740:32894"
             }
           },
           "scopes": [
@@ -9504,7 +9556,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32888"
+              "id": "VariableID:17740:32871"
             }
           },
           "scopes": [
@@ -9527,7 +9579,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32871"
+              "id": "VariableID:17740:32894"
             }
           },
           "scopes": [
@@ -9642,7 +9694,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -9665,7 +9717,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -9688,7 +9740,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32825"
+              "id": "VariableID:17740:32902"
             }
           },
           "scopes": [
@@ -9711,7 +9763,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -9734,7 +9786,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32825"
+              "id": "VariableID:17740:32902"
             }
           },
           "scopes": [
@@ -9757,7 +9809,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32827"
+              "id": "VariableID:17740:32880"
             }
           },
           "scopes": [
@@ -9780,7 +9832,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32826"
+              "id": "VariableID:17740:32827"
             }
           },
           "scopes": [
@@ -9803,7 +9855,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32902"
+              "id": "VariableID:17740:32826"
             }
           },
           "scopes": [
@@ -9818,6 +9870,29 @@
           "name": "text/text-primary",
           "description": "",
           "key": "24441976722358b000e099cdd35b65bcd16d4abd",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32898"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32936"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24239",
+          "name": "icon/icon-primary",
+          "description": "",
+          "key": "f472317cd0117cefb2eabc01754da0fb052dd87a",
           "resolvedType": "COLOR",
           "valuesByMode": {
             "17740:1": {
@@ -9872,7 +9947,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32823"
+              "id": "VariableID:17740:32824"
             }
           },
           "scopes": [
@@ -9895,7 +9970,7 @@
             },
             "17740:2": {
               "type": "VARIABLE_ALIAS",
-              "id": "VariableID:17740:32889"
+              "id": "VariableID:17740:32825"
             }
           },
           "scopes": [
@@ -10067,6 +10142,29 @@
           "variableCollectionId": "VariableCollectionId:17740:33242"
         },
         {
+          "id": "VariableID:17791:24240",
+          "name": "icon/icon-secondary",
+          "description": "",
+          "key": "8467574692fbb33096696b0b2228a6115dc3e50e",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32843"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32823"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
           "id": "VariableID:17740:33381",
           "name": "text/text-on-fill-brand-subtle",
           "description": "",
@@ -10113,6 +10211,29 @@
           "variableCollectionId": "VariableCollectionId:17740:33242"
         },
         {
+          "id": "VariableID:17791:24241",
+          "name": "icon/icon-tertiary",
+          "description": "",
+          "key": "b7bb5f8ff025d9ce6a789f36292938d5d03f07e8",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32854"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32824"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
           "id": "VariableID:17781:24077",
           "name": "text/text-on-fill-error-subtle",
           "description": "",
@@ -10149,6 +10270,167 @@
             "17740:2": {
               "type": "VARIABLE_ALIAS",
               "id": "VariableID:17740:32896"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24242",
+          "name": "icon/icon-disabled",
+          "description": "",
+          "key": "72f28cd6dcc03b312dcf964eac4b026f4c3b0409",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32873"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32825"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24243",
+          "name": "icon/icon-brand",
+          "description": "",
+          "key": "4690c65a29f28fcc89e6ce67ca99c76007473f9e",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32813"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32805"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24244",
+          "name": "icon/icon-error",
+          "description": "",
+          "key": "f09090fd904fb170032f8a303021656f56a12f47",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32855"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32881"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24245",
+          "name": "icon/icon-warning",
+          "description": "",
+          "key": "fc2bbe7f3f2958461043674e29abd8cce59c02b1",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32943"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32896"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24246",
+          "name": "icon/icon-success",
+          "description": "",
+          "key": "9c5946543fd41bf419aea52e44521ee236eb7c09",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32913"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32949"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24247",
+          "name": "icon/icon-on-fill-inverse",
+          "description": "",
+          "key": "4ec8b7f9482026b6c883c0cb762ae2a6c9c37caa",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32930"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32833"
+            }
+          },
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "hiddenFromPublishing": false,
+          "codeSyntax": {},
+          "variableCollectionId": "VariableCollectionId:17740:33242"
+        },
+        {
+          "id": "VariableID:17791:24249",
+          "name": "icon/icon-on-fill-inverse 2",
+          "description": "",
+          "key": "a44b065cb12a722045e0196b8d7159593c973292",
+          "resolvedType": "COLOR",
+          "valuesByMode": {
+            "17740:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32930"
+            },
+            "17740:2": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:17740:32936"
             }
           },
           "scopes": [
