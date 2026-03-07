@@ -1,0 +1,213 @@
+import asyncio
+import json
+import os
+import uuid
+
+from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse, Response
+
+from backend.config import validate_env, UPLOAD_DIR
+from backend.patent_parser import parse_patent
+from backend.search_strategy import generate_search_strategy
+from backend.prior_art_search import execute_search, ydc_research
+from backend.synthesis import synthesize_report
+from backend.deliverables import generate_csv, generate_xlsx
+
+validate_env()
+
+app = FastAPI(title="Patent Invalidity Search API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# In-memory store for active sessions
+sessions: dict[str, dict] = {}
+
+
+@app.post("/api/upload")
+async def upload_patent(file: UploadFile = File(...)):
+    if not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(400, "Only PDF files are accepted")
+
+    session_id = str(uuid.uuid4())
+    file_path = os.path.join(UPLOAD_DIR, f"{session_id}.pdf")
+
+    content = await file.read()
+    with open(file_path, "wb") as f:
+        f.write(content)
+
+    sessions[session_id] = {
+        "file_path": file_path,
+        "filename": file.filename,
+        "status": "uploaded",
+    }
+
+    return {"session_id": session_id, "filename": file.filename}
+
+
+@app.post("/api/analyze/{session_id}")
+async def analyze_patent(session_id: str):
+    session = sessions.get(session_id)
+    if not session:
+        raise HTTPException(404, "Session not found")
+
+    patent_data = parse_patent(session["file_path"])
+    session["patent_data"] = patent_data
+    session["status"] = "analyzed"
+
+    return {
+        "metadata": patent_data["metadata"],
+        "claims": patent_data["claims"],
+    }
+
+
+from pydantic import BaseModel
+
+
+class SearchRequest(BaseModel):
+    selected_claims: list[int]
+    context: str = ""
+
+
+@app.post("/api/search/{session_id}")
+async def run_search(session_id: str, body: SearchRequest):
+    """Start search - returns SSE stream of progress updates."""
+    selected_claims = body.selected_claims
+    context = body.context
+    session = sessions.get(session_id)
+    if not session or "patent_data" not in session:
+        raise HTTPException(404, "Session not found or patent not analyzed")
+
+    patent_data = session["patent_data"]
+    all_claims = patent_data["claims"]
+    chosen_claims = [c for c in all_claims if c["number"] in selected_claims]
+
+    if not chosen_claims:
+        raise HTTPException(400, "No valid claims selected")
+
+    session["selected_claims"] = chosen_claims
+    session["status"] = "searching"
+
+    async def event_stream():
+        try:
+            # Step 1: Domain research via YDC
+            yield _sse("step", {"step": "analyzing", "message": "Analyzing patent...", "elapsed": 0})
+
+            import httpx
+
+            domain_context = ""
+            async with httpx.AsyncClient() as client:
+                try:
+                    from backend.prior_art_search import ydc_research as _ydc_research
+                    res = await _ydc_research(
+                        client,
+                        f"Prior art and technical background for {patent_data['metadata'].get('title', '')}: {patent_data['metadata'].get('abstract', '')[:500]}",
+                    )
+                    domain_context = json.dumps(res, default=str)[:5000]
+                except Exception:
+                    domain_context = patent_data["metadata"].get("abstract", "")
+
+            yield _sse("step", {"step": "thinking", "message": "Determining search strategy...", "elapsed": 4})
+
+            # Step 2: Generate search strategy
+            strategy = await generate_search_strategy(patent_data, chosen_claims, domain_context)
+            session["strategy"] = strategy
+
+            yield _sse("step", {"step": "searching", "message": "Searching for prior art...", "elapsed": 7})
+
+            # Step 3: Execute searches
+            async def progress_cb(step, message):
+                pass  # SSE already sent above; real-time sub-updates would need a queue
+
+            search_results = await execute_search(strategy, progress_cb)
+            session["search_results"] = search_results
+
+            total_results = sum(len(v) for v in search_results.values())
+            yield _sse("step", {
+                "step": "analyzing_results",
+                "message": f"Analyzing {total_results} result sets...",
+                "result_count": total_results,
+                "elapsed": 16,
+            })
+
+            # Step 4: Synthesis
+            yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates...", "elapsed": 19})
+
+            report = await synthesize_report(patent_data, chosen_claims, search_results, strategy)
+            session["report"] = report
+
+            yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding...", "elapsed": 22})
+
+            # Step 5: Generate deliverables
+            csv_data = generate_csv(report)
+            xlsx_data = generate_xlsx(report)
+            session["csv_data"] = csv_data
+            session["xlsx_data"] = xlsx_data
+            session["status"] = "complete"
+
+            yield _sse("complete", {
+                "report": report,
+                "strategy": strategy,
+            })
+
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            yield _sse("error", {"message": str(e)})
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@app.get("/api/download/{session_id}/csv")
+async def download_csv(session_id: str):
+    session = sessions.get(session_id)
+    if not session or "csv_data" not in session:
+        raise HTTPException(404, "Report not ready")
+
+    patent_num = session.get("patent_data", {}).get("metadata", {}).get("patent_number", "patent")
+    filename = f"Invalidity_Report_{patent_num.replace(' ', '_')}.csv"
+
+    return Response(
+        content=session["csv_data"],
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/download/{session_id}/xlsx")
+async def download_xlsx(session_id: str):
+    session = sessions.get(session_id)
+    if not session or "xlsx_data" not in session:
+        raise HTTPException(404, "Report not ready")
+
+    patent_num = session.get("patent_data", {}).get("metadata", {}).get("patent_number", "patent")
+    filename = f"Invalidity_Report_{patent_num.replace(' ', '_')}.xlsx"
+
+    return Response(
+        content=session["xlsx_data"],
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/report/{session_id}")
+async def get_report(session_id: str):
+    session = sessions.get(session_id)
+    if not session or "report" not in session:
+        raise HTTPException(404, "Report not ready")
+
+    return {
+        "report": session["report"],
+        "strategy": session.get("strategy"),
+        "metadata": session.get("patent_data", {}).get("metadata"),
+    }
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"

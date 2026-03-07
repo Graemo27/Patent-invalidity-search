@@ -2,7 +2,7 @@
 
 import React from 'react'
 import './Topbar.css'
-import Button from './Button'
+import Button from './core/Button'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
 

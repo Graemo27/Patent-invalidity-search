@@ -1,6 +1,6 @@
 import React from 'react';
 import './SearchRow.css';
-import Button from './Button';
+import Button from './core/Button';
 
 interface SearchRowProps {
   value: string;
