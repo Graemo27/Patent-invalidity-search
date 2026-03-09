@@ -6,10 +6,7 @@
   "exports": {
     ".": "./index.ts",
     "./styles": "./index.css",
-    "./styles/*": "./styles/*",
-    "./docs/DesignSystemPage": "./docs/DesignSystemPage.tsx",
-    "./docs/ColorRow": "./docs/ColorRow.tsx",
-    "./docs/*": "./docs/*"
+    "./styles/*": "./styles/*"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

@@ -63,7 +63,7 @@
 
 /* Search button — disabled override for surface-raised context */
 .search-btn:disabled {
-  background: var(--fill-faint-on-raised);
+  background: var(--fill-disabled-on-raised);
   color: var(--text-disabled);
   opacity: 1;
   cursor: not-allowed;
