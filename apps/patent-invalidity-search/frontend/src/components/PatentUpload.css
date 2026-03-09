@@ -1,0 +1,130 @@
+/* PatentUpload — matches SearchRow pill pattern */
+.search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--spacing-200);
+  max-width: 790px;
+  width: 100%;
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  border: var(--border-width-025) solid var(--border-subtle);
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.search-attach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: var(--border-radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-attach-btn:hover {
+  background: var(--fill-transparent-hover);
+}
+
+.search-input {
+  flex: 1;
+  padding: var(--spacing-350) 0;
+  border: none;
+  font-family: var(--body-medium-family);
+  font-size: var(--body-medium-font-size);
+  font-weight: var(--body-medium-weight);
+  line-height: var(--body-medium-line-height);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+
+/* Search button — disabled override for surface-raised context */
+.search-btn:disabled {
+  background: var(--fill-faint-on-raised);
+  color: var(--text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* File chip */
+.file-chip {
+  display: flex;
+  gap: var(--spacing-200);
+  align-items: center;
+  padding: var(--spacing-200);
+  border-radius: var(--border-radius-400);
+  border: var(--border-width-025) solid var(--border-subtle);
+  background: var(--surface-base);
+  max-width: 320px;
+  position: relative;
+  margin-left: var(--spacing-200);
+}
+
+.file-chip-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-300);
+  border-radius: var(--border-radius-200);
+  background: var(--fill-error-solid);
+}
+
+.file-chip-name {
+  font-family: var(--label-small-family);
+  font-size: var(--label-small-font-size);
+  font-weight: var(--label-small-semibold-weight);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+
+.file-chip-type {
+  font-family: var(--label-small-family);
+  font-size: var(--label-small-font-size);
+  font-weight: var(--label-small-medium-weight);
+  color: var(--text-secondary);
+}
+
+.file-chip-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--border-radius-full);
+  background: var(--fill-inverse);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .search-row {
+    flex-direction: column;
+    border-radius: var(--border-radius-300);
+  }
+}

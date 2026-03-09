@@ -2,20 +2,17 @@
   "name": "graemkrietzmanprod",
   "version": "0.1.0",
   "private": true,
-  "dependencies": {
-    "firebase": "^12.4.0",
-    "next": "^15.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
+  "workspaces": [
+    "packages/*",
+    "apps/*/frontend"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev:design-system": "npm run dev --workspace=apps/design-system/frontend",
+    "dev:patent": "npm run dev --workspace=apps/patent-invalidity-search/frontend",
+    "build:design-system": "npm run build --workspace=apps/design-system/frontend",
+    "build:patent": "npm run build --workspace=apps/patent-invalidity-search/frontend"
   },
   "devDependencies": {
-    "@types/node": "^25.3.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "typescript": "^5.9.3"

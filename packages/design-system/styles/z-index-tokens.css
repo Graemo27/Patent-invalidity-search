@@ -1,0 +1,10 @@
+:root {
+  --z-base: 0;
+  --z-raised: 100;
+  --z-dropdown: 200;
+  --z-sticky: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-toast: 700;
+}
