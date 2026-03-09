@@ -119,35 +119,35 @@ const SEMANTICS: Record<string, Record<string, { t: string; l: string; d: string
       { t: '--fill-transparent-hover',  l: '--alphas-black-2', d: '--alphas-white-3' },
       { t: '--fill-transparent-active', l: '--alphas-black-3', d: '--alphas-white-4' },
     ],
-    'Transparent (Brand)': [
-      { t: '--fill-transparent-brand',        l: '--alphas-blue-1', d: '--alphas-blue-2' },
-      { t: '--fill-transparent-brand-hover',  l: '--alphas-blue-2', d: '--alphas-blue-3' },
-      { t: '--fill-transparent-brand-active', l: '--alphas-blue-3', d: '--alphas-blue-4' },
+    'Faint (Brand)': [
+      { t: '--fill-faint-brand',        l: '--alphas-blue-1', d: '--alphas-blue-2' },
+      { t: '--fill-faint-brand-hover',  l: '--alphas-blue-2', d: '--alphas-blue-3' },
+      { t: '--fill-faint-brand-active', l: '--alphas-blue-3', d: '--alphas-blue-4' },
     ],
-    'Transparent (Purple)': [
-      { t: '--fill-transparent-purple',        l: '--alphas-purple-1', d: '--alphas-purple-2' },
-      { t: '--fill-transparent-purple-hover',  l: '--alphas-purple-2', d: '--alphas-purple-3' },
-      { t: '--fill-transparent-purple-active', l: '--alphas-purple-3', d: '--alphas-purple-4' },
+    'Faint (Purple)': [
+      { t: '--fill-faint-purple',        l: '--alphas-purple-1', d: '--alphas-purple-2' },
+      { t: '--fill-faint-purple-hover',  l: '--alphas-purple-2', d: '--alphas-purple-3' },
+      { t: '--fill-faint-purple-active', l: '--alphas-purple-3', d: '--alphas-purple-4' },
     ],
-    'Transparent (Pink)': [
-      { t: '--fill-transparent-pink',        l: '--alphas-pink-1', d: '--alphas-pink-2' },
-      { t: '--fill-transparent-pink-hover',  l: '--alphas-pink-2', d: '--alphas-pink-3' },
-      { t: '--fill-transparent-pink-active', l: '--alphas-pink-3', d: '--alphas-pink-4' },
+    'Faint (Pink)': [
+      { t: '--fill-faint-pink',        l: '--alphas-pink-1', d: '--alphas-pink-2' },
+      { t: '--fill-faint-pink-hover',  l: '--alphas-pink-2', d: '--alphas-pink-3' },
+      { t: '--fill-faint-pink-active', l: '--alphas-pink-3', d: '--alphas-pink-4' },
     ],
-    'Transparent (Error)': [
-      { t: '--fill-transparent-error',        l: '--alphas-red-1', d: '--alphas-red-2' },
-      { t: '--fill-transparent-error-hover',  l: '--alphas-red-2', d: '--alphas-red-3' },
-      { t: '--fill-transparent-error-active', l: '--alphas-red-3', d: '--alphas-red-4' },
+    'Faint (Error)': [
+      { t: '--fill-faint-error',        l: '--alphas-red-1', d: '--alphas-red-2' },
+      { t: '--fill-faint-error-hover',  l: '--alphas-red-2', d: '--alphas-red-3' },
+      { t: '--fill-faint-error-active', l: '--alphas-red-3', d: '--alphas-red-4' },
     ],
-    'Transparent (Warning)': [
-      { t: '--fill-transparent-warning',        l: '--alphas-yellow-1', d: '--alphas-yellow-2' },
-      { t: '--fill-transparent-warning-hover',  l: '--alphas-yellow-2', d: '--alphas-yellow-3' },
-      { t: '--fill-transparent-warning-active', l: '--alphas-yellow-3', d: '--alphas-yellow-4' },
+    'Faint (Warning)': [
+      { t: '--fill-faint-warning',        l: '--alphas-yellow-1', d: '--alphas-yellow-2' },
+      { t: '--fill-faint-warning-hover',  l: '--alphas-yellow-2', d: '--alphas-yellow-3' },
+      { t: '--fill-faint-warning-active', l: '--alphas-yellow-3', d: '--alphas-yellow-4' },
     ],
-    'Transparent (Success)': [
-      { t: '--fill-transparent-success',        l: '--alphas-green-1', d: '--alphas-green-2' },
-      { t: '--fill-transparent-success-hover',  l: '--alphas-green-2', d: '--alphas-green-3' },
-      { t: '--fill-transparent-success-active', l: '--alphas-green-3', d: '--alphas-green-4' },
+    'Faint (Success)': [
+      { t: '--fill-faint-success',        l: '--alphas-green-1', d: '--alphas-green-2' },
+      { t: '--fill-faint-success-hover',  l: '--alphas-green-2', d: '--alphas-green-3' },
+      { t: '--fill-faint-success-active', l: '--alphas-green-3', d: '--alphas-green-4' },
     ],
     'Brand (Blue)': [
       { t: '--fill-brand-solid',         l: '--solids-blue-light-9',  d: '--solids-blue-dark-9' },
@@ -332,6 +332,7 @@ const SEMANTICS: Record<string, Record<string, { t: string; l: string; d: string
     'Semantic': [
       { t: '--text-brand',   l: '--solids-blue-light-12',   d: '--solids-blue-dark-12' },
       { t: '--text-purple',  l: '--solids-purple-light-12', d: '--solids-purple-dark-12' },
+      { t: '--text-pink',    l: '--solids-pink-light-12',   d: '--solids-pink-dark-12' },
       { t: '--text-error',   l: '--solids-red-light-12',    d: '--solids-red-dark-12' },
       { t: '--text-warning', l: '--solids-yellow-light-12', d: '--solids-yellow-dark-12' },
       { t: '--text-success', l: '--solids-green-light-12',  d: '--solids-green-dark-12' },
@@ -341,6 +342,7 @@ const SEMANTICS: Record<string, Record<string, { t: string; l: string; d: string
       { t: '--text-on-fill-inverse',        l: '--solids-neutral-light-1',  d: '--solids-neutral-dark-1' },
       { t: '--text-on-fill-brand-subtle',   l: '--solids-blue-light-11',    d: '--solids-blue-dark-11' },
       { t: '--text-on-fill-purple-subtle',  l: '--solids-purple-light-11',  d: '--solids-purple-dark-11' },
+      { t: '--text-on-fill-pink-subtle',    l: '--solids-pink-light-11',    d: '--solids-pink-dark-11' },
       { t: '--text-on-fill-error-subtle',   l: '--solids-red-light-11',     d: '--solids-red-dark-11' },
       { t: '--text-on-fill-warning-subtle', l: '--solids-yellow-light-11',  d: '--solids-yellow-dark-11' },
       { t: '--text-on-fill-success-subtle', l: '--solids-green-light-11',   d: '--solids-green-dark-11' },
@@ -355,6 +357,8 @@ const SEMANTICS: Record<string, Record<string, { t: string; l: string; d: string
     ],
     'Semantic': [
       { t: '--icon-brand',   l: '--solids-blue-light-11',   d: '--solids-blue-dark-11' },
+      { t: '--icon-purple',  l: '--solids-purple-light-11', d: '--solids-purple-dark-11' },
+      { t: '--icon-pink',    l: '--solids-pink-light-11',   d: '--solids-pink-dark-11' },
       { t: '--icon-error',   l: '--solids-red-light-11',    d: '--solids-red-dark-11' },
       { t: '--icon-warning', l: '--solids-yellow-light-11', d: '--solids-yellow-dark-11' },
       { t: '--icon-success', l: '--solids-green-light-11',  d: '--solids-green-dark-11' },
