@@ -15,6 +15,7 @@
   --color-btn-disabled-fg: var(--fg-disabled);
   --color-success: var(--fill-success-strong);
   --color-error: var(--fill-error-strong);
+  --color-fg-on-color: var(--fg-on-color);
 }
 
 body {

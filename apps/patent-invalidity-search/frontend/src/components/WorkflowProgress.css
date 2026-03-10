@@ -1,0 +1,73 @@
+.workflow-progress {
+  width: 100%;
+  max-width: 790px;
+}
+
+.workflow-card {
+  background: var(--surface-raised);
+  border: var(--border-width-025) solid var(--border-subtle);
+  border-radius: 28px;
+  box-shadow: var(--shadow-raised);
+  padding: 20px;
+}
+
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.workflow-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.workflow-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.workflow-spinner {
+  color: var(--fg-subtle);
+  animation: spin 1s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.workflow-icon {
+  color: var(--fg-subtle);
+  flex-shrink: 0;
+}
+
+.workflow-label {
+  font-family: var(--body-medium-family);
+  font-size: var(--body-medium-font-size);
+  font-weight: var(--body-medium-weight);
+  line-height: var(--body-medium-line-height);
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+
+.workflow-result-count {
+  margin-left: auto;
+}
+
+.workflow-line-wrap {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0 0 6px;
+}
+
+.workflow-line {
+  width: 1px;
+  min-height: 12px;
+  background: var(--border-base);
+}

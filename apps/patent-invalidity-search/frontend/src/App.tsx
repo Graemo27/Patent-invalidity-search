@@ -208,6 +208,7 @@ export default function App() {
                 currentStep="synthesizing"
                 stepData={stepData}
                 resultCount={resultCount}
+                done
               />
               <ReportViewer
                 report={report as any}
