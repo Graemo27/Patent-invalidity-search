@@ -1,11 +1,13 @@
 import asyncio
 import json
 import os
+import pathlib
 import uuid
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, Response
+from fastapi.responses import FileResponse, StreamingResponse, Response
+from fastapi.staticfiles import StaticFiles
 
 from backend.config import validate_env, UPLOAD_DIR
 from backend.patent_parser import parse_patent
@@ -57,7 +59,10 @@ async def analyze_patent(session_id: str):
     if not session:
         raise HTTPException(404, "Session not found")
 
-    patent_data = parse_patent(session["file_path"])
+    try:
+        patent_data = parse_patent(session["file_path"])
+    except Exception as e:
+        raise HTTPException(422, f"Failed to parse PDF: {e}")
     session["patent_data"] = patent_data
     session["status"] = "analyzed"
 
@@ -211,3 +216,17 @@ async def get_report(session_id: str):
 
 def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+# --- Serve built Vite frontend in production ---
+FRONTEND_DIR = pathlib.Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+if FRONTEND_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIR / "assets"), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = FRONTEND_DIR / full_path
+        if full_path and file_path.is_file():
+            return FileResponse(file_path)
+        return FileResponse(FRONTEND_DIR / "index.html")
