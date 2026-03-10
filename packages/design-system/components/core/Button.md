@@ -2,7 +2,7 @@
 
 ## Ghost Button Fill Rules
 
-Ghost buttons use surface-matched fills for hover and active states — never `fill-transparent-*` tokens.
+Ghost buttons use surface-matched fills for hover and active states — never `fill-alpha-*` tokens.
 
 ### Rule
 
@@ -13,7 +13,7 @@ Ghost buttons use surface-matched fills for hover and active states — never `f
 
 ### Why
 
-`fill-transparent` tokens use a fixed alpha value that looks correct on one surface level but breaks on others. `fill-match-*` tokens are surface-aware — they reference the fill color of their intended surface so the hover tint is always visually consistent regardless of theme or surface color.
+`fill-alpha` tokens use a fixed alpha value that looks correct on one surface level but breaks on others. `fill-match-*` tokens are surface-aware — they reference the fill color of their intended surface so the hover tint is always visually consistent regardless of theme or surface color.
 
 ### Usage
 

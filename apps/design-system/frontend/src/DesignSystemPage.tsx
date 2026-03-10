@@ -48,7 +48,7 @@ const ALPHAS = {
 const RULES = [
   { name: 'Background',    body: 'Used exclusively as the full-app background. Never applied to individual elements. Exposed to users only as a last resort.' },
   { name: 'Surface', body: "Container backgrounds — hierarchy and elevation. Nested containers pick the surface token for their elevation level. Don't use fill tokens as container backgrounds." },
-  { name: 'Fill',    body: 'Interactive elements only (buttons, toggles, chips). Always have rest/hover/active states. Variants: muted, subtle, base, strong, transparent, match. Prefer match-* over fill-transparent-* when surface context varies.' },
+  { name: 'Fill',    body: 'Interactive elements only (buttons, toggles, chips). Always have rest/hover/active states. Variants: muted, subtle, base, strong, transparent, match. Prefer match-* over fill-alpha-* when surface context varies.' },
   { name: 'Border',  body: 'Border colors only — never for text or fills. Strengths: muted → subtle → base → strong. Supports interactive states. Use on-* variants when surface is known precisely.' },
   { name: 'Foreground',    body: 'All foreground content: labels, copy, numerics, icons. Hierarchy: base → subtle → muted → disabled → placeholder. Use fg-on-color when text sits on a colored fill.' },
   { name: 'Misc',    body: "Tokens that don't fit other categories. Currently overlay/backdrop only." },
@@ -119,9 +119,9 @@ const SEMANTICS: Record<string, Record<string, { t: string; l: string; d: string
     ],
     'Disabled & Transparent': [
       { t: '--fill-disabled',          l: '--alphas-black-1', d: '--alphas-white-2' },
-      { t: '--fill-transparent',       l: '--alphas-black-1', d: '--alphas-white-2' },
-      { t: '--fill-transparent-hover', l: '--alphas-black-2', d: '--alphas-white-3' },
-      { t: '--fill-transparent-active',l: '--alphas-black-3', d: '--alphas-white-4' },
+      { t: '--fill-alpha',       l: '--alphas-black-1', d: '--alphas-white-2' },
+      { t: '--fill-alpha-hover', l: '--alphas-black-2', d: '--alphas-white-3' },
+      { t: '--fill-alpha-active',l: '--alphas-black-3', d: '--alphas-white-4' },
     ],
     'Brand (Blue)': [
       { t: '--fill-brand-muted',         l: '--alphas-blue-1',         d: '--alphas-blue-2' },
