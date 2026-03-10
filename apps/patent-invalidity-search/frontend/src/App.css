@@ -2,12 +2,15 @@
 .app {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg-base);
 }
 
 .app-main {
   flex: 1;
+  min-height: 0; /* required for flex child to scroll */
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;

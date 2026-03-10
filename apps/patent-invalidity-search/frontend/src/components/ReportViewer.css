@@ -1,0 +1,226 @@
+.report-viewer {
+  width: 100%;
+  max-width: 790px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Section */
+
+.report-section {
+  background: var(--surface-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.report-section__title {
+  font-family: var(--heading-xsmall-family);
+  font-weight: var(--heading-xsmall-weight);
+  font-size: var(--heading-xsmall-font-size);
+  line-height: var(--heading-xsmall-line-height);
+  color: var(--fg-base);
+}
+
+/* Skeleton */
+
+.report-section__skeleton-line {
+  height: 1.25rem;
+  width: 100%;
+}
+
+.report-section__skeleton-line--short {
+  width: 75%;
+}
+
+/* File card */
+
+.report-viewer__deliverables {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.file-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-base);
+  background: none;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.file-card:hover {
+  background: var(--surface-brand-subtle);
+}
+
+.file-card__icon {
+  border-radius: 0.375rem;
+  padding: 0.375rem;
+  display: flex;
+  color: var(--fg-on-color);
+}
+
+.file-card__icon--spreadsheet {
+  background: var(--fill-success-strong);
+}
+
+.file-card__icon--document {
+  background: var(--fill-error-strong);
+}
+
+.file-card__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-card__download {
+  color: var(--fg-subtle);
+  margin-left: auto;
+}
+
+/* Key Findings */
+
+.report-viewer__findings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--fg-base);
+}
+
+/* Claim Buckets */
+
+.report-viewer__buckets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.report-viewer__bucket-item {
+  font-size: 0.875rem;
+  color: var(--fg-base);
+}
+
+.report-viewer__bucket-claims {
+  color: var(--fg-subtle);
+  margin-left: 0.5rem;
+}
+
+/* Search Log */
+
+.report-viewer__search-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--fg-base);
+}
+
+.report-viewer__search-detail {
+  color: var(--fg-subtle);
+  margin-top: 0.25rem;
+}
+
+/* Claim Chart */
+
+.report-viewer__table-wrap {
+  overflow-x: auto;
+}
+
+.report-viewer__table {
+  width: 100%;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+}
+
+.report-viewer__table thead tr {
+  background: var(--bg-base);
+  color: var(--fg-base);
+}
+
+.report-viewer__table th,
+.report-viewer__table td {
+  border: 1px solid var(--border-base);
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-viewer__table th {
+  font-weight: 600;
+  min-width: 80px;
+}
+
+.report-viewer__table th:not(:first-child) {
+  min-width: 200px;
+}
+
+.report-viewer__table tbody tr:hover {
+  background: var(--surface-brand-subtle);
+}
+
+.report-viewer__table-cell--yes {
+  background: var(--surface-success-subtle);
+}
+
+.report-viewer__table-cell--no {
+  background: var(--surface-error-subtle);
+}
+
+/* Candidates (§102 / §103) */
+
+.report-viewer__empty {
+  font-size: 0.875rem;
+  color: var(--fg-subtle);
+}
+
+.report-viewer__candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.report-viewer__candidate {
+  font-size: 0.875rem;
+  color: var(--fg-base);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.report-viewer__candidate:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.report-viewer__candidate-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.report-viewer__candidate-title {
+  color: var(--fg-subtle);
+}
+
+.report-viewer__candidate-detail {
+  margin-top: 0.25rem;
+}
+
+.report-viewer__candidate-link {
+  color: var(--fg-brand-subtle);
+  text-decoration: underline;
+  margin-top: 0.25rem;
+  display: block;
+}

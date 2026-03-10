@@ -45,6 +45,22 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const resetApp = useCallback(() => {
+    setPhase(PHASE.UPLOAD);
+    setFile(null);
+    setContext('');
+    setSessionId(null);
+    setClaims([]);
+    setMetadata(null);
+    setCurrentStep('');
+    setStepData({});
+    setResultCount(0);
+    setReport(null);
+    setStrategy(null);
+    setError(null);
+    setLoading(false);
+  }, []);
+
   const handleSearch = useCallback(async () => {
     if (!file) return;
     setLoading(true);
@@ -209,6 +225,7 @@ export default function App() {
                 stepData={stepData}
                 resultCount={resultCount}
                 done
+                onReset={resetApp}
               />
               <ReportViewer
                 report={report as any}

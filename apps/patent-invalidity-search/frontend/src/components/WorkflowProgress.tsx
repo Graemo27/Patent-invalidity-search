@@ -1,5 +1,6 @@
-import React from 'react';
-import { FileText, Brain, Search, Scale, AlignLeft, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, Brain, Search, Scale, AlignLeft, Loader2, ChevronDown } from 'lucide-react';
+import { Button } from '@youcom/design-system';
 import './WorkflowProgress.css';
 
 interface StepDatum {
@@ -12,6 +13,7 @@ interface WorkflowProgressProps {
   stepData: Record<string, StepDatum>;
   resultCount: number;
   done?: boolean;
+  onReset?: () => void;
 }
 
 const STEPS = [
@@ -22,57 +24,79 @@ const STEPS = [
   { key: 'synthesizing', icon: AlignLeft, label: 'Synthesizing and responding' },
 ];
 
-export default function WorkflowProgress({ currentStep, stepData, resultCount, done }: WorkflowProgressProps) {
+export default function WorkflowProgress({ currentStep, stepData, resultCount, done, onReset }: WorkflowProgressProps) {
+  const [expanded, setExpanded] = useState(true);
   const currentIdx = STEPS.findIndex(s => s.key === currentStep);
   const hasVisibleSteps = currentIdx >= 0;
   const totalElapsed = done
     ? Object.values(stepData).reduce((sum, d) => sum + (d.elapsed ?? 0), 0)
     : 0;
 
+  const collapsed = done && !expanded;
+
   return (
     <div className="workflow-progress">
-      <div className="workflow-card">
+      <div className={`workflow-card${collapsed ? ' workflow-card--collapsed' : ''}`}>
         <div className="workflow-steps">
           {/* Working / Worked header */}
           <div className="workflow-row">
             {!done && <Loader2 size={16} className="workflow-spinner" />}
-            <span className="workflow-label">
-              {done ? `Worked for ${totalElapsed}s` : 'Working...'}
-            </span>
+            <div
+              className={`workflow-header-left${done ? ' workflow-row--toggle' : ''}`}
+              onClick={done ? () => setExpanded(prev => !prev) : undefined}
+            >
+              <span className="workflow-label">
+                {done ? `Worked for ${totalElapsed}s` : 'Working...'}
+              </span>
+              {done && (
+                <ChevronDown size={16} className={`workflow-chevron${expanded ? ' workflow-chevron--open' : ''}`} />
+              )}
+            </div>
+            {done && onReset && (
+              <Button tone="contrast" variant="outline" size="sm" onClick={onReset}>
+                Try Another?
+              </Button>
+            )}
           </div>
-          {hasVisibleSteps && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
 
-          {STEPS.map((step, i) => {
-            const Icon = step.icon;
-            const isDone = i < currentIdx;
-            const isFuture = i > currentIdx;
+          {!collapsed && (
+            <>
+              {hasVisibleSteps && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
 
-            if (isFuture) return null;
+              {STEPS.map((step, i) => {
+                const Icon = step.icon;
+                const isDone = i < currentIdx;
+                const isFuture = i > currentIdx;
 
-            const isLastVisible = i === currentIdx;
-            const elapsed = stepData?.[step.key]?.elapsed;
-            let label = step.label;
-            if (isDone && elapsed) {
-              label = `${step.label} for ${elapsed}s`;
-            }
+                if (isFuture) return null;
 
-            return (
-              <div key={step.key}>
-                <div className="workflow-row">
-                  <Icon size={16} className="workflow-icon" />
-                  <div className="workflow-row-inner">
-                    <span className="workflow-label">{label}</span>
-                    {step.key === 'searching' && resultCount > 0 && (
-                      <span className="workflow-label workflow-result-count">{resultCount} results</span>
-                    )}
+                const isLastVisible = i === currentIdx;
+                const elapsed = stepData?.[step.key]?.elapsed;
+                let label = step.label;
+                if (isDone && elapsed) {
+                  label = `${step.label} for ${elapsed}s`;
+                }
+
+                return (
+                  <div key={step.key}>
+                    <div className="workflow-row">
+                      <Icon size={16} className="workflow-icon" />
+                      <div className="workflow-row-inner">
+                        <span className="workflow-label">{label}</span>
+                        {step.key === 'searching' && resultCount > 0 && (
+                          <span className="workflow-label workflow-result-count">{resultCount} results</span>
+                        )}
+                      </div>
+                    </div>
+                    {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
                   </div>
-                </div>
-                {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
-              </div>
-            );
-          })}
+                );
+              })}
+            </>
+          )}
         </div>
       </div>
+
     </div>
   );
 }

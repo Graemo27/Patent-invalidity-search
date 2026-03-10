@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileText, Table2, Download } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import './ReportViewer.css';
 
 interface ClaimChartLimitation {
   limitation: string;
@@ -63,10 +64,10 @@ interface ReportViewerProps {
 
 function SkeletonBlock() {
   return (
-    <div className="bg-bg-1 border border-border-2 rounded-2xl p-5 flex flex-col gap-3">
-      <div className="skeleton h-5 w-full" />
-      <div className="skeleton h-5 w-full" />
-      <div className="skeleton h-5 w-[75%]" />
+    <div className="report-section">
+      <div className="skeleton report-section__skeleton-line" />
+      <div className="skeleton report-section__skeleton-line" />
+      <div className="skeleton report-section__skeleton-line report-section__skeleton-line--short" />
     </div>
   );
 }
@@ -74,8 +75,8 @@ function SkeletonBlock() {
 function Section({ title, children, loading }: { title: string; children: React.ReactNode; loading?: boolean }) {
   if (loading) return <SkeletonBlock />;
   return (
-    <div className="bg-bg-1 border border-border-2 rounded-2xl p-5 flex flex-col gap-3">
-      <h3 className="text-lg font-semibold text-fg-1">{title}</h3>
+    <div className="report-section">
+      <h3 className="report-section__title">{title}</h3>
       {children}
     </div>
   );
@@ -84,12 +85,12 @@ function Section({ title, children, loading }: { title: string; children: React.
 function FileCard({ name, icon: Icon, onClick }: { name: string; icon: LucideIcon; onClick: () => void }) {
   const isSpreadsheet = name.endsWith('.xlsx');
   return (
-    <button onClick={onClick} className="flex gap-3 items-center p-2 rounded-xl border border-border-3 hover:bg-brand-100 transition-colors">
-      <div className={`rounded-md p-1.5 ${isSpreadsheet ? 'bg-success' : 'bg-error'}`}>
-        <Icon size={16} className="text-white" />
+    <button onClick={onClick} className="file-card">
+      <div className={`file-card__icon ${isSpreadsheet ? 'file-card__icon--spreadsheet' : 'file-card__icon--document'}`}>
+        <Icon size={16} />
       </div>
-      <span className="text-sm font-medium text-fg-1 truncate">{name}</span>
-      <Download size={14} className="text-fg-2 ml-auto" />
+      <span className="file-card__name">{name}</span>
+      <Download size={14} className="file-card__download" />
     </button>
   );
 }
@@ -110,7 +111,7 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
 
   if (loading) {
     return (
-      <div className="w-full max-w-[790px] flex flex-col gap-5">
+      <div className="report-viewer">
         <SkeletonBlock />
         <SkeletonBlock />
         <SkeletonBlock />
@@ -126,10 +127,10 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
   const sl = report.search_log || {};
 
   return (
-    <div className="w-full max-w-[790px] flex flex-col gap-5">
+    <div className="report-viewer">
       {/* Deliverables */}
       <Section title="Deliverables">
-        <div className="flex gap-4 flex-wrap">
+        <div className="report-viewer__deliverables">
           <FileCard
             name={`Invalidity_Report_${patentNum}.xlsx`}
             icon={Table2}
@@ -145,7 +146,7 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
 
       {/* Key Findings */}
       <Section title="Key Findings">
-        <div className="flex flex-col gap-2 text-sm text-fg-1">
+        <div className="report-viewer__findings">
           <p><strong>Priority Date:</strong> {kf.priority_date || 'N/A'}</p>
           <p><strong>Patent Summary:</strong> {kf.patent_summary || 'N/A'}</p>
           <p><strong>Claim Decomposition:</strong> {kf.claim_buckets_summary || 'N/A'}</p>
@@ -155,11 +156,11 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
 
       {/* Claim Buckets */}
       <Section title="Claim Buckets">
-        <div className="flex flex-col gap-2">
+        <div className="report-viewer__buckets">
           {(report.claim_buckets || []).map((b, i) => (
-            <div key={i} className="text-sm text-fg-1">
+            <div key={i} className="report-viewer__bucket-item">
               <strong>{b.name}</strong>: {b.description}
-              <span className="text-fg-2 ml-2">(Claims {(b.related_claims || []).join(', ')})</span>
+              <span className="report-viewer__bucket-claims">(Claims {(b.related_claims || []).join(', ')})</span>
             </div>
           ))}
         </div>
@@ -167,36 +168,36 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
 
       {/* Search Log */}
       <Section title="Search Log">
-        <div className="flex flex-col gap-3 text-sm text-fg-1">
+        <div className="report-viewer__search-log">
           {sl.keywords_synonyms && sl.keywords_synonyms.length > 0 && (
             <div>
               <strong>Keywords & Synonyms:</strong>
-              <p className="text-fg-2 mt-1">{sl.keywords_synonyms.join(', ')}</p>
+              <p className="report-viewer__search-detail">{sl.keywords_synonyms.join(', ')}</p>
             </div>
           )}
           {sl.cpc_ipc_classes && sl.cpc_ipc_classes.length > 0 && (
             <div>
               <strong>CPC/IPC Classes:</strong>
-              <p className="text-fg-2 mt-1">{sl.cpc_ipc_classes.join(', ')}</p>
+              <p className="report-viewer__search-detail">{sl.cpc_ipc_classes.join(', ')}</p>
             </div>
           )}
           {sl.assignee_inventor_searches && sl.assignee_inventor_searches.length > 0 && (
             <div>
               <strong>Assignee/Inventor Searches:</strong>
-              <p className="text-fg-2 mt-1">{sl.assignee_inventor_searches.join(', ')}</p>
+              <p className="report-viewer__search-detail">{sl.assignee_inventor_searches.join(', ')}</p>
             </div>
           )}
           {sl.citation_chaining && (
             <div>
               <strong>Citation Chaining:</strong>
-              <p className="text-fg-2 mt-1">{sl.citation_chaining}</p>
+              <p className="report-viewer__search-detail">{sl.citation_chaining}</p>
             </div>
           )}
           {sl.best_hit_queries && sl.best_hit_queries.length > 0 && (
             <div>
               <strong>Best-Hit Queries:</strong>
               {sl.best_hit_queries.map((q, i) => (
-                <p key={i} className="text-fg-2 mt-1">
+                <p key={i} className="report-viewer__search-detail">
                   [{q.target}] {q.query} ({q.result_count} results)
                 </p>
               ))}
@@ -207,16 +208,14 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
 
       {/* Claim Chart */}
       <Section title="Claim Chart">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
+        <div className="report-viewer__table-wrap">
+          <table className="report-viewer__table">
             <thead>
-              <tr className="bg-fg-1 text-white">
-                <th className="border border-border-3 p-2 text-left font-semibold min-w-[80px]">Claim</th>
-                <th className="border border-border-3 p-2 text-left font-semibold min-w-[200px]">Limitation</th>
+              <tr>
+                <th>Claim</th>
+                <th>Limitation</th>
                 {getRefColumns(report.claim_chart).map((ref, i) => (
-                  <th key={i} className="border border-border-3 p-2 text-left font-semibold min-w-[200px]">
-                    Ref {i + 1}: {ref}
-                  </th>
+                  <th key={i}>Ref {i + 1}: {ref}</th>
                 ))}
               </tr>
             </thead>
@@ -225,21 +224,18 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
                 (claim.limitations || []).map((lim, j) => {
                   const refs = getRefColumns(report.claim_chart);
                   return (
-                    <tr key={`${claim.claim_number}-${j}`} className="hover:bg-brand-100">
-                      <td className="border border-border-3 p-2 align-top font-semibold">
-                        {j === 0 ? claim.claim_number : ''}
-                      </td>
-                      <td className="border border-border-3 p-2 align-top">{lim.limitation}</td>
+                    <tr key={`${claim.claim_number}-${j}`}>
+                      <td style={{ fontWeight: 600 }}>{j === 0 ? claim.claim_number : ''}</td>
+                      <td>{lim.limitation}</td>
                       {refs.map((refId, ri) => {
                         const match = (lim.references || []).find(r => r.ref_id === refId);
                         const mapping = match?.mapping || 'No';
                         const isYes = mapping.toLowerCase().startsWith('yes');
+                        const isNo = mapping.toLowerCase() === 'no';
                         return (
                           <td
                             key={ri}
-                            className={`border border-border-3 p-2 align-top ${
-                              isYes ? 'bg-green-50' : mapping.toLowerCase() === 'no' ? 'bg-red-50' : ''
-                            }`}
+                            className={isYes ? 'report-viewer__table-cell--yes' : isNo ? 'report-viewer__table-cell--no' : ''}
                           >
                             {mapping}
                           </td>
@@ -257,23 +253,23 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
       {/* Section 102 */}
       <Section title="Strong §102 Candidates">
         {(report.section_102_candidates || []).length === 0 ? (
-          <p className="text-sm text-fg-2">No strong §102 candidates identified.</p>
+          <p className="report-viewer__empty">No strong §102 candidates identified.</p>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="report-viewer__candidates">
             {report.section_102_candidates!.map((c, i) => (
-              <div key={i} className="text-sm text-fg-1 border-b border-border-2 pb-3 last:border-0">
-                <div className="flex gap-2 items-baseline">
+              <div key={i} className="report-viewer__candidate">
+                <div className="report-viewer__candidate-header">
                   <strong>{c.reference_number}</strong>
-                  <span className="text-fg-2">{c.title}</span>
+                  <span className="report-viewer__candidate-title">{c.title}</span>
                 </div>
-                <p className="mt-1"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
-                <p className="mt-1"><strong>Key Mapping:</strong> {c.key_mapping}</p>
-                {c.publication_date && <p className="mt-1 text-fg-2">Published: {c.publication_date}</p>}
+                <p className="report-viewer__candidate-detail"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
+                <p className="report-viewer__candidate-detail"><strong>Key Mapping:</strong> {c.key_mapping}</p>
+                {c.publication_date && <p className="report-viewer__candidate-detail report-viewer__candidate-title">Published: {c.publication_date}</p>}
                 {c.relevant_excerpt && (
-                  <p className="mt-1 text-fg-2 italic">"{c.relevant_excerpt}"</p>
+                  <p className="report-viewer__candidate-detail report-viewer__candidate-title"><em>"{c.relevant_excerpt}"</em></p>
                 )}
                 {c.url && (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-bg-brand underline mt-1 block">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="report-viewer__candidate-link">
                     {c.url}
                   </a>
                 )}
@@ -286,18 +282,18 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
       {/* Section 103 */}
       <Section title="Strong §103 Candidates">
         {(report.section_103_candidates || []).length === 0 ? (
-          <p className="text-sm text-fg-2">No strong §103 candidates identified.</p>
+          <p className="report-viewer__empty">No strong §103 candidates identified.</p>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="report-viewer__candidates">
             {report.section_103_candidates!.map((c, i) => (
-              <div key={i} className="text-sm text-fg-1 border-b border-border-2 pb-3 last:border-0">
-                <div className="flex gap-2 items-baseline">
+              <div key={i} className="report-viewer__candidate">
+                <div className="report-viewer__candidate-header">
                   <strong>Combination:</strong>
                   <span>{(c.references || []).join(' + ')}</span>
                 </div>
-                <p className="mt-1"><strong>Rationale:</strong> {c.combination_rationale}</p>
-                <p className="mt-1"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
-                {c.key_mapping && <p className="mt-1"><strong>Key Mapping:</strong> {c.key_mapping}</p>}
+                <p className="report-viewer__candidate-detail"><strong>Rationale:</strong> {c.combination_rationale}</p>
+                <p className="report-viewer__candidate-detail"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
+                {c.key_mapping && <p className="report-viewer__candidate-detail"><strong>Key Mapping:</strong> {c.key_mapping}</p>}
               </div>
             ))}
           </div>

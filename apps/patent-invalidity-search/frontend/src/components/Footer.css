@@ -1,5 +1,9 @@
 /* Footer */
 .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  background: var(--bg-base);
   padding: var(--spacing-400) var(--spacing-800);
   border-top: none;
 }
