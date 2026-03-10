@@ -45,7 +45,7 @@ async def synthesize_report(
     search_results: dict,
     strategy: dict,
 ) -> dict:
-    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+    client = anthropic.AsyncAnthropic(api_key=ANTHROPIC_API_KEY)
 
     claims_text = "\n".join(
         f"Claim {c['number']} ({c['type']}): {c['text']}" for c in selected_claims
@@ -136,7 +136,7 @@ IMPORTANT:
 - If search results are insufficient, note gaps honestly
 - Return ONLY valid JSON"""
 
-    message = client.messages.create(
+    message = await client.messages.create(
         model="claude-sonnet-4-20250514",
         max_tokens=8192,
         messages=[{"role": "user", "content": prompt}],

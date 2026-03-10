@@ -8,7 +8,7 @@ async def generate_search_strategy(
     selected_claims: list[dict],
     domain_context: str,
 ) -> dict:
-    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+    client = anthropic.AsyncAnthropic(api_key=ANTHROPIC_API_KEY)
 
     claims_text = "\n".join(
         f"Claim {c['number']} ({c['type']}): {c['text']}" for c in selected_claims
@@ -54,7 +54,7 @@ Generate a JSON search strategy with this exact structure:
 
 Return ONLY valid JSON, no markdown or explanation."""
 
-    message = client.messages.create(
+    message = await client.messages.create(
         model="claude-sonnet-4-20250514",
         max_tokens=4096,
         messages=[{"role": "user", "content": prompt}],
