@@ -36,7 +36,7 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
                 <span className="file-chip-type">PDF</span>
               </div>
               <button className="file-chip-close" onClick={() => { setFile(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}>
-                <X size={12} color="white" />
+                <X size={12} />
               </button>
             </div>
           )}
