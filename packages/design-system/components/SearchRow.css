@@ -27,12 +27,12 @@
   font-size: var(--body-medium-font-size);
   font-weight: var(--body-medium-weight);
   line-height: var(--body-medium-line-height);
-  color: var(--text-primary);
+  color: var(--fg-base);
   background: transparent;
 }
 
 .search-input::placeholder {
-  color: var(--text-placeholder);
+  color: var(--fg-placeholder);
 }
 
 .search-input:focus {

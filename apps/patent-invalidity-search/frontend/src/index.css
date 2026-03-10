@@ -4,25 +4,25 @@
 @theme {
   /* Map Tailwind utilities to semantic tokens */
   --color-bg-1: var(--surface-base);
-  --color-bg-brand: var(--fill-brand-solid);
-  --color-fg-1: var(--text-primary);
-  --color-fg-2: var(--text-secondary);
+  --color-bg-brand: var(--fill-brand-strong);
+  --color-fg-1: var(--fg-base);
+  --color-fg-2: var(--fg-subtle);
   --color-border-2: var(--border-subtle);
-  --color-border-3: var(--border-default);
+  --color-border-3: var(--border-base);
   --color-brand-100: var(--surface-brand-subtle);
   --color-brand-a28: var(--border-brand-subtle);
-  --color-btn-disabled-bg: var(--fill-faint);
-  --color-btn-disabled-fg: var(--text-disabled);
-  --color-success: var(--fill-success-solid);
-  --color-error: var(--fill-error-solid);
+  --color-btn-disabled-bg: var(--fill-muted);
+  --color-btn-disabled-fg: var(--fg-disabled);
+  --color-success: var(--fill-success-strong);
+  --color-error: var(--fill-error-strong);
 }
 
 body {
   margin: 0;
   font-family: var(--font-family-system-ui);
   -webkit-font-smoothing: antialiased;
-  background: var(--page);
-  color: var(--text-primary);
+  background: var(--bg-base);
+  color: var(--fg-base);
 }
 
 button {
@@ -39,7 +39,7 @@ button {
 }
 
 .skeleton {
-  background: var(--fill-faint);
+  background: var(--fill-muted);
   border-radius: 128px;
   position: relative;
   overflow: hidden;

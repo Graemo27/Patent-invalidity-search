@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--page);
+  background: var(--bg-base);
 }
 
 .app-main {
@@ -28,7 +28,7 @@
   font-weight: var(--display-medium-weight);
   font-size: var(--display-medium-font-size);
   line-height: var(--display-medium-line-height);
-  color: var(--text-primary);
+  color: var(--fg-base);
   margin: 0;
 }
 
@@ -37,7 +37,7 @@
   font-size: var(--body-large-font-size);
   font-weight: var(--body-large-weight);
   line-height: var(--body-large-line-height);
-  color: var(--text-secondary);
+  color: var(--fg-subtle);
   margin: var(--spacing-400) 0 0;
 }
 
@@ -51,14 +51,14 @@
 }
 
 .app-error {
-  background: var(--surface-error-subtle);
+  background: var(--surface-error-base);
   border: var(--border-width-025) solid var(--border-error-subtle);
   border-radius: var(--border-radius-400);
   padding: var(--spacing-400);
   width: 100%;
   font-family: var(--body-small-family);
   font-size: var(--body-small-font-size);
-  color: var(--text-error);
+  color: var(--fg-error-base);
 }
 
 @media (max-width: 640px) {

@@ -77,36 +77,36 @@
 
 /* --- Brand --- */
 .btn--brand-solid {
-  background: var(--fill-brand-solid);
-  color: var(--text-on-fill-solid);
+  background: var(--fill-brand-strong);
+  color: var(--fg-on-color);
   border-color: transparent;
 }
-.btn--brand-solid:hover:not(:disabled) { background: var(--fill-brand-solid-hover); }
+.btn--brand-solid:hover:not(:disabled) { background: var(--fill-brand-strong-hover); }
 .btn--brand-solid:active:not(:disabled) {
-  background: var(--fill-brand-solid-hover);
+  background: var(--fill-brand-strong-hover);
   filter: brightness(0.92) saturate(1.1);
 }
 
 /* --- Critical --- */
 .btn--critical-solid {
-  background: var(--fill-error-solid);
-  color: var(--text-on-fill-solid);
+  background: var(--fill-error-strong);
+  color: var(--fg-on-color);
   border-color: transparent;
 }
-.btn--critical-solid:hover:not(:disabled) { background: var(--fill-error-solid-hover); }
+.btn--critical-solid:hover:not(:disabled) { background: var(--fill-error-strong-hover); }
 .btn--critical-solid:active:not(:disabled) {
-  background: var(--fill-error-solid-hover);
+  background: var(--fill-error-strong-hover);
   filter: brightness(0.92) saturate(1.1);
 }
 
 .btn--critical-outline {
   background: transparent;
-  color: var(--text-error);
+  color: var(--fg-error-base);
   border-color: var(--border-subtle);
 }
 .btn--critical-outline:hover:not(:disabled) {
   background: var(--fill-transparent-hover);
-  border-color: var(--border-error-default);
+  border-color: var(--border-error-base);
 }
 .btn--critical-outline:active:not(:disabled) {
   background: var(--fill-transparent-active);
@@ -114,16 +114,16 @@
 
 /* --- Contrast --- */
 .btn--contrast-solid {
-  background: var(--fill-inverse);
-  color: var(--text-on-fill-inverse);
+  background: var(--fill-inverted);
+  color: var(--fg-inverted);
   border-color: transparent;
 }
-.btn--contrast-solid:hover:not(:disabled) { background: var(--fill-inverse-hover); }
-.btn--contrast-solid:active:not(:disabled) { background: var(--fill-inverse-active); }
+.btn--contrast-solid:hover:not(:disabled) { background: var(--fill-inverted-hover); }
+.btn--contrast-solid:active:not(:disabled) { background: var(--fill-inverted-active); }
 
 .btn--contrast-outline {
   background: transparent;
-  color: var(--text-primary);
+  color: var(--fg-base);
   border-color: var(--border-subtle);
 }
 .btn--contrast-outline:hover:not(:disabled) {
@@ -136,7 +136,7 @@
 
 .btn--contrast-ghost {
   background: transparent;
-  color: var(--text-primary);
+  color: var(--fg-base);
   border-color: transparent;
 }
 .btn--contrast-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
@@ -145,7 +145,7 @@
 /* --- Default --- */
 .btn--default-solid {
   background: var(--fill-subtle);
-  color: var(--text-primary);
+  color: var(--fg-base);
   border-color: transparent;
 }
 .btn--default-solid:hover:not(:disabled) { background: var(--fill-subtle-hover); }
@@ -153,7 +153,7 @@
 
 .btn--default-outline {
   background: transparent;
-  color: var(--text-primary);
+  color: var(--fg-base);
   border-color: var(--border-subtle);
 }
 .btn--default-outline:hover:not(:disabled) {
@@ -166,7 +166,7 @@
 
 .btn--default-ghost {
   background: transparent;
-  color: var(--text-primary);
+  color: var(--fg-base);
   border-color: transparent;
 }
 .btn--default-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }

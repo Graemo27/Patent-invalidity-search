@@ -1,7 +1,7 @@
 .theme-toggle {
-  color: var(--icon-secondary);
+  color: var(--fg-subtle);
 }
 
 .theme-toggle:hover:not(:disabled) {
-  color: var(--icon-primary);
+  color: var(--fg-base);
 }

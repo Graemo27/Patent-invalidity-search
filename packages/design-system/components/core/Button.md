@@ -8,7 +8,7 @@ Ghost buttons use surface-matched fills for hover and active states — never `f
 
 | Surface context | Hover/active token |
 |---|---|
-| Base surface | `fill-match-base-hover` / `fill-match-base-active` |
+| Base surface | `fill-match-hover` / `fill-match-active` |
 | Outset surface (card, panel, popover, etc.) | `fill-match-outset-hover` / `fill-match-outset-active` |
 
 ### Why
@@ -55,3 +55,16 @@ Any future ghost tone variant follows the same rule.
 | `btn--tiny` | 32px | Dense/inline |
 
 Append `btn--icon-only` for square icon-only buttons at the same size scale.
+
+## Token mapping (new schema)
+
+| Old token | New token |
+|---|---|
+| `--fill-brand-solid` | `--fill-brand-strong` |
+| `--fill-error-solid` | `--fill-error-strong` |
+| `--fill-inverse` | `--fill-inverted` |
+| `--text-on-fill-solid` | `--fg-on-color` |
+| `--text-on-fill-inverse` | `--fg-inverted` |
+| `--text-primary` | `--fg-base` |
+| `--text-error` | `--fg-error-base` |
+| `--icon-*` | `--fg-*` (icons use fg tokens now) |

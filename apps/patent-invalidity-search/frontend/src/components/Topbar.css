@@ -16,7 +16,7 @@
   align-items: center;
   gap: var(--spacing-200);
   text-decoration: none;
-  color: var(--text-primary);
+  color: var(--fg-base);
   font-weight: 600;
   font-size: 1.125rem;
 }
