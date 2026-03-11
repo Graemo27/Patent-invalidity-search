@@ -8,7 +8,7 @@
   border: var(--border-width-025) solid var(--border-subtle);
   border-radius: 28px;
   box-shadow: var(--shadow-raised);
-  padding: var(--spacing-400);
+  padding: var(--spacing-500);
 }
 
 .workflow-steps {
@@ -75,6 +75,7 @@
 /* Collapsed state — pill shape */
 .workflow-card--collapsed {
   border-radius: var(--border-radius-full);
+  padding: var(--spacing-500);
 }
 
 /* Clickable header when done */

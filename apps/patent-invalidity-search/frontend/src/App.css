@@ -3,14 +3,12 @@
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  overflow: hidden;
+  overflow-y: auto;
   background: var(--bg-base);
 }
 
 .app-main {
   flex: 1;
-  min-height: 0; /* required for flex child to scroll */
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,7 +19,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 576px;
+  max-width: 592px;
   text-align: center;
   margin-bottom: var(--spacing-1400);
 }

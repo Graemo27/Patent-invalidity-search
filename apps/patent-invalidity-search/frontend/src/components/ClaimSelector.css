@@ -3,7 +3,8 @@
   max-width: 790px;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--spacing-400);
+  margin-top: var(--spacing-900);
 }
 
 .claim-selector__heading {
