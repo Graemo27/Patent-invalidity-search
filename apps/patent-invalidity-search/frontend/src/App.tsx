@@ -166,7 +166,7 @@ export default function App() {
             Patent Invalidity Search
           </h1>
           <p className="app-hero-subtitle">
-            Upload a valid patent and optionally provide additional context if needed.
+            Upload a patent and optionally provide additional context if needed.
             Receive an industry-grade invalidity search table.
           </p>
         </div>
