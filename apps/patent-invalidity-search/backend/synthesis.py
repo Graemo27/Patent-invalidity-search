@@ -137,8 +137,8 @@ IMPORTANT:
 - Return ONLY valid JSON"""
 
     message = await client.messages.create(
-        model="claude-sonnet-4-20250514",
-        max_tokens=8192,
+        model="claude-sonnet-4-6",
+        max_tokens=16384,
         messages=[{"role": "user", "content": prompt}],
     )
 
