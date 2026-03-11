@@ -44,9 +44,9 @@
   --fill-base: var(--solids-neutral-light-4);
   --fill-base-hover: var(--solids-neutral-light-5);
   --fill-base-active: var(--solids-neutral-light-6);
-  --fill-inverted: var(--solids-neutral-light-1);
-  --fill-inverted-hover: var(--solids-neutral-light-3);
-  --fill-inverted-active: var(--solids-neutral-light-4);
+  --fill-inverted: var(--solids-neutral-dark-1);
+  --fill-inverted-hover: var(--solids-neutral-dark-3);
+  --fill-inverted-active: var(--solids-neutral-dark-4);
 
   /* fill — match */
   --fill-match: transparent;
@@ -58,9 +58,9 @@
 
   /* fill — disabled & transparent */
   --fill-disabled: var(--alphas-black-1);
-  --fill-transparent: var(--alphas-black-1);
-  --fill-transparent-hover: var(--alphas-black-2);
-  --fill-transparent-active: var(--alphas-black-3);
+  --fill-alpha: var(--alphas-black-1);
+  --fill-alpha-hover: var(--alphas-black-2);
+  --fill-alpha-active: var(--alphas-black-3);
 
   /* fill — brand (blue) */
   --fill-brand-muted: var(--alphas-blue-1);
@@ -277,9 +277,9 @@
   --fill-base: var(--solids-neutral-dark-4);
   --fill-base-hover: var(--solids-neutral-dark-5);
   --fill-base-active: var(--solids-neutral-dark-6);
-  --fill-inverted: var(--solids-neutral-dark-1);
-  --fill-inverted-hover: var(--solids-neutral-dark-3);
-  --fill-inverted-active: var(--solids-neutral-dark-4);
+  --fill-inverted: var(--solids-neutral-light-1);
+  --fill-inverted-hover: var(--solids-neutral-light-3);
+  --fill-inverted-active: var(--solids-neutral-light-4);
 
   /* fill — match */
   --fill-match: transparent;
@@ -291,9 +291,9 @@
 
   /* fill — disabled & transparent */
   --fill-disabled: var(--alphas-white-2);
-  --fill-transparent: var(--alphas-white-2);
-  --fill-transparent-hover: var(--alphas-white-3);
-  --fill-transparent-active: var(--alphas-white-4);
+  --fill-alpha: var(--alphas-white-2);
+  --fill-alpha-hover: var(--alphas-white-3);
+  --fill-alpha-active: var(--alphas-white-4);
 
   /* fill — brand (blue) */
   --fill-brand-muted: var(--alphas-blue-2);

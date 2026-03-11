@@ -1,4 +1,7 @@
-import { FileText, Brain, Search, Scale, AlignLeft, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, Brain, Search, Scale, AlignLeft, Loader2, ChevronDown } from 'lucide-react';
+import { Button } from '@youcom/design-system';
+import './WorkflowProgress.css';
 
 interface StepDatum {
   elapsed?: number;
@@ -9,6 +12,8 @@ interface WorkflowProgressProps {
   currentStep: string;
   stepData: Record<string, StepDatum>;
   resultCount: number;
+  done?: boolean;
+  onReset?: () => void;
 }
 
 const STEPS = [
@@ -19,62 +24,79 @@ const STEPS = [
   { key: 'synthesizing', icon: AlignLeft, label: 'Synthesizing and responding' },
 ];
 
-export default function WorkflowProgress({ currentStep, stepData, resultCount }: WorkflowProgressProps) {
+export default function WorkflowProgress({ currentStep, stepData, resultCount, done, onReset }: WorkflowProgressProps) {
+  const [expanded, setExpanded] = useState(true);
   const currentIdx = STEPS.findIndex(s => s.key === currentStep);
+  const hasVisibleSteps = currentIdx >= 0;
+  const totalElapsed = done
+    ? Object.values(stepData).reduce((sum, d) => sum + (d.elapsed ?? 0), 0)
+    : 0;
+
+  const collapsed = done && !expanded;
 
   return (
-    <div className="w-full max-w-[790px]">
-      <div className="bg-bg-1 border border-border-3 rounded-[28px] shadow-[0px_8px_22px_0px_rgba(149,157,165,0.12)] p-5">
-        <div className="flex flex-col gap-1">
-          {/* Working header */}
-          <div className="flex gap-4 items-center">
-            <Loader2 size={16} className="text-fg-2 animate-spin" />
-            <span className="text-base text-fg-2">Working...</span>
-          </div>
-          <div className="flex items-start">
-            <div className="flex flex-col items-center px-2 w-4">
-              <div className="w-px flex-1 bg-border-3 min-h-[12px]" />
+    <div className="workflow-progress">
+      <div className={`workflow-card${collapsed ? ' workflow-card--collapsed' : ''}`}>
+        <div className="workflow-steps">
+          {/* Working / Worked header */}
+          <div className="workflow-row">
+            {!done && <Loader2 size={16} className="workflow-spinner" />}
+            <div
+              className={`workflow-header-left${done ? ' workflow-row--toggle' : ''}`}
+              onClick={done ? () => setExpanded(prev => !prev) : undefined}
+            >
+              <span className="workflow-label">
+                {done ? `Worked for ${totalElapsed}s` : 'Working...'}
+              </span>
+              {done && (
+                <ChevronDown size={16} className={`workflow-chevron${expanded ? ' workflow-chevron--open' : ''}`} />
+              )}
             </div>
+            {done && onReset && (
+              <Button tone="contrast" variant="outline" size="sm" onClick={onReset}>
+                Try Another?
+              </Button>
+            )}
           </div>
 
-          {STEPS.map((step, i) => {
-            const Icon = step.icon;
-            const isDone = i < currentIdx;
-            const isFuture = i > currentIdx;
+          {!collapsed && (
+            <>
+              {hasVisibleSteps && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
 
-            if (isFuture) return null;
+              {STEPS.map((step, i) => {
+                const Icon = step.icon;
+                const isDone = i < currentIdx;
+                const isFuture = i > currentIdx;
 
-            const elapsed = stepData?.[step.key]?.elapsed;
-            let label = step.label;
-            if (isDone && elapsed) {
-              label = `${step.label} for ${elapsed}s`;
-            }
+                if (isFuture) return null;
 
-            return (
-              <div key={step.key}>
-                <div className="flex gap-4 items-center w-full">
-                  <div className="flex items-center shrink-0">
-                    <Icon size={16} className="text-fg-2" />
-                  </div>
-                  <div className="flex items-center gap-2 flex-1">
-                    <span className="text-base text-fg-2 whitespace-nowrap">{label}</span>
-                    {step.key === 'searching' && resultCount > 0 && (
-                      <span className="text-base text-fg-2 ml-auto">{resultCount} results</span>
-                    )}
-                  </div>
-                </div>
-                {i < STEPS.length - 1 && !isFuture && (
-                  <div className="flex items-start">
-                    <div className="flex flex-col items-center px-2 w-4">
-                      <div className="w-px flex-1 bg-border-3 min-h-[12px]" />
+                const isLastVisible = i === currentIdx;
+                const elapsed = stepData?.[step.key]?.elapsed;
+                let label = step.label;
+                if (isDone && elapsed) {
+                  label = `${step.label} for ${elapsed}s`;
+                }
+
+                return (
+                  <div key={step.key}>
+                    <div className="workflow-row">
+                      <Icon size={16} className="workflow-icon" />
+                      <div className="workflow-row-inner">
+                        <span className="workflow-label">{label}</span>
+                        {step.key === 'searching' && resultCount > 0 && (
+                          <span className="workflow-label workflow-result-count">{resultCount} results</span>
+                        )}
+                      </div>
                     </div>
+                    {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                );
+              })}
+            </>
+          )}
         </div>
       </div>
+
     </div>
   );
 }

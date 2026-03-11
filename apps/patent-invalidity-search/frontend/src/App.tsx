@@ -45,6 +45,22 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const resetApp = useCallback(() => {
+    setPhase(PHASE.UPLOAD);
+    setFile(null);
+    setContext('');
+    setSessionId(null);
+    setClaims([]);
+    setMetadata(null);
+    setCurrentStep('');
+    setStepData({});
+    setResultCount(0);
+    setReport(null);
+    setStrategy(null);
+    setError(null);
+    setLoading(false);
+  }, []);
+
   const handleSearch = useCallback(async () => {
     if (!file) return;
     setLoading(true);
@@ -150,7 +166,7 @@ export default function App() {
             Patent Invalidity Search
           </h1>
           <p className="app-hero-subtitle">
-            Upload a patent or enter a valid application number from uspto.gov.
+            Upload a valid patent and optionally provide additional context if needed.
             Receive an industry-grade invalidity search table.
           </p>
         </div>
@@ -208,6 +224,8 @@ export default function App() {
                 currentStep="synthesizing"
                 stepData={stepData}
                 resultCount={resultCount}
+                done
+                onReset={resetApp}
               />
               <ReportViewer
                 report={report as any}

@@ -15,6 +15,7 @@
   --color-btn-disabled-fg: var(--fg-disabled);
   --color-success: var(--fill-success-strong);
   --color-error: var(--fill-error-strong);
+  --color-fg-on-color: var(--fg-on-color);
 }
 
 body {
@@ -33,24 +34,21 @@ button {
   font-family: inherit;
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-200%) rotate(20deg); }
-  100% { transform: translateX(200%) rotate(20deg); }
-}
-
 .skeleton {
-  background: var(--fill-muted);
+  background: linear-gradient(
+    90deg,
+    var(--fill-muted) 33%,
+    var(--fill-muted-hover) 50%,
+    var(--fill-muted) 67%
+  );
+  background-size: 300% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
   border-radius: 128px;
-  position: relative;
-  overflow: hidden;
 }
 
-.skeleton::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
-  animation: shimmer 2s infinite;
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @keyframes spin {

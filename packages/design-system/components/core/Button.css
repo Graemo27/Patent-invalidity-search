@@ -105,11 +105,11 @@
   border-color: var(--border-subtle);
 }
 .btn--critical-outline:hover:not(:disabled) {
-  background: var(--fill-transparent-hover);
+  background: var(--fill-match-hover);
   border-color: var(--border-error-base);
 }
 .btn--critical-outline:active:not(:disabled) {
-  background: var(--fill-transparent-active);
+  background: var(--fill-match-active);
 }
 
 /* --- Contrast --- */
@@ -127,11 +127,11 @@
   border-color: var(--border-subtle);
 }
 .btn--contrast-outline:hover:not(:disabled) {
-  background: var(--fill-transparent-hover);
+  background: var(--fill-match-hover);
   border-color: var(--border-subtle-hover);
 }
 .btn--contrast-outline:active:not(:disabled) {
-  background: var(--fill-transparent-active);
+  background: var(--fill-match-active);
 }
 
 .btn--contrast-ghost {
@@ -139,8 +139,8 @@
   color: var(--fg-base);
   border-color: transparent;
 }
-.btn--contrast-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
-.btn--contrast-ghost:active:not(:disabled) { background: var(--fill-transparent-active); }
+.btn--contrast-ghost:hover:not(:disabled) { background: var(--fill-match-hover); }
+.btn--contrast-ghost:active:not(:disabled) { background: var(--fill-match-active); }
 
 /* --- Default --- */
 .btn--default-solid {
@@ -157,11 +157,11 @@
   border-color: var(--border-subtle);
 }
 .btn--default-outline:hover:not(:disabled) {
-  background: var(--fill-transparent-hover);
+  background: var(--fill-match-hover);
   border-color: var(--border-subtle-hover);
 }
 .btn--default-outline:active:not(:disabled) {
-  background: var(--fill-transparent-active);
+  background: var(--fill-match-active);
 }
 
 .btn--default-ghost {
@@ -169,5 +169,5 @@
   color: var(--fg-base);
   border-color: transparent;
 }
-.btn--default-ghost:hover:not(:disabled) { background: var(--fill-transparent-hover); }
-.btn--default-ghost:active:not(:disabled) { background: var(--fill-transparent-active); }
+.btn--default-ghost:hover:not(:disabled) { background: var(--fill-match-hover); }
+.btn--default-ghost:active:not(:disabled) { background: var(--fill-match-active); }

@@ -71,7 +71,7 @@ Interactive elements only (buttons, toggles, chips). Always provide rest, hover,
 `--fill-match`, `--fill-match-raised`, `--fill-match-outset`, `--fill-match-outset-raised`
 
 **Special:**
-`--fill-disabled`, `--fill-transparent` (with hover/active)
+`--fill-disabled`, `--fill-alpha` (with hover/active)
 
 **Colored fills** (each follows muted/subtle/base/strong pattern with hover/active):
 `--fill-brand-*` (blue), `--fill-purple-*`, `--fill-error-*` (red), `--fill-warning-*` (yellow), `--fill-success-*` (green)

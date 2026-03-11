@@ -1,5 +1,9 @@
 /* Topbar (header) */
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-base);
   padding: var(--spacing-400) var(--spacing-800);
 }
 
