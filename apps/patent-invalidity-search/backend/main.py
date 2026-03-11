@@ -121,7 +121,14 @@ async def run_search(session_id: str, body: SearchRequest):
             yield _sse("step", {"step": "thinking", "message": "Determining search strategy...", "elapsed": 4})
 
             # Step 2: Generate search strategy
-            strategy = await generate_search_strategy(patent_data, chosen_claims, domain_context)
+            strategy_task = asyncio.create_task(
+                generate_search_strategy(patent_data, chosen_claims, domain_context)
+            )
+            while not strategy_task.done():
+                await asyncio.sleep(5)
+                if not strategy_task.done():
+                    yield ": keepalive\n\n"
+            strategy = strategy_task.result()
             session["strategy"] = strategy
 
             yield _sse("step", {"step": "searching", "message": "Searching for prior art...", "elapsed": 7})
@@ -130,7 +137,12 @@ async def run_search(session_id: str, body: SearchRequest):
             async def progress_cb(step, message):
                 pass  # SSE already sent above; real-time sub-updates would need a queue
 
-            search_results = await execute_search(strategy, progress_cb)
+            search_task = asyncio.create_task(execute_search(strategy, progress_cb))
+            while not search_task.done():
+                await asyncio.sleep(5)
+                if not search_task.done():
+                    yield ": keepalive\n\n"
+            search_results = search_task.result()
             session["search_results"] = search_results
 
             total_results = sum(len(v) for v in search_results.values())
@@ -141,10 +153,18 @@ async def run_search(session_id: str, body: SearchRequest):
                 "elapsed": 16,
             })
 
-            # Step 4: Synthesis
+            # Step 4: Synthesis (send keepalives to prevent Render proxy timeout)
             yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates...", "elapsed": 19})
 
-            report = await synthesize_report(patent_data, chosen_claims, search_results, strategy)
+            synthesis_task = asyncio.create_task(
+                synthesize_report(patent_data, chosen_claims, search_results, strategy)
+            )
+            while not synthesis_task.done():
+                await asyncio.sleep(5)
+                if not synthesis_task.done():
+                    yield ": keepalive\n\n"
+
+            report = synthesis_task.result()
             session["report"] = report
 
             yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding...", "elapsed": 22})
