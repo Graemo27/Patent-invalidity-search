@@ -186,7 +186,15 @@ async def run_search(session_id: str, body: SearchRequest):
             traceback.print_exc()
             yield _sse("error", {"message": str(e)})
 
-    return StreamingResponse(event_stream(), media_type="text/event-stream")
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
 
 
 @app.get("/api/download/{session_id}/csv")

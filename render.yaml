@@ -9,7 +9,7 @@ services:
       npm install &&
       npm run build:patent &&
       pip install -r apps/patent-invalidity-search/backend/requirements.txt
-    startCommand: cd apps/patent-invalidity-search && python3 -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    startCommand: cd apps/patent-invalidity-search && python3 -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 300
     envVars:
       - key: YDC_API_KEY
         sync: false
