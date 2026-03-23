@@ -139,7 +139,12 @@ export default function App() {
                 setCurrentStep(data.step);
                 setStepData(prev => ({
                   ...prev,
-                  [data.step]: { elapsed: data.elapsed, message: data.message },
+                  [data.step]: { ...prev[data.step], message: data.message },
+                }));
+              } else if (eventType === 'step_done') {
+                setStepData(prev => ({
+                  ...prev,
+                  [data.step]: { ...prev[data.step], elapsed: data.elapsed },
                 }));
                 if (data.result_count) setResultCount(data.result_count);
               } else if (eventType === 'complete') {

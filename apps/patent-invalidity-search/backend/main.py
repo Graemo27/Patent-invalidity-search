@@ -105,7 +105,7 @@ async def run_search(session_id: str, body: SearchRequest):
             step_start = time.time()
 
             # Step 1: Domain research via YDC
-            yield _sse("step", {"step": "analyzing", "message": "Analyzing patent...", "elapsed": 0})
+            yield _sse("step", {"step": "analyzing", "message": "Analyzing patent..."})
 
             import httpx
 
@@ -121,9 +121,9 @@ async def run_search(session_id: str, body: SearchRequest):
                 except Exception:
                     domain_context = patent_data["metadata"].get("abstract", "")
 
-            analyzing_elapsed = round(time.time() - step_start)
+            yield _sse("step_done", {"step": "analyzing", "elapsed": round(time.time() - step_start)})
             step_start = time.time()
-            yield _sse("step", {"step": "thinking", "message": "Determining search strategy...", "elapsed": analyzing_elapsed})
+            yield _sse("step", {"step": "thinking", "message": "Determining search strategy..."})
 
             # Step 2: Generate search strategy
             strategy_task = asyncio.create_task(
@@ -136,9 +136,9 @@ async def run_search(session_id: str, body: SearchRequest):
             strategy = strategy_task.result()
             session["strategy"] = strategy
 
-            thinking_elapsed = round(time.time() - step_start)
+            yield _sse("step_done", {"step": "thinking", "elapsed": round(time.time() - step_start)})
             step_start = time.time()
-            yield _sse("step", {"step": "searching", "message": "Searching for prior art...", "elapsed": thinking_elapsed})
+            yield _sse("step", {"step": "searching", "message": "Searching for prior art..."})
 
             # Step 3: Execute searches
             async def progress_cb(step, message):
@@ -152,18 +152,12 @@ async def run_search(session_id: str, body: SearchRequest):
             search_results = search_task.result()
             session["search_results"] = search_results
 
-            searching_elapsed = round(time.time() - step_start)
-            step_start = time.time()
             total_results = sum(len(v) for v in search_results.values())
-            yield _sse("step", {
-                "step": "analyzing_results",
-                "message": f"Analyzing {total_results} result sets...",
-                "result_count": total_results,
-                "elapsed": searching_elapsed,
-            })
+            yield _sse("step_done", {"step": "searching", "elapsed": round(time.time() - step_start), "result_count": total_results})
+            step_start = time.time()
 
             # Step 4: Synthesis (send keepalives to prevent Render proxy timeout)
-            yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates...", "elapsed": 0})
+            yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates..."})
 
             synthesis_task = asyncio.create_task(
                 synthesize_report(patent_data, chosen_claims, search_results, strategy)
@@ -176,8 +170,8 @@ async def run_search(session_id: str, body: SearchRequest):
             report = synthesis_task.result()
             session["report"] = report
 
-            determining_elapsed = round(time.time() - step_start)
-            yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding...", "elapsed": determining_elapsed})
+            yield _sse("step_done", {"step": "determining", "elapsed": round(time.time() - step_start)})
+            yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding..."})
 
             # Step 5: Generate deliverables
             csv_data = generate_csv(report)
