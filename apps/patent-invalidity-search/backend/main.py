@@ -101,6 +101,9 @@ async def run_search(session_id: str, body: SearchRequest):
 
     async def event_stream():
         try:
+            import time
+            step_start = time.time()
+
             # Step 1: Domain research via YDC
             yield _sse("step", {"step": "analyzing", "message": "Analyzing patent...", "elapsed": 0})
 
@@ -118,7 +121,9 @@ async def run_search(session_id: str, body: SearchRequest):
                 except Exception:
                     domain_context = patent_data["metadata"].get("abstract", "")
 
-            yield _sse("step", {"step": "thinking", "message": "Determining search strategy...", "elapsed": 4})
+            analyzing_elapsed = round(time.time() - step_start)
+            step_start = time.time()
+            yield _sse("step", {"step": "thinking", "message": "Determining search strategy...", "elapsed": analyzing_elapsed})
 
             # Step 2: Generate search strategy
             strategy_task = asyncio.create_task(
@@ -131,7 +136,9 @@ async def run_search(session_id: str, body: SearchRequest):
             strategy = strategy_task.result()
             session["strategy"] = strategy
 
-            yield _sse("step", {"step": "searching", "message": "Searching for prior art...", "elapsed": 7})
+            thinking_elapsed = round(time.time() - step_start)
+            step_start = time.time()
+            yield _sse("step", {"step": "searching", "message": "Searching for prior art...", "elapsed": thinking_elapsed})
 
             # Step 3: Execute searches
             async def progress_cb(step, message):
@@ -145,16 +152,18 @@ async def run_search(session_id: str, body: SearchRequest):
             search_results = search_task.result()
             session["search_results"] = search_results
 
+            searching_elapsed = round(time.time() - step_start)
+            step_start = time.time()
             total_results = sum(len(v) for v in search_results.values())
             yield _sse("step", {
                 "step": "analyzing_results",
                 "message": f"Analyzing {total_results} result sets...",
                 "result_count": total_results,
-                "elapsed": 16,
+                "elapsed": searching_elapsed,
             })
 
             # Step 4: Synthesis (send keepalives to prevent Render proxy timeout)
-            yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates...", "elapsed": 19})
+            yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates...", "elapsed": 0})
 
             synthesis_task = asyncio.create_task(
                 synthesize_report(patent_data, chosen_claims, search_results, strategy)
@@ -167,7 +176,8 @@ async def run_search(session_id: str, body: SearchRequest):
             report = synthesis_task.result()
             session["report"] = report
 
-            yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding...", "elapsed": 22})
+            determining_elapsed = round(time.time() - step_start)
+            yield _sse("step", {"step": "synthesizing", "message": "Synthesizing and responding...", "elapsed": determining_elapsed})
 
             # Step 5: Generate deliverables
             csv_data = generate_csv(report)
@@ -240,6 +250,18 @@ async def get_report(session_id: str):
         "strategy": session.get("strategy"),
         "metadata": session.get("patent_data", {}).get("metadata"),
     }
+
+
+SAMPLE_DIR = pathlib.Path(__file__).resolve().parent.parent / "sample-patents"
+
+
+@app.get("/api/sample-patents/{filename}")
+async def get_sample_patent(filename: str):
+    safe_name = pathlib.Path(filename).name
+    file_path = SAMPLE_DIR / safe_name
+    if not file_path.is_file() or not safe_name.endswith(".pdf"):
+        raise HTTPException(404, "Sample patent not found")
+    return FileResponse(file_path, media_type="application/pdf", filename=safe_name)
 
 
 def _sse(event: str, data: dict) -> str:

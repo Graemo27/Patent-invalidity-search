@@ -61,6 +61,13 @@ export default function App() {
     setLoading(false);
   }, []);
 
+  const loadSamplePatent = useCallback(async (filename: string) => {
+    const resp = await fetch(`/api/sample-patents/${filename}`);
+    if (!resp.ok) return;
+    const blob = await resp.blob();
+    setFile(new File([blob], filename, { type: 'application/pdf' }));
+  }, []);
+
   const handleSearch = useCallback(async () => {
     if (!file) return;
     setLoading(true);
@@ -166,7 +173,10 @@ export default function App() {
           </h1>
           <p className="app-hero-subtitle">
             Upload a patent and optionally provide additional context if needed.
-            Receive an industry-grade invalidity search table.
+            {' '}Try{' '}
+            <a className="app-sample-link" onClick={() => loadSamplePatent('US_20180209628_A1_I.pdf')}>portable lighting devices</a>
+            {' '}or{' '}
+            <a className="app-sample-link" onClick={() => loadSamplePatent('US_20220024575_A1_I.pdf')}>paramotor with contrarotation</a>.
           </p>
         </div>
 

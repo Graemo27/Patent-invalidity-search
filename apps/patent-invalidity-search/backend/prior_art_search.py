@@ -60,7 +60,7 @@ async def ydc_agent(client: httpx.AsyncClient, query: str) -> dict:
             "agent": "advanced",
             "tools": [{"type": "research"}],
             "stream": False,
-            "workflow_config": {"max_workflow_steps": 5},
+            "workflow_config": {"max_workflow_steps": 3},
         },
         headers={"Authorization": f"Bearer {YDC_AGENT_API_KEY}"},
         timeout=180,
@@ -108,7 +108,7 @@ async def execute_search(strategy: dict, progress_callback=None) -> dict:
         for bucket in strategy.get("concept_buckets", []):
             query = f"Prior art patents for: {bucket['description']} before {bucket.get('priority_date', '2020')}"
             research_tasks.append(
-                bounded(_retry(ydc_research, client, query, "exhaustive"))
+                bounded(_retry(ydc_research, client, query, "standard"))
             )
 
         # Phase 2: Targeted search queries

@@ -24,6 +24,15 @@ const STEPS = [
   { key: 'synthesizing', icon: AlignLeft, label: 'Synthesizing and responding' },
 ];
 
+function formatDuration(seconds: number): string {
+  if (seconds >= 60) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return s > 0 ? `${m}m ${s}s` : `${m}m`;
+  }
+  return `${seconds}s`;
+}
+
 export default function WorkflowProgress({ currentStep, stepData, resultCount, done, onReset }: WorkflowProgressProps) {
   const [expanded, setExpanded] = useState(true);
   const currentIdx = STEPS.findIndex(s => s.key === currentStep);
@@ -46,7 +55,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, d
               onClick={done ? () => setExpanded(prev => !prev) : undefined}
             >
               <span className="workflow-label">
-                {done ? `Worked for ${totalElapsed}s` : 'Working...'}
+                {done ? `Worked for ${formatDuration(totalElapsed)}` : 'Working...'}
               </span>
               {done && (
                 <ChevronDown size={16} className={`workflow-chevron${expanded ? ' workflow-chevron--open' : ''}`} />
@@ -74,7 +83,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, d
                 const elapsed = stepData?.[step.key]?.elapsed;
                 let label = step.label;
                 if (isDone && elapsed) {
-                  label = `${step.label} for ${elapsed}s`;
+                  label = `${step.label} for ${formatDuration(elapsed)}`;
                 }
 
                 return (
