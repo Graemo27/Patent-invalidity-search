@@ -1,20 +1,9 @@
 {
-  "name": "graemkrietzmanprod",
+  "name": "patent-invalidity-search",
   "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "packages/*",
-    "apps/*/frontend"
-  ],
   "scripts": {
-    "dev:design-system": "npm run dev --workspace=apps/design-system/frontend",
-    "dev:patent": "npm run dev --workspace=apps/patent-invalidity-search/frontend",
-    "build:design-system": "npm run build --workspace=apps/design-system/frontend",
-    "build:patent": "npm run build --workspace=apps/patent-invalidity-search/frontend"
-  },
-  "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "typescript": "^5.9.3"
+    "dev": "npm run dev --prefix app/patent-invalidity-search/frontend",
+    "build": "npm run build --prefix app/patent-invalidity-search/frontend"
   }
 }

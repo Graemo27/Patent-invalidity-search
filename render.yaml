@@ -1,15 +1,10 @@
 services:
   - type: web
-    name: patent-invalidity-search
+    name: patent-invalidity-search-api
     runtime: python
-    region: oregon
-    plan: free
-    rootDir: .
-    buildCommand: |
-      npm install &&
-      npm run build:patent &&
-      pip install -r apps/patent-invalidity-search/backend/requirements.txt
-    startCommand: cd apps/patent-invalidity-search && python3 -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 300
+    rootDir: app/patent-invalidity-search
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python3 -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 300
     envVars:
       - key: YDC_API_KEY
         sync: false
@@ -17,7 +12,3 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: PYTHON_VERSION
-        value: "3.11"
-      - key: NODE_VERSION
-        value: "20"
