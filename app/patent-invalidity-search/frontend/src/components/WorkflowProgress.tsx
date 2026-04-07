@@ -136,7 +136,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                           const recent = recentSources?.[db.key];
                           // Show hostname + path (e.g. patents.google.com/patent/US20180209628A1)
                           // so the user can see which specific document is being analyzed.
-                          // CSS truncates with ellipsis at max-width: 180px.
+                          // CSS truncates with ellipsis.
                           const displayUrl = recent?.url
                             ? recent.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
                             : null;
