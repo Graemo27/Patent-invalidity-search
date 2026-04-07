@@ -74,8 +74,8 @@ export default function App() {
       } catch {
         if (cancelled) return;
         // Retry with a short delay while the instance is still spinning up.
-        if (attempt < 30) {
-          window.setTimeout(() => { void pingHealth(attempt + 1); }, 3000);
+        if (attempt < 90) {
+          window.setTimeout(() => { void pingHealth(attempt + 1); }, 1000);
         }
       }
     };
@@ -114,7 +114,6 @@ export default function App() {
       if (!resp.ok) throw new Error(`Failed to load sample (${resp.status})`);
       const blob = await resp.blob();
       setFile(new File([blob], filename, { type: 'application/pdf' }));
-      setBackendStatus('ready');
     } catch (err) {
       setError('Could not load sample patent — the server may be waking up, please try again in a moment.');
     } finally {
