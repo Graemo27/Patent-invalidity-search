@@ -114,6 +114,7 @@ export default function App() {
       if (!resp.ok) throw new Error(`Failed to load sample (${resp.status})`);
       const blob = await resp.blob();
       setFile(new File([blob], filename, { type: 'application/pdf' }));
+      setBackendStatus('ready');
     } catch (err) {
       setError('Could not load sample patent — the server may be waking up, please try again in a moment.');
     } finally {
@@ -134,6 +135,7 @@ export default function App() {
       if (!uploadResp.ok) throw new Error('Upload failed');
       const { session_id } = await uploadResp.json();
       setSessionId(session_id);
+      setBackendStatus('ready');
 
       // Analyze
       setPhase(PHASE.ANALYZING);
