@@ -1,3 +1,69 @@
+/* ========== FONT FACE DECLARATIONS ========== */
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-100-webfont.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-200-webfont.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-300-webfont.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-400-webfont.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-500-webfont.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-600-webfont.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-700-webfont.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lumen Sans';
+  src: url('/fonts/lumen_sans-800-webfont.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /**
  * Typography tokens — System Foundations
  * Token format: --[category]-[scale]-[property]

@@ -213,8 +213,9 @@ export default function App() {
             <>
               <WorkflowProgress
                 currentStep="analyzing"
-                stepData={{ analyzing: { elapsed: 4, message: 'Analyzed patent' } }}
+                stepData={stepData}
                 resultCount={0}
+                paused
               />
               <ClaimSelector claims={claims} onSubmit={handleClaimSubmit} />
             </>
@@ -228,7 +229,7 @@ export default function App() {
                 stepData={stepData}
                 resultCount={resultCount}
               />
-              <ReportViewer loading={true} />
+              <ReportViewer loading={currentStep === 'synthesizing'} />
             </>
           )}
 
