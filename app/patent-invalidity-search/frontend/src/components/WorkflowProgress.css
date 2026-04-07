@@ -106,12 +106,16 @@
   display: flex;
   flex-direction: row;
   gap: 16px;
+  width: 100%;
 }
 
 .workflow-db-item-inner {
   display: flex;
   flex-direction: column;
   gap: 0px;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 
 .workflow-db-header {
@@ -165,6 +169,8 @@
   gap: 8px;
   padding-top: 8px;
   padding-bottom: 8px;
+  width: 100%;
+  min-width: 0;
 }
 
 .workflow-db-count {
@@ -181,6 +187,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
+  flex: 1;
 }
 
 .workflow-db-source--animate {
@@ -202,6 +209,10 @@
 }
 
 .workflow-db-url {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
   font-family: var(--body-xsmall-family);
   font-size: var(--body-xsmall-font-size);
   font-weight: var(--body-xsmall-weight);
@@ -211,7 +222,65 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+}
+
+/* ========== SYNTHESIS SUB-TASK LIST ========== */
+
+.workflow-synth-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding-top: 6px;
+}
+
+.workflow-synth-item {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  width: 100%;
+}
+
+.workflow-synth-item-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.workflow-synth-item:last-child .workflow-db-line-fill {
+  height: 20px;
+}
+
+.workflow-synth-icon {
+  flex-shrink: 0;
+}
+
+.workflow-synth-icon--running {
+  color: var(--fg-subtle);
+  animation: workflow-synth-spin 1s linear infinite;
+}
+
+.workflow-synth-icon--done {
+  color: var(--fg-success-subtle, var(--fg-base));
+}
+
+@keyframes workflow-synth-spin {
+  to { transform: rotate(360deg); }
+}
+
+.workflow-synth-label {
+  font-family: var(--body-small-family);
+  font-size: var(--body-small-font-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  color: var(--fg-base);
+}
+
+.workflow-synth-label--running {
+  color: var(--fg-base);
 }
 
 .workflow-line-wrap {
