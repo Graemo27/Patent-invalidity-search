@@ -141,14 +141,29 @@ async def run_search(session_id: str, body: SearchRequest):
             yield _sse("step", {"step": "searching", "message": "Searching for prior art..."})
 
             # Step 3: Execute searches
-            async def progress_cb(step, message):
-                pass  # SSE already sent above; real-time sub-updates would need a queue
+            source_queue: asyncio.Queue = asyncio.Queue()
+
+            async def progress_cb(event_type, payload):
+                await source_queue.put((event_type, payload))
 
             search_task = asyncio.create_task(execute_search(strategy, progress_cb))
+            last_keepalive = time.time()
             while not search_task.done():
-                await asyncio.sleep(5)
-                if not search_task.done():
+                await asyncio.sleep(0.1)
+                # Drain any queued source events
+                while not source_queue.empty():
+                    event_type, payload = source_queue.get_nowait()
+                    if event_type == "source":
+                        yield _sse("source", payload)
+                # Send keepalive every 5 seconds
+                if time.time() - last_keepalive >= 5:
                     yield ": keepalive\n\n"
+                    last_keepalive = time.time()
+            # Drain remaining events after task completes
+            while not source_queue.empty():
+                event_type, payload = source_queue.get_nowait()
+                if event_type == "source":
+                    yield _sse("source", payload)
             search_results = search_task.result()
             session["search_results"] = search_results
 

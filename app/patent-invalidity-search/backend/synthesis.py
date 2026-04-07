@@ -1,40 +1,54 @@
 import json
 import anthropic
 from backend.config import ANTHROPIC_API_KEY
+from backend.prior_art_search import extract_items
 
 
 def _flatten_search_results(search_results: dict) -> str:
-    """Convert search results into a text summary for the LLM."""
-    sections = []
+    """Convert search results into a text summary for the LLM.
+
+    For each raw API response we:
+      1. Surface any LLM-generated answer text (research/agent endpoints
+         return it under `output.content` or legacy `answer`/`response`).
+      2. List the structured source rows extracted via `extract_items`,
+         deduped by URL across the whole report.
+    """
+    sections: list[str] = []
+    seen_urls: set[str] = set()
 
     for source, data_list in search_results.items():
         if not data_list or not isinstance(data_list, list):
             continue
-        section = f"\n=== {source.upper()} RESULTS ===\n"
-        for i, item in enumerate(data_list):
-            try:
-                if not isinstance(item, dict):
-                    section += f"\n[{source} #{i+1}] {str(item)[:500]}\n"
+        section_lines = [f"\n=== {source.upper()} RESULTS ==="]
+        for i, response in enumerate(data_list):
+            if not isinstance(response, dict):
+                section_lines.append(f"\n[{source} #{i+1}] {str(response)[:500]}")
+                continue
+
+            # 1. Answer / summary text from research and agent endpoints
+            answer_text = ""
+            output = response.get("output")
+            if isinstance(output, dict):
+                content = output.get("content")
+                if content:
+                    answer_text = str(content)
+            if not answer_text:
+                answer_text = str(response.get("answer") or response.get("response") or "")
+            if answer_text:
+                section_lines.append(f"\n[{source} #{i+1} summary] {answer_text[:2000]}")
+
+            # 2. Structured source rows
+            for item in extract_items(response):
+                url = item["url"]
+                if url and url in seen_urls:
                     continue
-                if "answer" in item:
-                    section += f"\n[{source} #{i+1}] {str(item['answer'])[:2000]}\n"
-                elif "results" in item and isinstance(item.get("results"), list):
-                    for r in item["results"][:10]:
-                        if isinstance(r, dict):
-                            title = str(r.get("title", ""))
-                            snippet = str(r.get("snippet", r.get("description", "")))
-                            url = str(r.get("url", ""))
-                            section += f"\n- {title}: {snippet[:500]} ({url})\n"
-                elif "hits" in item and isinstance(item.get("hits"), list):
-                    for h in item["hits"][:10]:
-                        section += f"\n- {json.dumps(h, default=str)[:500]}\n"
-                elif "response" in item:
-                    section += f"\n[{source} #{i+1}] {str(item['response'])[:2000]}\n"
-                else:
-                    section += f"\n[{source} #{i+1}] {json.dumps(item, default=str)[:1000]}\n"
-            except Exception:
-                section += f"\n[{source} #{i+1}] (error parsing result)\n"
-        sections.append(section)
+                if url:
+                    seen_urls.add(url)
+                title = item["title"]
+                snippet = item["snippet"]
+                section_lines.append(f"\n- {title}: {snippet[:500]} ({url})")
+
+        sections.append("\n".join(section_lines) + "\n")
 
     return "\n".join(sections)[:30000]
 

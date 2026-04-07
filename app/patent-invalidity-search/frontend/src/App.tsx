@@ -41,6 +41,8 @@ export default function App() {
   const [currentStep, setCurrentStep] = useState('');
   const [stepData, setStepData] = useState<Record<string, { elapsed?: number; message?: string }>>({});
   const [resultCount, setResultCount] = useState(0);
+  const [sourceCounts, setSourceCounts] = useState<Record<string, number>>({});
+  const [recentSources, setRecentSources] = useState<Record<string, { title: string; url: string }>>({});
   const [report, setReport] = useState<unknown>(null);
   const [strategy, setStrategy] = useState<unknown>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +58,8 @@ export default function App() {
     setCurrentStep('');
     setStepData({});
     setResultCount(0);
+    setSourceCounts({});
+    setRecentSources({});
     setReport(null);
     setStrategy(null);
     setError(null);
@@ -63,10 +67,14 @@ export default function App() {
   }, []);
 
   const loadSamplePatent = useCallback(async (filename: string) => {
-    const resp = await fetch(`${API_BASE}/api/sample-patents/${filename}`);
-    if (!resp.ok) return;
-    const blob = await resp.blob();
-    setFile(new File([blob], filename, { type: 'application/pdf' }));
+    try {
+      const resp = await fetch(`${API_BASE}/api/sample-patents/${filename}`);
+      if (!resp.ok) throw new Error(`Failed to load sample (${resp.status})`);
+      const blob = await resp.blob();
+      setFile(new File([blob], filename, { type: 'application/pdf' }));
+    } catch (err) {
+      setError('Could not load sample patent — the server may be waking up, please try again in a moment.');
+    }
   }, []);
 
   const handleSearch = useCallback(async () => {
@@ -148,6 +156,11 @@ export default function App() {
                   [data.step]: { ...prev[data.step], elapsed: data.elapsed },
                 }));
                 if (data.result_count) setResultCount(data.result_count);
+              } else if (eventType === 'source') {
+                setSourceCounts(prev => ({ ...prev, [data.db]: (prev[data.db] ?? 0) + 1 }));
+                if (data.url) {
+                  setRecentSources(prev => ({ ...prev, [data.db]: { title: data.title, url: data.url } }));
+                }
               } else if (eventType === 'complete') {
                 setReport(data.report);
                 setStrategy(data.strategy);
@@ -228,6 +241,8 @@ export default function App() {
                 currentStep={currentStep}
                 stepData={stepData}
                 resultCount={resultCount}
+                sourceCounts={sourceCounts}
+                recentSources={recentSources}
               />
               <ReportViewer loading={currentStep === 'synthesizing'} />
             </>

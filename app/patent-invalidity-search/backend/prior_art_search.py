@@ -1,8 +1,11 @@
 import asyncio
+import re
+
 import httpx
+
 from backend.config import YDC_API_KEY, YDC_AGENT_API_KEY
 
-MAX_CONCURRENT = 5
+MAX_CONCURRENT = 8
 RETRY_ATTEMPTS = 3
 RETRY_BACKOFF = 1.0
 
@@ -83,7 +86,107 @@ async def uspto_search(client: httpx.AsyncClient, query: str) -> dict:
         return await ydc_search(client, f"site:patents.google.com {query}")
 
 
+# Match a WIPO publication number (WO followed by digits) anywhere in a URL path,
+# so that e.g. patents.google.com/patent/WO2019123456A1 is classified as pct_wipo.
+_WIPO_PATH_RE = re.compile(r"/wo\d", re.IGNORECASE)
+
+
+def _classify_url(url: str) -> str:
+    """Infer which Prior Art Database a URL belongs to."""
+    url_lower = url.lower()
+    if "wipo.int" in url_lower or _WIPO_PATH_RE.search(url_lower):
+        return "pct_wipo"
+    if "patents.google.com" in url_lower:
+        return "google_patents"
+    if "uspto.gov" in url_lower:
+        return "uspto"
+    return "scholarly"
+
+
+def _normalize_item(item: dict) -> dict:
+    """Coerce a raw API result into a flat {url, title, snippet} dict."""
+    if not isinstance(item, dict):
+        return {"url": "", "title": "", "snippet": ""}
+
+    snippets = item.get("snippets")
+    if isinstance(snippets, list) and snippets:
+        snippet = str(snippets[0])
+    else:
+        snippet = item.get("snippet") or item.get("description") or ""
+
+    return {
+        "url": item.get("url") or "",
+        "title": item.get("title") or "",
+        "snippet": snippet,
+    }
+
+
+def extract_items(response: dict) -> list[dict]:
+    """Extract normalized {url, title, snippet} items from a You.com API response.
+
+    Handles the three real response shapes:
+      - /v1/search:       {"results": {"web": [...], "news": [...]}, "metadata": {...}}
+      - /v1/research:     {"output": {"content": "...", "sources": [{url, title, snippets}, ...]}}
+      - /v1/agents/runs:  output-wrapped, same `sources` convention as research
+    Plus legacy/flat shapes ({"hits": [...]} or {"results": [...]} as a flat list)
+    in case an endpoint returns something older.
+    """
+    items: list[dict] = []
+    if not isinstance(response, dict):
+        return items
+
+    # /v1/search shape: results is a dict of named buckets
+    results = response.get("results")
+    if isinstance(results, dict):
+        for bucket in ("web", "news"):
+            arr = results.get(bucket)
+            if isinstance(arr, list):
+                items.extend(_normalize_item(it) for it in arr)
+    elif isinstance(results, list):
+        # Legacy flat-list shape
+        items.extend(_normalize_item(it) for it in results)
+
+    # /v1/research and /v1/agents/runs shape: output.sources
+    output = response.get("output")
+    if isinstance(output, dict):
+        sources = output.get("sources")
+        if isinstance(sources, list):
+            items.extend(_normalize_item(it) for it in sources)
+
+    # Legacy hits shape
+    hits = response.get("hits")
+    if isinstance(hits, list):
+        items.extend(_normalize_item(it) for it in hits)
+
+    return items
+
+
+async def _emit_items(response: dict, default_db: str, progress_callback) -> list[dict]:
+    """Emit one source event per extracted item from a response."""
+    items = extract_items(response)
+    for item in items:
+        url = item["url"]
+        db = _classify_url(url) if url else default_db
+        await progress_callback("source", {
+            "db": db,
+            "title": item["title"],
+            "url": url,
+            "snippet": item["snippet"],
+        })
+    return items
+
+
 async def execute_search(strategy: dict, progress_callback=None) -> dict:
+    """Run the full prior-art search.
+
+    Every individual API call is scheduled upfront and drained progressively
+    via `asyncio.wait(..., FIRST_COMPLETED)` so that `source` events are emitted
+    to the SSE stream the instant each call returns — instead of being batched
+    until an entire phase of `asyncio.gather` finishes. Fast calls (search /
+    assignee / citation) are scheduled before slow ones (research / agent) so
+    they grab the first semaphore slots and the user sees activity within
+    seconds rather than after the slowest research call completes.
+    """
     results = {
         "ydc_research": [],
         "ydc_search": [],
@@ -100,73 +203,85 @@ async def execute_search(strategy: dict, progress_callback=None) -> dict:
             async with semaphore:
                 return await coro
 
-        # Phase 1: Research queries for each concept bucket
-        if progress_callback:
-            await progress_callback("searching", "Searching for prior art...")
+        # Each scheduled job is (bucket_hint, default_db, task). The bucket
+        # hint is where the result will be stored for synthesis; default_db is
+        # the fallback DB label for `source` events when the result has no URL
+        # to classify.
+        jobs: list[tuple[str, str, asyncio.Task]] = []
 
-        research_tasks = []
-        for bucket in strategy.get("concept_buckets", []):
-            query = f"Prior art patents for: {bucket['description']} before {bucket.get('priority_date', '2020')}"
-            research_tasks.append(
-                bounded(_retry(ydc_research, client, query, "standard"))
-            )
+        def schedule(bucket_hint: str, default_db: str, coro) -> None:
+            task = asyncio.create_task(bounded(coro))
+            jobs.append((bucket_hint, default_db, task))
 
-        # Phase 2: Targeted search queries
-        search_tasks = []
+        # ---- Fast calls first (so they grab semaphore slots immediately) ----
+
+        # Targeted search queries (Phase 2)
         for sq in strategy.get("search_queries", []):
             if sq.get("target") == "USPTO":
-                search_tasks.append(bounded(_retry(uspto_search, client, sq["query"])))
+                schedule("uspto", "uspto", _retry(uspto_search, client, sq["query"]))
             else:
-                search_tasks.append(bounded(_retry(ydc_search, client, sq["query"])))
+                schedule("ydc_search", "google_patents", _retry(ydc_search, client, sq["query"]))
 
-        # Phase 3: Assignee/inventor searches
+        # Assignee / inventor searches (Phase 3)
         for name in strategy.get("assignee_inventor_searches", []):
-            search_tasks.append(
-                bounded(_retry(ydc_search, client, f"patent inventor:{name}"))
+            schedule(
+                "ydc_search",
+                "google_patents",
+                _retry(ydc_search, client, f"patent inventor:{name}"),
             )
 
-        # Phase 4: Agent research for complex queries
-        agent_tasks = []
+        # Citation chaining (Phase 5) — was sequential before; now parallel
+        for seed in strategy.get("citation_chain_seeds", [])[:5]:
+            schedule(
+                "ydc_search",
+                "google_patents",
+                _retry(ydc_search, client, f"patent citations {seed} prior art"),
+            )
+
+        # ---- Slow calls last ----
+
+        # Research queries for each concept bucket (Phase 1)
+        for bucket in strategy.get("concept_buckets", []):
+            query = (
+                f"Prior art patents for: {bucket['description']} "
+                f"before {bucket.get('priority_date', '2020')}"
+            )
+            schedule(
+                "ydc_research",
+                "scholarly",
+                _retry(ydc_research, client, query, "standard"),
+            )
+
+        # Agent research for top concept buckets (Phase 4)
         for bucket in strategy.get("concept_buckets", [])[:3]:
             query = (
                 f"Find prior art patents that disclose {bucket['name']}: "
                 f"{bucket['description']}. Focus on patents published before the priority date."
             )
-            agent_tasks.append(bounded(_retry(ydc_agent, client, query)))
+            schedule("agent", "scholarly", _retry(ydc_agent, client, query))
 
-        # Execute all phases
-        research_results = await asyncio.gather(*research_tasks, return_exceptions=True)
-        results["ydc_research"] = [
-            r for r in research_results if isinstance(r, dict) and "error" not in r
-        ]
+        # ---- Drain progressively ----
+        meta = {task: (bucket_hint, default_db) for bucket_hint, default_db, task in jobs}
+        pending = set(meta.keys())
+        while pending:
+            done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+            for task in done:
+                bucket_hint, default_db = meta[task]
+                try:
+                    r = task.result()
+                except Exception:
+                    continue
+                if not isinstance(r, dict) or "error" in r:
+                    continue
 
-        if progress_callback:
-            await progress_callback("searching", f"Found research results, running targeted searches...")
-
-        search_results = await asyncio.gather(*search_tasks, return_exceptions=True)
-        for r in search_results:
-            if isinstance(r, dict) and "error" not in r:
-                # Classify based on source
-                if "results" in r or "hits" in r:
+                # uspto_search may fall back to ydc_search internally; if the
+                # response has the You.com shape, route it to the ydc bucket.
+                if bucket_hint == "uspto" and ("results" in r or "hits" in r):
                     results["ydc_search"].append(r)
                 else:
-                    results["uspto"].append(r)
+                    results[bucket_hint].append(r)
 
-        if progress_callback:
-            total = sum(len(v) for v in results.values())
-            await progress_callback("searching", f"Collected {total} result sets, running deep agent research...")
-
-        agent_results = await asyncio.gather(*agent_tasks, return_exceptions=True)
-        results["agent"] = [
-            r for r in agent_results if isinstance(r, dict) and "error" not in r
-        ]
-
-        # Phase 5: Citation chaining via YDC
-        for seed in strategy.get("citation_chain_seeds", [])[:5]:
-            cite_result = await _retry(
-                ydc_search, client, f"patent citations {seed} prior art"
-            )
-            if isinstance(cite_result, dict) and "error" not in cite_result:
-                results["ydc_search"].append(cite_result)
+                if progress_callback:
+                    await _emit_items(r, default_db, progress_callback)
 
     return results
