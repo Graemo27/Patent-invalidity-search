@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from backend.config import validate_env, UPLOAD_DIR
 from backend.patent_parser import parse_patent
 from backend.search_strategy import generate_search_strategy
-from backend.prior_art_search import execute_search, ydc_research
+from backend.prior_art_search import execute_search, ydc_research, extract_items
 from backend.synthesis import synthesize_report
 from backend.deliverables import generate_csv, generate_xlsx
 
@@ -173,7 +173,12 @@ async def run_search(session_id: str, body: SearchRequest):
             search_results = search_task.result()
             session["search_results"] = search_results
 
-            total_results = sum(len(v) for v in search_results.values())
+            # Count actual extracted source items, not API responses, so this
+            # matches what the frontend's per-DB ticker displays (one tick per
+            # emitted `source` event = one item from extract_items()).
+            total_results = sum(
+                len(extract_items(r)) for v in search_results.values() for r in v
+            )
             yield _sse("step_done", {"step": "searching", "elapsed": round(time.time() - step_start), "result_count": total_results})
             step_start = time.time()
 

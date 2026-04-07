@@ -93,6 +93,29 @@
   margin-left: auto;
 }
 
+/* Stacked top-3 favicons next to "{N} results" on completed searching step */
+.workflow-top-favicons {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 4px;
+  padding-right: 3px;
+}
+
+.workflow-top-favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--surface-raised, #ffffff);
+  object-fit: cover;
+  background: var(--surface-raised, #ffffff);
+  margin-right: -3px;
+  flex-shrink: 0;
+}
+
+.workflow-top-favicon:last-child {
+  margin-right: 0;
+}
+
 /* ========== PER-DATABASE SUB-LIST ========== */
 
 .workflow-db-list {
