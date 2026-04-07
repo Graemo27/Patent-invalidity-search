@@ -12,6 +12,8 @@ interface WorkflowProgressProps {
   currentStep: string;
   stepData: Record<string, StepDatum>;
   resultCount: number;
+  sourceCounts?: Record<string, number>;
+  recentSources?: Record<string, { title: string; url: string }>;
   done?: boolean;
   paused?: boolean;
   onReset?: () => void;
@@ -34,7 +36,14 @@ function formatDuration(seconds: number): string {
   return `${seconds}s`;
 }
 
-export default function WorkflowProgress({ currentStep, stepData, resultCount, done, paused, onReset }: WorkflowProgressProps) {
+const DB_SOURCES = [
+  { key: 'google_patents', label: 'Google Patents',                   favicon: '/favicons/google-patents.png' },
+  { key: 'uspto',          label: 'USPTO (USA)',                      favicon: '/favicons/uspto.png' },
+  { key: 'pct_wipo',       label: 'PCT (WIPO)',                       favicon: '/favicons/wipo.png' },
+  { key: 'scholarly',      label: 'Scholarly & Technical Literature', favicon: '/favicons/scholarly.png' },
+];
+
+export default function WorkflowProgress({ currentStep, stepData, resultCount, sourceCounts, recentSources, done, paused, onReset }: WorkflowProgressProps) {
   const [expanded, setExpanded] = useState(true);
   const currentIdx = STEPS.findIndex(s => s.key === currentStep);
   const hasVisibleSteps = currentIdx >= 0;
@@ -97,17 +106,50 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, d
                   label = `${step.label} — paused`;
                 }
 
+                const showDbList = step.key === 'searching' && isActive && sourceCounts && Object.keys(sourceCounts).length > 0;
+
                 return (
                   <div key={step.key}>
                     <div className="workflow-row">
                       <Icon size={16} className="workflow-icon" />
                       <div className="workflow-row-inner">
                         <span className={`workflow-label${isActive ? ' workflow-label--shimmer' : ''}`}>{label}</span>
-                        {step.key === 'searching' && resultCount > 0 && (
+                        {step.key === 'searching' && resultCount > 0 && !isActive && (
                           <span className="workflow-label workflow-result-count">{resultCount} results</span>
                         )}
                       </div>
                     </div>
+                    {showDbList && (
+                      <div className="workflow-db-list">
+                        {DB_SOURCES.filter(db => (sourceCounts?.[db.key] ?? 0) > 0).map(db => {
+                          const count = sourceCounts?.[db.key] ?? 0;
+                          const recent = recentSources?.[db.key];
+                          const hostname = recent?.url ? (() => { try { return new URL(recent.url).hostname.replace(/^www\./, ''); } catch { return recent.url; } })() : null;
+                          return (
+                            <div key={db.key} className="workflow-db-item">
+                              <div className="workflow-db-bullet-wrap">
+                                  <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
+                                  <div className="workflow-db-line-fill"></div>
+                                </div>
+                              <div className="workflow-db-item-inner">  
+                                <div className="workflow-db-header">
+                                  <span className="workflow-db-label">{db.label}</span>
+                                </div>
+                                <div className="workflow-db-detail">
+                                  <span className="workflow-db-count">Analyzing {count} {count === 1 ? 'source' : 'sources'}...</span>
+                                  {recent?.url && (
+                                    <span key={recent.url} className="workflow-db-source workflow-db-source--animate">
+                                      <img className="workflow-db-favicon" src={db.favicon} alt="" aria-hidden="true" width={16} height={16} />
+                                      <span className="workflow-db-url">{hostname}</span>
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                     {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
                   </div>
                 );
