@@ -12,6 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* padding-top is animated by framer-motion (184px → 72px on upload). */
   padding: 184px var(--spacing-400) var(--spacing-1600);
 }
 
@@ -40,6 +41,64 @@
   line-height: var(--body-large-line-height);
   color: var(--fg-subtle);
   margin: var(--spacing-400) 0 0;
+}
+
+/* ===== Compact "Current patent" block (post-upload hero) ===== */
+
+.app-current-patent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--spacing-400);
+}
+
+.app-current-patent-label {
+  font-family: var(--label-small-family, var(--body-small-family));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--fg-subtle);
+}
+
+.app-current-patent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-current-patent-icon {
+  color: var(--fg-base);
+  flex-shrink: 0;
+}
+
+.app-current-patent-name {
+  font-family: var(--label-small-family, var(--body-small-family));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--fg-base);
+  white-space: nowrap;
+}
+
+.app-current-patent-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fill-subtle);
+  color: var(--fg-base);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.app-current-patent-download:hover {
+  background: var(--fill-subtle-hover);
 }
 
 .app-sample-link {

@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { File as FileIcon, Download } from 'lucide-react';
 import './App.css';
 import { API_BASE } from './config';
 import Topbar from './components/Topbar';
@@ -185,6 +187,22 @@ export default function App() {
     setLoading(false);
   }, []);
 
+  // After upload the hero collapses to a compact "Current patent" row.
+  // Anything past UPLOAD counts as compact (analyzing/claims/searching/complete).
+  const isCompactHero = phase !== PHASE.UPLOAD;
+
+  const handleDownloadCurrentPatent = useCallback(() => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, [file]);
+
   const loadSamplePatent = useCallback(async (filename: string) => {
     setSampleLoading(filename);
     setError(null);
@@ -321,28 +339,75 @@ export default function App() {
     <div className="app">
       <Topbar />
 
-      <main className="app-main">
+      <motion.main
+        className="app-main"
+        animate={{ paddingTop: isCompactHero ? 72 : 184 }}
+        transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+      >
         <div className="app-hero">
-          <h1 className="app-hero-title">
+          <motion.h1
+            className="app-hero-title"
+            animate={{
+              fontSize: isCompactHero ? 32 : 44,
+              lineHeight: isCompactHero ? '40px' : '54px',
+            }}
+            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+          >
             Patent Invalidity Search
-          </h1>
-          <p className="app-hero-subtitle">
-            Upload a patent and optionally provide additional context if needed.
-            {' '}Try{' '}
-            <a
-              className={`app-sample-link${sampleLoading === 'US_20180209628_A1_I.pdf' ? ' is-loading' : ''}`}
-              onClick={() => loadSamplePatent('US_20180209628_A1_I.pdf')}
-            >
-              portable lighting devices
-            </a>
-            {' '}or{' '}
-            <a
-              className={`app-sample-link${sampleLoading === 'US_20220024575_A1_I.pdf' ? ' is-loading' : ''}`}
-              onClick={() => loadSamplePatent('US_20220024575_A1_I.pdf')}
-            >
-              paramotor with contrarotation
-            </a>.
-          </p>
+          </motion.h1>
+          <AnimatePresence mode="wait" initial={false}>
+            {!isCompactHero ? (
+              <motion.p
+                key="subtitle"
+                className="app-hero-subtitle"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+              >
+                Upload a patent and optionally provide additional context if needed.
+                {' '}Try{' '}
+                <a
+                  className={`app-sample-link${sampleLoading === 'US_20180209628_A1_I.pdf' ? ' is-loading' : ''}`}
+                  onClick={() => loadSamplePatent('US_20180209628_A1_I.pdf')}
+                >
+                  portable lighting devices
+                </a>
+                {' '}or{' '}
+                <a
+                  className={`app-sample-link${sampleLoading === 'US_20220024575_A1_I.pdf' ? ' is-loading' : ''}`}
+                  onClick={() => loadSamplePatent('US_20220024575_A1_I.pdf')}
+                >
+                  paramotor with contrarotation
+                </a>.
+              </motion.p>
+            ) : (
+              file && (
+                <motion.div
+                  key="current-patent"
+                  className="app-current-patent"
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                >
+                  <span className="app-current-patent-label">Current patent:</span>
+                  <div className="app-current-patent-row">
+                    <FileIcon size={16} className="app-current-patent-icon" aria-hidden="true" />
+                    <span className="app-current-patent-name">{file.name}</span>
+                    <button
+                      type="button"
+                      className="app-current-patent-download"
+                      onClick={handleDownloadCurrentPatent}
+                      aria-label="Download current patent"
+                    >
+                      <Download size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </motion.div>
+              )
+            )}
+          </AnimatePresence>
         </div>
 
         <div className="app-content">
@@ -433,7 +498,7 @@ export default function App() {
             </div>
           )}
         </div>
-      </main>
+      </motion.main>
 
       <Footer />
     </div>
