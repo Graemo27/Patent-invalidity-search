@@ -32,6 +32,12 @@ app.add_middleware(
 sessions: dict[str, dict] = {}
 
 
+@app.get("/api/health")
+async def health():
+    """Lightweight health check used by the frontend to detect cold starts."""
+    return {"status": "ok"}
+
+
 @app.post("/api/upload")
 async def upload_patent(file: UploadFile = File(...)):
     if not file.filename.lower().endswith(".pdf"):
