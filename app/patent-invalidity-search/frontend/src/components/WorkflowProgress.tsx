@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Brain, Search, Scale, AlignLeft, ChevronDown } from 'lucide-react';
+import { FileText, Brain, Search, Scale, AlignLeft, ChevronDown, Check, Loader2 } from 'lucide-react';
 import Button from './Button';
 import './WorkflowProgress.css';
 
@@ -8,12 +8,18 @@ interface StepDatum {
   message?: string;
 }
 
+interface SynthSubtask {
+  label?: string;
+  status: 'running' | 'done';
+}
+
 interface WorkflowProgressProps {
   currentStep: string;
   stepData: Record<string, StepDatum>;
   resultCount: number;
   sourceCounts?: Record<string, number>;
   recentSources?: Record<string, { title: string; url: string }>;
+  synthSubtasks?: Record<string, SynthSubtask>;
   done?: boolean;
   paused?: boolean;
   onReset?: () => void;
@@ -43,7 +49,7 @@ const DB_SOURCES = [
   { key: 'scholarly',      label: 'Scholarly & Technical Literature', favicon: '/favicons/scholarly.png' },
 ];
 
-export default function WorkflowProgress({ currentStep, stepData, resultCount, sourceCounts, recentSources, done, paused, onReset }: WorkflowProgressProps) {
+export default function WorkflowProgress({ currentStep, stepData, resultCount, sourceCounts, recentSources, synthSubtasks, done, paused, onReset }: WorkflowProgressProps) {
   const [expanded, setExpanded] = useState(true);
   const currentIdx = STEPS.findIndex(s => s.key === currentStep);
   const hasVisibleSteps = currentIdx >= 0;
@@ -110,6 +116,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                 }
 
                 const showDbList = step.key === 'searching' && isActive && sourceCounts && Object.keys(sourceCounts).length > 0;
+                const showSynthList = step.key === 'determining' && isActive && synthSubtasks && Object.keys(synthSubtasks).length > 0;
 
             return (
               <div key={step.key}>
@@ -127,14 +134,19 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                         {DB_SOURCES.filter(db => (sourceCounts?.[db.key] ?? 0) > 0).map(db => {
                           const count = sourceCounts?.[db.key] ?? 0;
                           const recent = recentSources?.[db.key];
-                          const hostname = recent?.url ? (() => { try { return new URL(recent.url).hostname.replace(/^www\./, ''); } catch { return recent.url; } })() : null;
+                          // Show hostname + path (e.g. patents.google.com/patent/US20180209628A1)
+                          // so the user can see which specific document is being analyzed.
+                          // CSS truncates with ellipsis at max-width: 180px.
+                          const displayUrl = recent?.url
+                            ? recent.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
+                            : null;
                           return (
                             <div key={db.key} className="workflow-db-item">
                               <div className="workflow-db-bullet-wrap">
                                   <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
                                   <div className="workflow-db-line-fill"></div>
                                 </div>
-                              <div className="workflow-db-item-inner">  
+                              <div className="workflow-db-item-inner">
                                 <div className="workflow-db-header">
                                   <span className="workflow-db-label">{db.label}</span>
                                 </div>
@@ -143,7 +155,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                                   {recent?.url && (
                                     <span key={recent.url} className="workflow-db-source workflow-db-source--animate">
                                       <img className="workflow-db-favicon" src={db.favicon} alt="" aria-hidden="true" width={16} height={16} />
-                                      <span className="workflow-db-url">{hostname}</span>
+                                      <span className="workflow-db-url">{displayUrl}</span>
                                     </span>
                                   )}
                                 </div>
@@ -151,6 +163,28 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                             </div>
                           );
                         })}
+                      </div>
+                    )}
+                    {showSynthList && (
+                      <div className="workflow-synth-list">
+                        {Object.entries(synthSubtasks!).map(([key, task]) => (
+                          <div key={key} className="workflow-synth-item">
+                            <div className="workflow-db-bullet-wrap">
+                              <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
+                              <div className="workflow-db-line-fill"></div>
+                            </div>
+                            <div className="workflow-synth-item-inner">
+                              {task.status === 'done' ? (
+                                <Check size={14} className="workflow-synth-icon workflow-synth-icon--done" aria-hidden="true" />
+                              ) : (
+                                <Loader2 size={14} className="workflow-synth-icon workflow-synth-icon--running" aria-hidden="true" />
+                              )}
+                              <span className={`workflow-synth-label${task.status === 'running' ? ' workflow-synth-label--running' : ''}`}>
+                                {task.label ?? key}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     )}
                     {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}

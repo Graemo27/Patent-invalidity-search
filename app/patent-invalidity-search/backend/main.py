@@ -177,16 +177,32 @@ async def run_search(session_id: str, body: SearchRequest):
             yield _sse("step_done", {"step": "searching", "elapsed": round(time.time() - step_start), "result_count": total_results})
             step_start = time.time()
 
-            # Step 4: Synthesis
+            # Step 4: Synthesis (3 parallel Claude calls — see synthesis.py)
             yield _sse("step", {"step": "determining", "message": "Determining Section 102 and Section 103 candidates..."})
 
+            synth_queue: asyncio.Queue = asyncio.Queue()
+
+            async def synth_progress_cb(event_type, payload):
+                await synth_queue.put((event_type, payload))
+
             synthesis_task = asyncio.create_task(
-                synthesize_report(patent_data, chosen_claims, search_results, strategy)
+                synthesize_report(patent_data, chosen_claims, search_results, strategy, synth_progress_cb)
             )
+            last_keepalive = time.time()
             while not synthesis_task.done():
-                await asyncio.sleep(5)
-                if not synthesis_task.done():
+                await asyncio.sleep(0.1)
+                # Drain any queued sub-task progress events
+                while not synth_queue.empty():
+                    event_type, payload = synth_queue.get_nowait()
+                    yield _sse(event_type, payload)
+                # Send keepalive every 5 seconds
+                if time.time() - last_keepalive >= 5:
                     yield ": keepalive\n\n"
+                    last_keepalive = time.time()
+            # Drain remaining events after task completes
+            while not synth_queue.empty():
+                event_type, payload = synth_queue.get_nowait()
+                yield _sse(event_type, payload)
 
             report = synthesis_task.result()
             session["report"] = report

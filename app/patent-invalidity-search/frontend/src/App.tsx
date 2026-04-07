@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import './App.css';
 import { API_BASE } from './config';
 import Topbar from './components/Topbar';
@@ -41,8 +41,18 @@ export default function App() {
   const [currentStep, setCurrentStep] = useState('');
   const [stepData, setStepData] = useState<Record<string, { elapsed?: number; message?: string }>>({});
   const [resultCount, setResultCount] = useState(0);
-  const [sourceCounts, setSourceCounts] = useState<Record<string, number>>({});
-  const [recentSources, setRecentSources] = useState<Record<string, { title: string; url: string }>>({});
+  // The backend emits source events in tight bursts (one batch per upstream
+  // API response), which React batches into chunky count jumps. We push raw
+  // events into a per-database FIFO and drain one item per database on each
+  // tick (see ticker effect below) so all four DB counters animate in
+  // parallel at the same steady rate.
+  const sourceBufferRef = useRef<Record<string, Array<{ title?: string; url?: string }>>>({});
+  const [displayedSourceCounts, setDisplayedSourceCounts] = useState<Record<string, number>>({});
+  const [displayedRecentSources, setDisplayedRecentSources] = useState<Record<string, { title: string; url: string }>>({});
+  // Synthesis sub-tasks (3 parallel Claude calls during the "determining"
+  // step). Backend emits one synth_subtask event with status='running' per
+  // task at start, then status='done' as each finishes.
+  const [synthSubtasks, setSynthSubtasks] = useState<Record<string, { label?: string; status: 'running' | 'done' }>>({});
   const [report, setReport] = useState<unknown>(null);
   const [strategy, setStrategy] = useState<unknown>(null);
   const [error, setError] = useState<string | null>(null);
@@ -88,6 +98,51 @@ export default function App() {
     };
   }, []);
 
+  // Source ticker: drains sourceBufferRef one item at a time on a fixed
+  // interval so the per-database counts animate smoothly instead of jumping
+  // in chunks. The 1s startup delay lets the user notice the "Searching for
+  // prior art" step before the numbers start rising.
+  useEffect(() => {
+    if (phase !== PHASE.SEARCHING) return;
+
+    let started = false;
+    const startDelay = window.setTimeout(() => { started = true; }, 1000);
+
+    const interval = window.setInterval(() => {
+      if (!started) return;
+
+      // Drain one item from EACH non-empty DB buffer this tick, so all
+      // databases tick up in parallel rather than one finishing before
+      // the next starts.
+      const drained: Array<{ db: string; title?: string; url?: string }> = [];
+      for (const db of Object.keys(sourceBufferRef.current)) {
+        const item = sourceBufferRef.current[db].shift();
+        if (item) drained.push({ db, ...item });
+      }
+      if (drained.length === 0) return;
+
+      setDisplayedSourceCounts(prev => {
+        const next = { ...prev };
+        for (const { db } of drained) {
+          next[db] = (next[db] ?? 0) + 1;
+        }
+        return next;
+      });
+      setDisplayedRecentSources(prev => {
+        const next = { ...prev };
+        for (const { db, title, url } of drained) {
+          if (url) next[db] = { title: title ?? '', url };
+        }
+        return next;
+      });
+    }, 500);
+
+    return () => {
+      window.clearTimeout(startDelay);
+      window.clearInterval(interval);
+    };
+  }, [phase]);
+
   const resetApp = useCallback(() => {
     setPhase(PHASE.UPLOAD);
     setFile(null);
@@ -98,8 +153,10 @@ export default function App() {
     setCurrentStep('');
     setStepData({});
     setResultCount(0);
-    setSourceCounts({});
-    setRecentSources({});
+    sourceBufferRef.current = {};
+    setDisplayedSourceCounts({});
+    setDisplayedRecentSources({});
+    setSynthSubtasks({});
     setReport(null);
     setStrategy(null);
     setError(null);
@@ -202,10 +259,22 @@ export default function App() {
                 }));
                 if (data.result_count) setResultCount(data.result_count);
               } else if (eventType === 'source') {
-                setSourceCounts(prev => ({ ...prev, [data.db]: (prev[data.db] ?? 0) + 1 }));
-                if (data.url) {
-                  setRecentSources(prev => ({ ...prev, [data.db]: { title: data.title, url: data.url } }));
+                const db = data.db;
+                if (!sourceBufferRef.current[db]) {
+                  sourceBufferRef.current[db] = [];
                 }
+                sourceBufferRef.current[db].push({
+                  title: data.title,
+                  url: data.url,
+                });
+              } else if (eventType === 'synth_subtask') {
+                setSynthSubtasks(prev => ({
+                  ...prev,
+                  [data.key]: {
+                    label: data.label ?? prev[data.key]?.label,
+                    status: data.status,
+                  },
+                }));
               } else if (eventType === 'complete') {
                 setReport(data.report);
                 setStrategy(data.strategy);
@@ -308,8 +377,9 @@ export default function App() {
                 currentStep={currentStep}
                 stepData={stepData}
                 resultCount={resultCount}
-                sourceCounts={sourceCounts}
-                recentSources={recentSources}
+                sourceCounts={displayedSourceCounts}
+                recentSources={displayedRecentSources}
+                synthSubtasks={synthSubtasks}
               />
               <ReportViewer loading={currentStep === 'synthesizing'} />
             </>
