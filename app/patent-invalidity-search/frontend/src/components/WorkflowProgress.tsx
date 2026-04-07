@@ -118,6 +118,24 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                 const showDbList = step.key === 'searching' && isActive && sourceCounts && Object.keys(sourceCounts).length > 0;
                 const showSynthList = step.key === 'determining' && isActive && synthSubtasks && Object.keys(synthSubtasks).length > 0;
 
+                // Top 3 databases shown as stacked favicons next to
+                // "{N} results" once the searching step completes. Google
+                // Patents is always pinned as the first favicon (per design),
+                // even if it returned no sources; the remaining two slots
+                // are filled by the other databases ranked by source count.
+                const topDbs = step.key === 'searching' && !isActive && sourceCounts
+                  ? (() => {
+                      const google = DB_SOURCES.find(d => d.key === 'google_patents');
+                      const others = DB_SOURCES
+                        .filter(d => d.key !== 'google_patents')
+                        .map(d => ({ ...d, count: sourceCounts[d.key] ?? 0 }))
+                        .filter(d => d.count > 0)
+                        .sort((a, b) => b.count - a.count)
+                        .slice(0, 2);
+                      return google ? [google, ...others] : others;
+                    })()
+                  : [];
+
             return (
               <div key={step.key}>
                     <div className="workflow-row">
@@ -126,6 +144,20 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                         <span className={`workflow-label${isActive ? ' workflow-label--shimmer' : ''}`}>{label}</span>
                         {step.key === 'searching' && resultCount > 0 && !isActive && (
                           <span className="workflow-label workflow-result-count">{resultCount} results</span>
+                        )}
+                        {topDbs.length > 0 && (
+                          <span className="workflow-top-favicons" aria-hidden="true">
+                            {topDbs.map(db => (
+                              <img
+                                key={db.key}
+                                className="workflow-top-favicon"
+                                src={db.favicon}
+                                alt=""
+                                width={16}
+                                height={16}
+                              />
+                            ))}
+                          </span>
                         )}
                       </div>
                     </div>

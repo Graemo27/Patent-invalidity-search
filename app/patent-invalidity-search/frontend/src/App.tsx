@@ -51,6 +51,18 @@ export default function App() {
   const sourceBufferRef = useRef<Record<string, Array<{ title?: string; url?: string }>>>({});
   const [displayedSourceCounts, setDisplayedSourceCounts] = useState<Record<string, number>>({});
   const [displayedRecentSources, setDisplayedRecentSources] = useState<Record<string, { title: string; url: string }>>({});
+  // When backend emits step_done(searching), the source buffer may still have
+  // unrendered items. We hold all subsequent stream events in this queue and
+  // flip drainBeforeFlushRef so the ticker (a) accelerates the drain rate and
+  // (b) flushes the queue once every DB buffer is empty. This guarantees the
+  // user sees every counted source before the step transitions to determining.
+  const pendingEventsRef = useRef<Array<{ type: string; data: any }>>([]);
+  const drainBeforeFlushRef = useRef(false);
+  // Controls whether the DB source sub-list is shown in WorkflowProgress.
+  // We only flip this true (inside the same interval tick as the first drain)
+  // so React batches it with the initial count updates → all four DB rows
+  // appear in one atomic render, never one-by-one.
+  const [sourcesRevealed, setSourcesRevealed] = useState(false);
   // Synthesis sub-tasks (3 parallel Claude calls during the "determining"
   // step). Backend emits one synth_subtask event with status='running' per
   // task at start, then status='done' as each finishes.
@@ -100,6 +112,39 @@ export default function App() {
     };
   }, []);
 
+  // Applies a single SSE event to React state. Shared between the live SSE
+  // handler (normal path) and the ticker's flush logic (deferred path used
+  // when we hold events back until the source buffer drains).
+  const applyStreamEvent = useCallback((eventType: string, data: any) => {
+    if (eventType === 'step') {
+      setCurrentStep(data.step);
+      setStepData(prev => ({
+        ...prev,
+        [data.step]: { ...prev[data.step], message: data.message },
+      }));
+    } else if (eventType === 'step_done') {
+      setStepData(prev => ({
+        ...prev,
+        [data.step]: { ...prev[data.step], elapsed: data.elapsed },
+      }));
+      if (data.result_count) setResultCount(data.result_count);
+    } else if (eventType === 'synth_subtask') {
+      setSynthSubtasks(prev => ({
+        ...prev,
+        [data.key]: {
+          label: data.label ?? prev[data.key]?.label,
+          status: data.status,
+        },
+      }));
+    } else if (eventType === 'complete') {
+      setReport(data.report);
+      setStrategy(data.strategy);
+      setPhase(PHASE.COMPLETE);
+    } else if (eventType === 'error') {
+      setError(data.message);
+    }
+  }, []);
+
   // Source ticker: drains sourceBufferRef one item at a time on a fixed
   // interval so the per-database counts animate smoothly instead of jumping
   // in chunks. The 1s startup delay lets the user notice the "Searching for
@@ -117,8 +162,15 @@ export default function App() {
 
     let started = false;
     let gateOpen = false;
+    // Tracks whether we've already called setSourcesRevealed(true) for this
+    // run. Independent of gateOpen, because the timeout can flip gateOpen
+    // between interval ticks — we still need to fire the React state update
+    // on the FIRST tick that actually drains, regardless of who opened it.
+    let hasRevealed = false;
 
     const startDelay = window.setTimeout(() => { started = true; }, 1000);
+    // Fallback: open the gate regardless after SYNC_TIMEOUT_MS so a slow or
+    // missing DB doesn't block the others forever.
     const syncTimeout = window.setTimeout(() => { gateOpen = true; }, 1000 + SYNC_TIMEOUT_MS);
 
     const interval = window.setInterval(() => {
@@ -126,23 +178,63 @@ export default function App() {
 
       // Hold until every expected DB has buffered at least one source (or
       // the fallback timeout fires), so all databases reveal simultaneously.
+      // Once we're in flush mode (backend has signaled step_done(searching))
+      // searching is over — open the gate immediately so the drain isn't
+      // blocked by a DB that never returned any sources.
       if (!gateOpen) {
-        const allReady = EXPECTED_DBS.every(
-          db => (sourceBufferRef.current[db]?.length ?? 0) > 0
-        );
-        if (allReady) gateOpen = true;
-        else return;
+        if (drainBeforeFlushRef.current) {
+          gateOpen = true;
+        } else {
+          const allReady = EXPECTED_DBS.every(
+            db => (sourceBufferRef.current[db]?.length ?? 0) > 0
+          );
+          if (allReady) gateOpen = true;
+          else return;
+        }
       }
 
-      // Drain one item from EACH non-empty DB buffer this tick, so all
-      // databases tick up in parallel rather than one finishing before
-      // the next starts.
+      // While flushing the post-search backlog we drain faster so the user
+      // isn't waiting minutes for a long buffer to empty out.
+      const itemsPerDb = drainBeforeFlushRef.current ? 5 : 1;
+
+      // Drain from EACH non-empty DB buffer this tick, so all databases tick
+      // up in parallel rather than one finishing before the next starts.
       const drained: Array<{ db: string; title?: string; url?: string }> = [];
       for (const db of Object.keys(sourceBufferRef.current)) {
-        const item = sourceBufferRef.current[db].shift();
-        if (item) drained.push({ db, ...item });
+        for (let i = 0; i < itemsPerDb; i++) {
+          const item = sourceBufferRef.current[db].shift();
+          if (!item) break;
+          drained.push({ db, ...item });
+        }
       }
-      if (drained.length === 0) return;
+
+      // If buffers are empty AND we're holding queued events, this tick is
+      // the moment to release them — searching counts have caught up to the
+      // backend's actual progress, so it's safe to advance the step.
+      if (drained.length === 0) {
+        if (drainBeforeFlushRef.current) {
+          const allEmpty = Object.values(sourceBufferRef.current).every(
+            buf => buf.length === 0
+          );
+          if (allEmpty) {
+            const queued = pendingEventsRef.current;
+            pendingEventsRef.current = [];
+            drainBeforeFlushRef.current = false;
+            for (const ev of queued) {
+              applyStreamEvent(ev.type, ev.data);
+            }
+          }
+        }
+        return;
+      }
+
+      // First drain after the gate opens — flip sourcesRevealed in the same
+      // batch as the count updates so React renders all four DB rows in a
+      // single atomic commit.
+      if (!hasRevealed) {
+        hasRevealed = true;
+        setSourcesRevealed(true);
+      }
 
       setDisplayedSourceCounts(prev => {
         const next = { ...prev };
@@ -165,7 +257,7 @@ export default function App() {
       window.clearTimeout(syncTimeout);
       window.clearInterval(interval);
     };
-  }, [phase]);
+  }, [phase, applyStreamEvent]);
 
   const resetApp = useCallback(() => {
     setPhase(PHASE.UPLOAD);
@@ -178,8 +270,11 @@ export default function App() {
     setStepData({});
     setResultCount(0);
     sourceBufferRef.current = {};
+    pendingEventsRef.current = [];
+    drainBeforeFlushRef.current = false;
     setDisplayedSourceCounts({});
     setDisplayedRecentSources({});
+    setSourcesRevealed(false);
     setSynthSubtasks({});
     setReport(null);
     setStrategy(null);
@@ -286,19 +381,7 @@ export default function App() {
             try {
               const data = JSON.parse(eventData);
 
-              if (eventType === 'step') {
-                setCurrentStep(data.step);
-                setStepData(prev => ({
-                  ...prev,
-                  [data.step]: { ...prev[data.step], message: data.message },
-                }));
-              } else if (eventType === 'step_done') {
-                setStepData(prev => ({
-                  ...prev,
-                  [data.step]: { ...prev[data.step], elapsed: data.elapsed },
-                }));
-                if (data.result_count) setResultCount(data.result_count);
-              } else if (eventType === 'source') {
+              if (eventType === 'source') {
                 const db = data.db;
                 if (!sourceBufferRef.current[db]) {
                   sourceBufferRef.current[db] = [];
@@ -307,20 +390,18 @@ export default function App() {
                   title: data.title,
                   url: data.url,
                 });
-              } else if (eventType === 'synth_subtask') {
-                setSynthSubtasks(prev => ({
-                  ...prev,
-                  [data.key]: {
-                    label: data.label ?? prev[data.key]?.label,
-                    status: data.status,
-                  },
-                }));
-              } else if (eventType === 'complete') {
-                setReport(data.report);
-                setStrategy(data.strategy);
-                setPhase(PHASE.COMPLETE);
-              } else if (eventType === 'error') {
-                setError(data.message);
+              } else if (drainBeforeFlushRef.current) {
+                // We're holding events back until the source buffer drains.
+                // Queue this one — the ticker will apply it once the UI has
+                // caught up to the real source count.
+                pendingEventsRef.current.push({ type: eventType, data });
+              } else {
+                applyStreamEvent(eventType, data);
+                // step_done(searching) is the trigger to start holding back
+                // subsequent events until the buffer drains in the UI.
+                if (eventType === 'step_done' && data.step === 'searching') {
+                  drainBeforeFlushRef.current = true;
+                }
               }
             } catch {
               // Ignore parse errors in stream
@@ -333,7 +414,7 @@ export default function App() {
     } catch (err) {
       setError((err as Error).message);
     }
-  }, [sessionId, context]);
+  }, [sessionId, context, applyStreamEvent]);
 
   return (
     <div className="app">
@@ -464,8 +545,8 @@ export default function App() {
                 currentStep={currentStep}
                 stepData={stepData}
                 resultCount={resultCount}
-                sourceCounts={displayedSourceCounts}
-                recentSources={displayedRecentSources}
+                sourceCounts={sourcesRevealed ? displayedSourceCounts : undefined}
+                recentSources={sourcesRevealed ? displayedRecentSources : undefined}
                 synthSubtasks={synthSubtasks}
               />
               <ReportViewer loading={currentStep === 'synthesizing'} />
@@ -479,6 +560,7 @@ export default function App() {
                 currentStep="synthesizing"
                 stepData={stepData}
                 resultCount={resultCount}
+                sourceCounts={sourcesRevealed ? displayedSourceCounts : undefined}
                 done
                 onReset={resetApp}
               />

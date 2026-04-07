@@ -89,7 +89,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 99999px;
   background: var(--fill-subtle);
   color: var(--fg-base);
   cursor: pointer;
