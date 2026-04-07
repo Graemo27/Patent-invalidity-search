@@ -102,14 +102,35 @@ export default function App() {
   // interval so the per-database counts animate smoothly instead of jumping
   // in chunks. The 1s startup delay lets the user notice the "Searching for
   // prior art" step before the numbers start rising.
+  //
+  // Sync gate: we wait until every expected DB has at least one buffered item
+  // before revealing any of them, so all four databases "come alive" at the
+  // exact same tick. A 10s fallback opens the gate regardless, in case one DB
+  // returns no results.
   useEffect(() => {
     if (phase !== PHASE.SEARCHING) return;
 
+    const EXPECTED_DBS = ['google_patents', 'uspto', 'pct_wipo', 'scholarly'];
+    const SYNC_TIMEOUT_MS = 10_000;
+
     let started = false;
+    let gateOpen = false;
+
     const startDelay = window.setTimeout(() => { started = true; }, 1000);
+    const syncTimeout = window.setTimeout(() => { gateOpen = true; }, 1000 + SYNC_TIMEOUT_MS);
 
     const interval = window.setInterval(() => {
       if (!started) return;
+
+      // Hold until every expected DB has buffered at least one source (or
+      // the fallback timeout fires), so all databases reveal simultaneously.
+      if (!gateOpen) {
+        const allReady = EXPECTED_DBS.every(
+          db => (sourceBufferRef.current[db]?.length ?? 0) > 0
+        );
+        if (allReady) gateOpen = true;
+        else return;
+      }
 
       // Drain one item from EACH non-empty DB buffer this tick, so all
       // databases tick up in parallel rather than one finishing before
@@ -139,6 +160,7 @@ export default function App() {
 
     return () => {
       window.clearTimeout(startDelay);
+      window.clearTimeout(syncTimeout);
       window.clearInterval(interval);
     };
   }, [phase]);
