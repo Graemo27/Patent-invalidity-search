@@ -60,11 +60,13 @@ Return ONLY valid JSON, no markdown or explanation."""
         messages=[{"role": "user", "content": prompt}],
     )
 
+    import re
     response_text = message.content[0].text.strip()
     # Strip markdown fences if present
     if response_text.startswith("```"):
         response_text = response_text.split("\n", 1)[1]
         if response_text.endswith("```"):
             response_text = response_text[:-3]
-
+    # Strip trailing commas before } or ] which are invalid JSON
+    response_text = re.sub(r",\s*([}\]])", r"\1", response_text)
     return json.loads(response_text)

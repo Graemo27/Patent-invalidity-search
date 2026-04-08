@@ -55,12 +55,15 @@ def _flatten_search_results(search_results: dict) -> str:
 
 
 def _parse_json_response(text: str) -> dict:
-    """Parse a Claude JSON response, stripping markdown code fences if present."""
+    """Parse a Claude JSON response, stripping markdown code fences and trailing commas."""
+    import re
     text = text.strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1]
         if text.endswith("```"):
             text = text[:-3]
+    # Claude occasionally emits trailing commas before } or ] which are invalid JSON
+    text = re.sub(r",\s*([}\]])", r"\1", text)
     return json.loads(text)
 
 
