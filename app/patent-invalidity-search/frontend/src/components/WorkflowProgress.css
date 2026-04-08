@@ -350,8 +350,13 @@
   transform: rotate(180deg);
 }
 
-.workflow-reset-btn {
+.workflow-reset-btn.btn--contrast-outline {
   position: absolute;
   top: 13px;
   right: 13px;
+  background-color: var(--fill-match-raised);
+}
+
+.workflow-reset-btn.btn--contrast-outline:hover:not(:disabled) {
+  background-color: var(--fill-match-raised-hover);
 }

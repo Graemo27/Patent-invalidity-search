@@ -1,9 +1,5 @@
 import csv
 import io
-import json
-
-from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 
 
 def generate_csv(report: dict) -> str:
@@ -60,124 +56,121 @@ def generate_csv(report: dict) -> str:
     return output.getvalue()
 
 
-def generate_xlsx(report: dict) -> bytes:
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Claim Chart"
-
-    header_font = Font(bold=True, color="FFFFFF", size=11)
-    header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
-    yes_fill = PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid")
-    no_fill = PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid")
-    thin_border = Border(
-        left=Side(style="thin"),
-        right=Side(style="thin"),
-        top=Side(style="thin"),
-        bottom=Side(style="thin"),
-    )
-    wrap_alignment = Alignment(wrap_text=True, vertical="top")
-
-    claim_chart = report.get("claim_chart", [])
-    all_refs = {}
-    for claim in claim_chart:
-        for lim in claim.get("limitations", []):
-            for ref in lim.get("references", []):
-                ref_id = ref.get("ref_id", "Unknown")
-                if ref_id not in all_refs:
-                    all_refs[ref_id] = ref.get("title", "")
-
-    ref_ids = list(all_refs.keys())
+def generate_markdown(report: dict) -> str:
+    lines = []
 
     # Header
-    headers = ["Claim", "Limitations"] + [
-        f"Ref {i+1} : {rid}" for i, rid in enumerate(ref_ids)
-    ]
-    for col, header in enumerate(headers, 1):
-        cell = ws.cell(row=1, column=col, value=header)
-        cell.font = header_font
-        cell.fill = header_fill
-        cell.border = thin_border
-        cell.alignment = wrap_alignment
+    kf = report.get("key_findings") or {}
+    lines.append("# Invalidity Report\n")
 
-    # Data
-    row_num = 2
-    for claim in claim_chart:
-        claim_num = claim.get("claim_number", "")
-        claim_text = claim.get("claim_text", "")
+    # Key Findings
+    lines.append("## Key Findings\n")
+    if kf.get("priority_date"):
+        lines.append(f"**Priority Date:** {kf['priority_date']}\n")
+    if kf.get("patent_summary"):
+        lines.append(f"**Patent Summary:** {kf['patent_summary']}\n")
+    if kf.get("claim_buckets_summary"):
+        lines.append(f"**Claim Decomposition:** {kf['claim_buckets_summary']}\n")
+    if kf.get("strongest_invalidity_paths"):
+        lines.append(f"**Strongest Invalidity Paths:** {kf['strongest_invalidity_paths']}\n")
 
-        for j, lim in enumerate(claim.get("limitations", [])):
-            if j == 0:
-                ws.cell(row=row_num, column=1, value=f"{claim_num}. {claim_text[:200]}")
-            else:
-                ws.cell(row=row_num, column=1, value=str(claim_num))
+    # Claim Buckets
+    lines.append("\n## Claim Buckets\n")
+    for b in report.get("claim_buckets") or []:
+        lines.append(f"### {b.get('name', 'Unnamed')}\n")
+        lines.append(f"{b.get('description', '')}\n")
+        claims = b.get("related_claims") or []
+        if claims:
+            lines.append(f"**Claims:** {', '.join(str(c) for c in claims)}\n")
 
-            ws.cell(row=row_num, column=2, value=lim.get("limitation", ""))
+    # Search Log
+    sl = report.get("search_log") or {}
+    lines.append("\n## Search Log\n")
+    if sl.get("keywords_synonyms"):
+        lines.append(f"**Keywords & Synonyms:** {', '.join(sl['keywords_synonyms'])}\n")
+    if sl.get("cpc_ipc_classes"):
+        lines.append(f"**CPC/IPC Classes:** {', '.join(sl['cpc_ipc_classes'])}\n")
+    if sl.get("assignee_inventor_searches"):
+        lines.append(f"**Assignee/Inventor Searches:** {', '.join(sl['assignee_inventor_searches'])}\n")
+    if sl.get("citation_chaining"):
+        lines.append(f"**Citation Chaining:** {sl['citation_chaining']}\n")
+    if sl.get("best_hit_queries"):
+        lines.append("\n**Best-Hit Queries:**\n")
+        for q in sl["best_hit_queries"]:
+            lines.append(f"- [{q.get('target', '')}] {q.get('query', '')} ({q.get('result_count', 0)} results)\n")
 
-            for col_idx, ref_id in enumerate(ref_ids):
-                mapping = "No"
-                for ref in lim.get("references", []):
-                    if ref.get("ref_id") == ref_id:
-                        mapping = ref.get("mapping", "No")
-                        break
-                cell = ws.cell(row=row_num, column=col_idx + 3, value=mapping)
-                if mapping.lower().startswith("yes"):
-                    cell.fill = yes_fill
-                elif mapping.lower() == "no":
-                    cell.fill = no_fill
-                cell.border = thin_border
-                cell.alignment = wrap_alignment
+    # Claim Chart
+    claim_chart = report.get("claim_chart") or []
+    lines.append("\n## Claim Chart\n")
+    if claim_chart:
+        all_refs: dict = {}
+        for claim in claim_chart:
+            for lim in claim.get("limitations") or []:
+                for ref in lim.get("references") or []:
+                    ref_id = ref.get("ref_id", "Unknown")
+                    if ref_id not in all_refs:
+                        all_refs[ref_id] = ref.get("title", "")
+        ref_ids = list(all_refs.keys())
 
-            # Style first two columns
-            ws.cell(row=row_num, column=1).border = thin_border
-            ws.cell(row=row_num, column=1).alignment = wrap_alignment
-            ws.cell(row=row_num, column=2).border = thin_border
-            ws.cell(row=row_num, column=2).alignment = wrap_alignment
-            row_num += 1
+        header_cols = ["Claim", "Limitation"] + [f"Ref {i+1}: {rid}" for i, rid in enumerate(ref_ids)]
+        lines.append("| " + " | ".join(header_cols) + " |\n")
+        lines.append("| " + " | ".join(["---"] * len(header_cols)) + " |\n")
 
-    # Set column widths
-    ws.column_dimensions["A"].width = 30
-    ws.column_dimensions["B"].width = 40
-    for i in range(len(ref_ids)):
-        col_letter = chr(67 + i) if i < 24 else "Z"
-        ws.column_dimensions[col_letter].width = 35
+        for claim in claim_chart:
+            claim_num = claim.get("claim_number", "")
+            for j, lim in enumerate(claim.get("limitations") or []):
+                cell_claim = str(claim_num) if j == 0 else ""
+                lim_text = lim.get("limitation", "").replace("|", "\\|").replace("\n", " ")
+                ref_cells = []
+                for ref_id in ref_ids:
+                    mapping = "No"
+                    for ref in lim.get("references") or []:
+                        if ref.get("ref_id") == ref_id:
+                            mapping = ref.get("mapping", "No").replace("|", "\\|").replace("\n", " ")
+                            break
+                    ref_cells.append(mapping)
+                row = [cell_claim, lim_text] + ref_cells
+                lines.append("| " + " | ".join(row) + " |\n")
+    else:
+        lines.append("No claim chart data available.\n")
 
-    # Add Section 102/103 candidates sheet
-    ws2 = wb.create_sheet("Candidates")
-    ws2.cell(row=1, column=1, value="Type").font = header_font
-    ws2.cell(row=1, column=1).fill = header_fill
-    for col, h in enumerate(
-        ["Type", "Reference", "Title", "Applicable Claims", "Key Mapping", "Publication Date", "URL"],
-        1,
-    ):
-        cell = ws2.cell(row=1, column=col, value=h)
-        cell.font = header_font
-        cell.fill = header_fill
+    # Strong §102 Candidates
+    lines.append("\n## Strong §102 Candidates\n")
+    candidates_102 = report.get("section_102_candidates") or []
+    if not candidates_102:
+        lines.append("No strong §102 candidates identified.\n")
+    else:
+        for c in candidates_102:
+            lines.append(f"### {c.get('reference_number', 'Unknown')}\n")
+            if c.get("title"):
+                lines.append(f"**Title:** {c['title']}\n")
+            if c.get("applicable_claims"):
+                lines.append(f"**Applicable Claims:** {', '.join(str(x) for x in c['applicable_claims'])}\n")
+            if c.get("key_mapping"):
+                lines.append(f"**Key Mapping:** {c['key_mapping']}\n")
+            if c.get("publication_date"):
+                lines.append(f"**Published:** {c['publication_date']}\n")
+            if c.get("relevant_excerpt"):
+                lines.append(f"\n> {c['relevant_excerpt']}\n")
+            if c.get("url"):
+                lines.append(f"\n{c['url']}\n")
+            lines.append("\n")
 
-    row_num = 2
-    for cand in report.get("section_102_candidates", []):
-        ws2.cell(row=row_num, column=1, value="Section 102")
-        ws2.cell(row=row_num, column=2, value=cand.get("reference_number", ""))
-        ws2.cell(row=row_num, column=3, value=cand.get("title", ""))
-        ws2.cell(
-            row=row_num, column=4, value=str(cand.get("applicable_claims", []))
-        )
-        ws2.cell(row=row_num, column=5, value=cand.get("key_mapping", ""))
-        ws2.cell(row=row_num, column=6, value=cand.get("publication_date", ""))
-        ws2.cell(row=row_num, column=7, value=cand.get("url", ""))
-        row_num += 1
+    # Strong §103 Candidates
+    lines.append("\n## Strong §103 Candidates\n")
+    candidates_103 = report.get("section_103_candidates") or []
+    if not candidates_103:
+        lines.append("No strong §103 candidates identified.\n")
+    else:
+        for c in candidates_103:
+            refs = c.get("references") or []
+            lines.append(f"### Combination: {' + '.join(refs)}\n")
+            if c.get("combination_rationale"):
+                lines.append(f"**Rationale:** {c['combination_rationale']}\n")
+            if c.get("applicable_claims"):
+                lines.append(f"**Applicable Claims:** {', '.join(str(x) for x in c['applicable_claims'])}\n")
+            if c.get("key_mapping"):
+                lines.append(f"**Key Mapping:** {c['key_mapping']}\n")
+            lines.append("\n")
 
-    for cand in report.get("section_103_candidates", []):
-        ws2.cell(row=row_num, column=1, value="Section 103")
-        ws2.cell(
-            row=row_num, column=2, value=" + ".join(cand.get("references", []))
-        )
-        ws2.cell(row=row_num, column=3, value=cand.get("combination_rationale", ""))
-        ws2.cell(
-            row=row_num, column=4, value=str(cand.get("applicable_claims", []))
-        )
-        ws2.cell(row=row_num, column=5, value=cand.get("key_mapping", ""))
-        row_num += 1
-
-    output = io.BytesIO()
-    wb.save(output)
-    return output.getvalue()
+    return "".join(lines)

@@ -252,6 +252,13 @@ async def execute_search(strategy: dict, progress_callback=None) -> dict:
                 _retry(ydc_research, client, query, "standard"),
             )
 
+        # WIPO patentscope search for top concept buckets
+        for bucket in strategy.get("concept_buckets", [])[:3]:
+            query = (
+                f"site:patentscope.wipo.int {bucket['name']} {bucket['description'][:120]}"
+            )
+            schedule("ydc_search", "pct_wipo", _retry(ydc_search, client, query))
+
         # Agent research for top concept buckets (Phase 4)
         for bucket in strategy.get("concept_buckets", [])[:3]:
             query = (
