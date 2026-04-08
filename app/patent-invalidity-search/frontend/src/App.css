@@ -13,7 +13,7 @@
   flex-direction: column;
   align-items: center;
   /* padding-top is animated by framer-motion (184px → 72px on upload). */
-  padding: 184px var(--spacing-400) var(--spacing-1600);
+  padding: 184px var(--spacing-800) var(--spacing-1600);
 }
 
 .app-hero {
