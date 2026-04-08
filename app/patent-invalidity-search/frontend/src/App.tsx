@@ -71,14 +71,19 @@ export default function App() {
   const [strategy, setStrategy] = useState<unknown>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [backendStatus, setBackendStatus] = useState<'checking' | 'waking' | 'ready'>('checking');
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'waking' | 'ready' | 'unreachable'>('checking');
   const [sampleLoading, setSampleLoading] = useState<string | null>(null);
 
-  // Wake-up probe: the backend lives on Render's free tier and sleeps when idle.
+  // Wake-up probe: the backend lives on a free-tier host and sleeps when idle.
   // On mount we ping /api/health. If it doesn't respond within 2s we surface a
   // "waking up" banner and keep polling until we get a successful response.
+  // After ~2 minutes of failed attempts we flip to "unreachable" so the banner
+  // stops lying about an imminent recovery.
   useEffect(() => {
     let cancelled = false;
+    const UNREACHABLE_AFTER_MS = 120_000;
+    const startedAt = Date.now();
+
     const wakingTimer = window.setTimeout(() => {
       if (!cancelled) {
         setBackendStatus(prev => (prev === 'checking' ? 'waking' : prev));
@@ -97,10 +102,14 @@ export default function App() {
         throw new Error(`health ${resp.status}`);
       } catch {
         if (cancelled) return;
-        // Retry with a short delay while the instance is still spinning up.
-        if (attempt < 90) {
-          window.setTimeout(() => { void pingHealth(attempt + 1); }, 1000);
+        // Flip the banner copy after 2 minutes so the user knows this isn't a
+        // normal cold start anymore — but keep polling indefinitely with a
+        // gentle backoff so the UI recovers if the backend comes back.
+        if (Date.now() - startedAt > UNREACHABLE_AFTER_MS) {
+          setBackendStatus('unreachable');
         }
+        const delay = attempt < 30 ? 1000 : attempt < 90 ? 3000 : 10_000;
+        window.setTimeout(() => { void pingHealth(attempt + 1); }, delay);
       }
     };
 
@@ -501,6 +510,17 @@ export default function App() {
                 It usually takes 30–60 seconds to spin up on the first request.
                 You can still click a sample or upload a patent — it will start
                 automatically as soon as the server is ready.
+              </div>
+            </div>
+          )}
+          {backendStatus === 'unreachable' && (
+            <div className="app-warming-banner" role="status" aria-live="polite">
+              <div className="app-warming-spinner" aria-hidden="true" />
+              <div className="app-warming-text">
+                <strong>Backend is taking longer than expected.</strong>
+                {' '}We've been trying for over two minutes without a response.
+                The backend service may be down or restarting. We'll keep
+                checking in the background — please try again shortly.
               </div>
             </div>
           )}
