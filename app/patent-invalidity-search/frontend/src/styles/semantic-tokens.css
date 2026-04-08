@@ -11,13 +11,13 @@
 [data-theme="light"] {
 
   /* bg */
-  --bg-base: var(--solids-neutral-light-1);
+  --bg-base: var(--solids-slate-light-1);
 
   /* surface */
-  --surface-base: var(--solids-neutral-light-1);
-  --surface-raised: var(--solids-neutral-light-1);
+  --surface-base: var(--solids-slate-light-1);
+  --surface-raised: var(--solids-slate-light-1);
   --surface-outset: var(--solids-misc-outset-light);
-  --surface-outset-raised: var(--solids-neutral-light-2);
+  --surface-outset-raised: var(--solids-slate-light-2);
   --surface-disabled: var(--alphas-black-1);
 
   --surface-brand-base: var(--alphas-blue-2);
@@ -32,29 +32,29 @@
   --surface-success-subtle: var(--alphas-green-1);
 
   /* fill — neutral */
-  --fill-muted: var(--solids-neutral-light-2);
-  --fill-muted-hover: var(--solids-neutral-light-3);
-  --fill-muted-active: var(--solids-neutral-light-4);
-  --fill-subtle: var(--solids-neutral-light-3);
-  --fill-subtle-hover: var(--solids-neutral-light-4);
-  --fill-subtle-active: var(--solids-neutral-light-5);
-  --fill-subtle-on-raised: var(--solids-neutral-light-3);
-  --fill-subtle-on-raised-hover: var(--solids-neutral-light-4);
-  --fill-subtle-on-raised-active: var(--solids-neutral-light-5);
-  --fill-base: var(--solids-neutral-light-4);
-  --fill-base-hover: var(--solids-neutral-light-5);
-  --fill-base-active: var(--solids-neutral-light-6);
-  --fill-inverted: var(--solids-neutral-dark-1);
-  --fill-inverted-hover: var(--solids-neutral-dark-3);
-  --fill-inverted-active: var(--solids-neutral-dark-4);
+  --fill-muted: var(--solids-slate-light-2);
+  --fill-muted-hover: var(--solids-slate-light-3);
+  --fill-muted-active: var(--solids-slate-light-4);
+  --fill-subtle: var(--solids-slate-light-3);
+  --fill-subtle-hover: var(--solids-slate-light-4);
+  --fill-subtle-active: var(--solids-slate-light-5);
+  --fill-subtle-on-raised: var(--solids-slate-light-3);
+  --fill-subtle-on-raised-hover: var(--solids-slate-light-4);
+  --fill-subtle-on-raised-active: var(--solids-slate-light-5);
+  --fill-base: var(--solids-slate-light-4);
+  --fill-base-hover: var(--solids-slate-light-5);
+  --fill-base-active: var(--solids-slate-light-6);
+  --fill-inverted: var(--solids-slate-dark-1);
+  --fill-inverted-hover: var(--solids-slate-dark-3);
+  --fill-inverted-active: var(--solids-slate-dark-4);
 
   /* fill — match */
   --fill-match: transparent;
-  --fill-match-hover: var(--solids-neutral-light-2);
-  --fill-match-active: var(--solids-neutral-light-3);
+  --fill-match-hover: var(--solids-slate-light-2);
+  --fill-match-active: var(--solids-slate-light-3);
   --fill-match-raised: transparent;
-  --fill-match-raised-hover: var(--solids-neutral-light-2);
-  --fill-match-raised-active: var(--solids-neutral-light-3);
+  --fill-match-raised-hover: var(--solids-slate-light-2);
+  --fill-match-raised-active: var(--solids-slate-light-3);
 
   /* fill — disabled & transparent */
   --fill-disabled: var(--alphas-black-1);
@@ -129,30 +129,30 @@
 
   /* fill — match outset */
   --fill-match-outset: transparent;
-  --fill-match-outset-hover: var(--solids-neutral-light-3);
-  --fill-match-outset-active: var(--solids-neutral-light-4);
+  --fill-match-outset-hover: var(--solids-slate-light-3);
+  --fill-match-outset-active: var(--solids-slate-light-4);
   --fill-match-outset-raised: transparent;
-  --fill-match-outset-raised-hover: var(--solids-neutral-light-3);
-  --fill-match-outset-raised-active: var(--solids-neutral-light-4);
-  --fill-subtle-on-outset-raised: var(--solids-neutral-light-3);
-  --fill-subtle-on-outset-raised-hover: var(--solids-neutral-light-4);
-  --fill-subtle-on-outset-raised-active: var(--solids-neutral-light-5);
+  --fill-match-outset-raised-hover: var(--solids-slate-light-3);
+  --fill-match-outset-raised-active: var(--solids-slate-light-4);
+  --fill-subtle-on-outset-raised: var(--solids-slate-light-3);
+  --fill-subtle-on-outset-raised-hover: var(--solids-slate-light-4);
+  --fill-subtle-on-outset-raised-active: var(--solids-slate-light-5);
 
   /* border — neutral */
-  --border-muted: var(--solids-neutral-light-3);
-  --border-muted-hover: var(--solids-neutral-light-4);
-  --border-muted-active: var(--solids-neutral-light-5);
-  --border-subtle: var(--solids-neutral-light-4);
-  --border-subtle-hover: var(--solids-neutral-light-5);
-  --border-subtle-active: var(--solids-neutral-light-6);
-  --border-base: var(--solids-neutral-light-5);
-  --border-base-hover: var(--solids-neutral-light-6);
-  --border-base-active: var(--solids-neutral-light-7);
-  --border-strong: var(--solids-neutral-light-7);
+  --border-muted: var(--solids-slate-light-3);
+  --border-muted-hover: var(--solids-slate-light-4);
+  --border-muted-active: var(--solids-slate-light-5);
+  --border-subtle: var(--solids-slate-light-4);
+  --border-subtle-hover: var(--solids-slate-light-5);
+  --border-subtle-active: var(--solids-slate-light-6);
+  --border-base: var(--solids-slate-light-5);
+  --border-base-hover: var(--solids-slate-light-6);
+  --border-base-active: var(--solids-slate-light-7);
+  --border-strong: var(--solids-slate-light-7);
   --border-disabled: var(--alphas-black-2);
-  --border-selected: var(--solids-neutral-light-12);
+  --border-selected: var(--solids-slate-light-12);
   --border-focus: var(--solids-blue-light-10);
-  --border-empty: var(--solids-neutral-light-1);
+  --border-empty: var(--solids-slate-light-1);
 
   /* border — brand (blue) */
   --border-brand-subtle: var(--solids-blue-light-4);
@@ -200,24 +200,24 @@
   --border-success-strong: var(--solids-green-light-7);
 
   /* border — on raised */
-  --border-on-raised: var(--solids-neutral-light-4);
-  --border-on-raised-hover: var(--solids-neutral-light-5);
-  --border-on-raised-active: var(--solids-neutral-light-6);
+  --border-on-raised: var(--solids-slate-light-4);
+  --border-on-raised-hover: var(--solids-slate-light-5);
+  --border-on-raised-active: var(--solids-slate-light-6);
 
   /* border — on outset */
-  --border-on-outset: var(--solids-neutral-light-4);
-  --border-on-outset-hover: var(--solids-neutral-light-5);
-  --border-on-outset-active: var(--solids-neutral-light-6);
-  --border-on-outset-raised: var(--solids-neutral-light-5);
-  --border-on-outset-raised-hover: var(--solids-neutral-light-6);
-  --border-on-outset-raised-active: var(--solids-neutral-light-7);
+  --border-on-outset: var(--solids-slate-light-4);
+  --border-on-outset-hover: var(--solids-slate-light-5);
+  --border-on-outset-active: var(--solids-slate-light-6);
+  --border-on-outset-raised: var(--solids-slate-light-5);
+  --border-on-outset-raised-hover: var(--solids-slate-light-6);
+  --border-on-outset-raised-active: var(--solids-slate-light-7);
 
   /* fg (foreground) */
-  --fg-base: var(--solids-neutral-light-12);
-  --fg-subtle: var(--solids-neutral-light-11);
-  --fg-muted: var(--solids-neutral-light-10);
-  --fg-disabled: var(--solids-neutral-light-8);
-  --fg-placeholder: var(--solids-neutral-light-9);
+  --fg-base: var(--solids-slate-light-12);
+  --fg-subtle: var(--solids-slate-light-11);
+  --fg-muted: var(--solids-slate-light-10);
+  --fg-disabled: var(--solids-slate-light-8);
+  --fg-placeholder: var(--solids-slate-light-9);
 
   --fg-brand-base: var(--solids-blue-light-12);
   --fg-brand-subtle: var(--solids-blue-light-11);
@@ -230,12 +230,13 @@
   --fg-success-base: var(--solids-green-light-12);
   --fg-success-subtle: var(--solids-green-light-11);
 
-  --fg-on-color: var(--solids-neutral-light-1);
-  --fg-inverted: var(--solids-neutral-light-1);
+  --fg-on-color: var(--solids-slate-light-1);
+  --fg-inverted: var(--solids-slate-light-1);
 
   /* misc */
   --misc-backdrop-base: var(--alphas-black-4);
   --misc-backdrop-strong: var(--alphas-black-5);
+  --misc-text-shimmer: var(--solids-slate-light-6);
 }
 
 /* ============================================================
@@ -244,13 +245,13 @@
 [data-theme="dark"] {
 
   /* bg */
-  --bg-base: var(--solids-neutral-dark-1);
+  --bg-base: var(--solids-slate-dark-1);
 
   /* surface */
-  --surface-base: var(--solids-neutral-dark-1);
-  --surface-raised: var(--solids-neutral-dark-2);
+  --surface-base: var(--solids-slate-dark-1);
+  --surface-raised: var(--solids-slate-dark-2);
   --surface-outset: var(--solids-misc-outset-dark);
-  --surface-outset-raised: var(--solids-neutral-dark-1);
+  --surface-outset-raised: var(--solids-slate-dark-1);
   --surface-disabled: var(--alphas-white-1);
 
   --surface-brand-base: var(--alphas-blue-2);
@@ -265,29 +266,29 @@
   --surface-success-subtle: var(--alphas-green-1);
 
   /* fill — neutral */
-  --fill-muted: var(--solids-neutral-dark-2);
-  --fill-muted-hover: var(--solids-neutral-dark-3);
-  --fill-muted-active: var(--solids-neutral-dark-4);
-  --fill-subtle: var(--solids-neutral-dark-3);
-  --fill-subtle-hover: var(--solids-neutral-dark-4);
-  --fill-subtle-active: var(--solids-neutral-dark-5);
-  --fill-subtle-on-raised: var(--solids-neutral-dark-4);
-  --fill-subtle-on-raised-hover: var(--solids-neutral-dark-5);
-  --fill-subtle-on-raised-active: var(--solids-neutral-dark-6);
-  --fill-base: var(--solids-neutral-dark-4);
-  --fill-base-hover: var(--solids-neutral-dark-5);
-  --fill-base-active: var(--solids-neutral-dark-6);
-  --fill-inverted: var(--solids-neutral-light-1);
-  --fill-inverted-hover: var(--solids-neutral-light-3);
-  --fill-inverted-active: var(--solids-neutral-light-4);
+  --fill-muted: var(--solids-slate-dark-2);
+  --fill-muted-hover: var(--solids-slate-dark-3);
+  --fill-muted-active: var(--solids-slate-dark-4);
+  --fill-subtle: var(--solids-slate-dark-3);
+  --fill-subtle-hover: var(--solids-slate-dark-4);
+  --fill-subtle-active: var(--solids-slate-dark-5);
+  --fill-subtle-on-raised: var(--solids-slate-dark-4);
+  --fill-subtle-on-raised-hover: var(--solids-slate-dark-5);
+  --fill-subtle-on-raised-active: var(--solids-slate-dark-6);
+  --fill-base: var(--solids-slate-dark-4);
+  --fill-base-hover: var(--solids-slate-dark-5);
+  --fill-base-active: var(--solids-slate-dark-6);
+  --fill-inverted: var(--solids-slate-light-1);
+  --fill-inverted-hover: var(--solids-slate-light-3);
+  --fill-inverted-active: var(--solids-slate-light-4);
 
   /* fill — match */
   --fill-match: transparent;
-  --fill-match-hover: var(--solids-neutral-dark-2);
-  --fill-match-active: var(--solids-neutral-dark-3);
+  --fill-match-hover: var(--solids-slate-dark-2);
+  --fill-match-active: var(--solids-slate-dark-3);
   --fill-match-raised: transparent;
-  --fill-match-raised-hover: var(--solids-neutral-dark-3);
-  --fill-match-raised-active: var(--solids-neutral-dark-4);
+  --fill-match-raised-hover: var(--solids-slate-dark-3);
+  --fill-match-raised-active: var(--solids-slate-dark-4);
 
   /* fill — disabled & transparent */
   --fill-disabled: var(--alphas-white-2);
@@ -362,30 +363,30 @@
 
   /* fill — match outset */
   --fill-match-outset: transparent;
-  --fill-match-outset-hover: var(--solids-neutral-dark-1);
-  --fill-match-outset-active: var(--solids-neutral-dark-2);
+  --fill-match-outset-hover: var(--solids-slate-dark-1);
+  --fill-match-outset-active: var(--solids-slate-dark-2);
   --fill-match-outset-raised: transparent;
-  --fill-match-outset-raised-hover: var(--solids-neutral-dark-2);
-  --fill-match-outset-raised-active: var(--solids-neutral-dark-3);
-  --fill-subtle-on-outset-raised: var(--solids-neutral-dark-2);
-  --fill-subtle-on-outset-raised-hover: var(--solids-neutral-dark-3);
-  --fill-subtle-on-outset-raised-active: var(--solids-neutral-dark-4);
+  --fill-match-outset-raised-hover: var(--solids-slate-dark-2);
+  --fill-match-outset-raised-active: var(--solids-slate-dark-3);
+  --fill-subtle-on-outset-raised: var(--solids-slate-dark-2);
+  --fill-subtle-on-outset-raised-hover: var(--solids-slate-dark-3);
+  --fill-subtle-on-outset-raised-active: var(--solids-slate-dark-4);
 
   /* border — neutral */
-  --border-muted: var(--solids-neutral-dark-3);
-  --border-muted-hover: var(--solids-neutral-dark-4);
-  --border-muted-active: var(--solids-neutral-dark-5);
-  --border-subtle: var(--solids-neutral-dark-4);
-  --border-subtle-hover: var(--solids-neutral-dark-5);
-  --border-subtle-active: var(--solids-neutral-dark-6);
-  --border-base: var(--solids-neutral-dark-5);
-  --border-base-hover: var(--solids-neutral-dark-6);
-  --border-base-active: var(--solids-neutral-dark-7);
-  --border-strong: var(--solids-neutral-dark-7);
+  --border-muted: var(--solids-slate-dark-3);
+  --border-muted-hover: var(--solids-slate-dark-4);
+  --border-muted-active: var(--solids-slate-dark-5);
+  --border-subtle: var(--solids-slate-dark-4);
+  --border-subtle-hover: var(--solids-slate-dark-5);
+  --border-subtle-active: var(--solids-slate-dark-6);
+  --border-base: var(--solids-slate-dark-5);
+  --border-base-hover: var(--solids-slate-dark-6);
+  --border-base-active: var(--solids-slate-dark-7);
+  --border-strong: var(--solids-slate-dark-7);
   --border-disabled: var(--alphas-white-2);
-  --border-selected: var(--solids-neutral-dark-10);
+  --border-selected: var(--solids-slate-dark-10);
   --border-focus: var(--solids-blue-dark-9);
-  --border-empty: var(--solids-neutral-dark-1);
+  --border-empty: var(--solids-slate-dark-1);
 
   /* border — brand (blue) */
   --border-brand-subtle: var(--solids-blue-dark-4);
@@ -433,24 +434,24 @@
   --border-success-strong: var(--solids-green-dark-7);
 
   /* border — on raised */
-  --border-on-raised: var(--solids-neutral-dark-5);
-  --border-on-raised-hover: var(--solids-neutral-dark-6);
-  --border-on-raised-active: var(--solids-neutral-dark-7);
+  --border-on-raised: var(--solids-slate-dark-5);
+  --border-on-raised-hover: var(--solids-slate-dark-6);
+  --border-on-raised-active: var(--solids-slate-dark-7);
 
   /* border — on outset */
-  --border-on-outset: var(--solids-neutral-dark-3);
-  --border-on-outset-hover: var(--solids-neutral-dark-4);
-  --border-on-outset-active: var(--solids-neutral-dark-5);
-  --border-on-outset-raised: var(--solids-neutral-dark-4);
-  --border-on-outset-raised-hover: var(--solids-neutral-dark-5);
-  --border-on-outset-raised-active: var(--solids-neutral-dark-6);
+  --border-on-outset: var(--solids-slate-dark-3);
+  --border-on-outset-hover: var(--solids-slate-dark-4);
+  --border-on-outset-active: var(--solids-slate-dark-5);
+  --border-on-outset-raised: var(--solids-slate-dark-4);
+  --border-on-outset-raised-hover: var(--solids-slate-dark-5);
+  --border-on-outset-raised-active: var(--solids-slate-dark-6);
 
   /* fg (foreground) */
-  --fg-base: var(--solids-neutral-dark-12);
-  --fg-subtle: var(--solids-neutral-dark-11);
-  --fg-muted: var(--solids-neutral-dark-10);
-  --fg-disabled: var(--solids-neutral-dark-8);
-  --fg-placeholder: var(--solids-neutral-dark-10);
+  --fg-base: var(--solids-slate-dark-12);
+  --fg-subtle: var(--solids-slate-dark-11);
+  --fg-muted: var(--solids-slate-dark-10);
+  --fg-disabled: var(--solids-slate-dark-8);
+  --fg-placeholder: var(--solids-slate-dark-10);
 
   --fg-brand-base: var(--solids-blue-dark-12);
   --fg-brand-subtle: var(--solids-blue-dark-11);
@@ -463,10 +464,11 @@
   --fg-success-base: var(--solids-green-dark-12);
   --fg-success-subtle: var(--solids-green-dark-11);
 
-  --fg-on-color: var(--solids-neutral-dark-12);
-  --fg-inverted: var(--solids-neutral-dark-1);
+  --fg-on-color: var(--solids-slate-dark-12);
+  --fg-inverted: var(--solids-slate-dark-1);
 
   /* misc */
   --misc-backdrop-base: var(--alphas-black-4);
   --misc-backdrop-strong: var(--alphas-black-5);
+  --misc-text-shimmer: var(--solids-slate-dark-12);
 }

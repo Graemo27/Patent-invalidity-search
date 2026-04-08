@@ -72,7 +72,7 @@
     100deg,
     var(--fg-subtle) 0%,
     var(--fg-subtle) 25%,
-    color-mix(in srgb, var(--fg-subtle) 40%, transparent) 50%,
+    var(--misc-text-shimmer) 50%,
     var(--fg-subtle) 75%,
     var(--fg-subtle) 100%
   );

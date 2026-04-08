@@ -3,14 +3,22 @@
   position: sticky;
   bottom: 0;
   z-index: 100;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.76) 30.52%, rgba(255, 255, 255, 0.70) 69.48%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface-base) 76%, transparent) 30.52%,
+    color-mix(in srgb, var(--surface-base) 70%, transparent) 69.48%
+  );
   backdrop-filter: blur(7px);
-  padding: var(--spacing-400) var(--spacing-800);
+  padding: var(--spacing-500) var(--spacing-800);
   border-top: none;
 }
 
 [data-theme="dark"] .footer {
-  background: linear-gradient(90deg, rgba(32, 32, 32, 0.76) 30.52%, rgba(32, 32, 32, 0.70) 69.48%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface-base) 76%, transparent) 30.52%,
+    color-mix(in srgb, var(--surface-base) 70%, transparent) 69.48%
+  );
   backdrop-filter: blur(7px);
 }
 

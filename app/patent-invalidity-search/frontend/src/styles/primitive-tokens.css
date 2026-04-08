@@ -9,31 +9,32 @@
  */
 
 :root {
-  /* ========== NEW ========== */
-  --solids-neutral-light-1: #ffffff;
-  --solids-neutral-light-2: #f9f9f9;
-  --solids-neutral-light-3: #f0f0f0;
-  --solids-neutral-light-4: #e8e8e8;
-  --solids-neutral-light-5: #e0e0e0;
-  --solids-neutral-light-6: #d9d9d9;
-  --solids-neutral-light-7: #cecece;
-  --solids-neutral-light-8: #bbbbbb;
-  --solids-neutral-light-9: #8d8d8d;
-  --solids-neutral-light-10: #838383;
-  --solids-neutral-light-11: #646464;
-  --solids-neutral-light-12: #202020;
-  --solids-neutral-dark-1: #202020;
-  --solids-neutral-dark-2: #272727;
-  --solids-neutral-dark-3: #2f2f2f;
-  --solids-neutral-dark-4: #353535;
-  --solids-neutral-dark-5: #3c3c3c;
-  --solids-neutral-dark-6: #444444;
-  --solids-neutral-dark-7: #505050;
-  --solids-neutral-dark-8: #676767;
-  --solids-neutral-dark-9: #747474;
-  --solids-neutral-dark-10: #7f7f7f;
-  --solids-neutral-dark-11: #b6b6b6;
-  --solids-neutral-dark-12: #eeeeee;
+  /* Radix Slate — light */
+  --solids-slate-light-1: #ffffff;
+  --solids-slate-light-2: #f9f9fb;
+  --solids-slate-light-3: #f0f0f3;
+  --solids-slate-light-4: #e8e8ec;
+  --solids-slate-light-5: #e0e1e6;
+  --solids-slate-light-6: #d9d9e0;
+  --solids-slate-light-7: #cdced6;
+  --solids-slate-light-8: #b9bbc6;
+  --solids-slate-light-9: #8b8d98;
+  --solids-slate-light-10: #80838d;
+  --solids-slate-light-11: #60646c;
+  --solids-slate-light-12: #1c2024;
+  /* Radix Slate — dark */
+  --solids-slate-dark-1: #18191b;
+  --solids-slate-dark-2: #1f2022;
+  --solids-slate-dark-3: #26282b;
+  --solids-slate-dark-4: #2c2e31;
+  --solids-slate-dark-5: #323438;
+  --solids-slate-dark-6: #393c41;
+  --solids-slate-dark-7: #45494e;
+  --solids-slate-dark-8: #5c6169;
+  --solids-slate-dark-9: #696e76;
+  --solids-slate-dark-10: #777c83;
+  --solids-slate-dark-11: #b0b4ba;
+  --solids-slate-dark-12: #edeef0;
   --solids-blue-light-1: #fdfdfe;
   --solids-purple-light-1: #fdfcff;
   --solids-purple-light-2: #faf8ff;
