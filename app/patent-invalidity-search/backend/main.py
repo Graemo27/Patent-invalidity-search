@@ -14,7 +14,7 @@ from backend.patent_parser import parse_patent
 from backend.search_strategy import generate_search_strategy
 from backend.prior_art_search import execute_search, ydc_research, extract_items
 from backend.synthesis import synthesize_report
-from backend.deliverables import generate_csv, generate_xlsx
+from backend.deliverables import generate_csv, generate_markdown
 
 validate_env()
 
@@ -217,9 +217,9 @@ async def run_search(session_id: str, body: SearchRequest):
 
             # Step 5: Generate deliverables
             csv_data = generate_csv(report)
-            xlsx_data = generate_xlsx(report)
+            md_data = generate_markdown(report)
             session["csv_data"] = csv_data
-            session["xlsx_data"] = xlsx_data
+            session["md_data"] = md_data
             session["status"] = "complete"
 
             yield _sse("complete", {
@@ -250,7 +250,7 @@ async def download_csv(session_id: str):
         raise HTTPException(404, "Report not ready")
 
     patent_num = session.get("patent_data", {}).get("metadata", {}).get("patent_number", "patent")
-    filename = f"Invalidity_Report_{patent_num.replace(' ', '_')}.csv"
+    filename = f"Invalidity_Claim_Chart_{patent_num.replace(' ', '_')}.csv"
 
     return Response(
         content=session["csv_data"],
@@ -259,18 +259,18 @@ async def download_csv(session_id: str):
     )
 
 
-@app.get("/api/download/{session_id}/xlsx")
-async def download_xlsx(session_id: str):
+@app.get("/api/download/{session_id}/md")
+async def download_md(session_id: str):
     session = sessions.get(session_id)
-    if not session or "xlsx_data" not in session:
+    if not session or "md_data" not in session:
         raise HTTPException(404, "Report not ready")
 
     patent_num = session.get("patent_data", {}).get("metadata", {}).get("patent_number", "patent")
-    filename = f"Invalidity_Report_{patent_num.replace(' ', '_')}.xlsx"
+    filename = f"Invalidity_Report_{patent_num.replace(' ', '_')}.md"
 
     return Response(
-        content=session["xlsx_data"],
-        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        content=session["md_data"],
+        media_type="text/markdown",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 

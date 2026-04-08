@@ -84,7 +84,7 @@ function Section({ title, children, loading }: { title: string; children: React.
 }
 
 function FileCard({ name, icon: Icon, onClick }: { name: string; icon: LucideIcon; onClick: () => void }) {
-  const isSpreadsheet = name.endsWith('.xlsx');
+  const isSpreadsheet = /\.(csv|xlsx)$/i.test(name);
   return (
     <button onClick={onClick} className="file-card">
       <div className={`file-card__icon ${isSpreadsheet ? 'file-card__icon--spreadsheet' : 'file-card__icon--document'}`}>
@@ -99,13 +99,16 @@ function FileCard({ name, icon: Icon, onClick }: { name: string; icon: LucideIco
 export default function ReportViewer({ report, metadata, sessionId, loading }: ReportViewerProps) {
   const patentNum = metadata?.patent_number || 'patent';
 
-  const downloadFile = async (format: string) => {
+  const downloadFile = async (format: 'csv' | 'md') => {
     const resp = await fetch(`${API_BASE}/api/download/${sessionId}/${format}`);
     const blob = await resp.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Invalidity_Report_${patentNum.replace(/\s/g, '_')}.${format}`;
+    const base = patentNum.replace(/\s/g, '_');
+    a.download = format === 'csv'
+      ? `Invalidity_Claim_Chart_${base}.csv`
+      : `Invalidity_Report_${base}.md`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -133,13 +136,13 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
       <Section title="Deliverables">
         <div className="report-viewer__deliverables">
           <FileCard
-            name={`Invalidity_Report_${patentNum}.xlsx`}
-            icon={Table2}
-            onClick={() => downloadFile('xlsx')}
+            name={`Invalidity_Report_${patentNum}.md`}
+            icon={FileText}
+            onClick={() => downloadFile('md')}
           />
           <FileCard
-            name={`Invalidity_Report_${patentNum}.csv`}
-            icon={FileText}
+            name={`Invalidity_Claim_Chart_${patentNum}.csv`}
+            icon={Table2}
             onClick={() => downloadFile('csv')}
           />
         </div>
