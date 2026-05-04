@@ -9,7 +9,7 @@
 
 .claim-selector__heading {
   font-size: 1.125rem;
-  color: var(--fg-base);
+  color: var(--fg-primary);
 }
 
 .claim-selector__list {
@@ -25,23 +25,23 @@
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid var(--border-subtle);
-  background: var(--surface-base);
+  background: var(--bg-surface);
   text-align: left;
   transition: border-color 150ms;
   cursor: pointer;
 }
 
 .claim-selector__item:hover {
-  border-color: var(--border-subtle-hover);
+  border-color: var(--border-soft);
 }
 
 .claim-selector__item--selected {
-  background: var(--fill-brand-muted);
-  border-color: var(--border-brand-base);
+  background: var(--action-tonal-accent-idle);
+  border-color: var(--accent);
 }
 
 .claim-selector__item--selected:hover {
-  border-color: var(--border-brand-base-hover);
+  border-color: var(--accent);
 }
 
 .claim-selector__radio {
@@ -49,17 +49,17 @@
   height: 1.25rem;
   border-radius: 50%;
   border: 2px solid var(--border-base);
-  background: var(--surface-base);
+  background: var(--bg-surface);
   flex-shrink: 0;
 }
 
 .claim-selector__radio--checked {
   border: none;
-  background: var(--fill-brand-strong);
+  background: var(--action-solid-accent-idle);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--fg-on-color);
+  color: var(--always-light);
 }
 
 .claim-selector__content {
@@ -73,18 +73,18 @@
 .claim-selector__claim-title {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--fg-base);
+  color: var(--fg-primary);
 }
 
 .claim-selector__claim-parent {
   font-weight: 400;
-  color: var(--fg-subtle);
+  color: var(--fg-tertiary);
   margin-left: 0.5rem;
 }
 
 .claim-selector__claim-text {
   font-size: 0.875rem;
-  color: var(--fg-base);
+  color: var(--fg-primary);
   white-space: pre-wrap;
 }
 

@@ -1,16 +1,27 @@
+.patent-upload {
+  width: 100%;
+  max-width: 790px;
+}
+
 /* PatentUpload — search box container */
 .search-row {
   display: flex;
   flex-direction: row;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--spacing-200);
-  padding: 10px;
-  max-width: 790px;
+  padding: var(--spacing-250);
+  max-width: 780px;
   width: 100%;
   border-radius: var(--border-radius-full);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-raised);
-  border: var(--border-width-025) solid var(--border-subtle);
+  background: var(--bg-raised);
+  box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.03);
+  border: var(--border-width-025) solid var(--border-soft);
+}
+
+.search-row--with-file {
+  align-items: flex-end;
+  max-width: 790px;
+  border-radius: 28px;
 }
 
 .search-left-col {
@@ -25,38 +36,38 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-100);
-  height: 50px;
+  height: var(--height-1200);
 }
 
 .search-attach-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
-  min-width: 50px;
-  min-height: 50px;
+  width: var(--height-1200);
+  height: var(--height-1200);
+  min-width: var(--height-1200);
+  min-height: var(--height-1200);
   border-radius: var(--border-radius-full);
   border: none;
   background: transparent;
-  color: var(--fg-base);
+  color: var(--fg-primary);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .search-attach-btn:hover {
-  background: var(--fill-alpha-hover);
+  background: var(--action-highlight);
 }
 
 .search-input {
   flex: 1;
-  padding: var(--spacing-350) 0;
+  padding: var(--spacing-300) 0;
   border: none;
   font-family: var(--body-medium-family);
   font-size: var(--body-medium-font-size);
   font-weight: var(--body-medium-weight);
   line-height: var(--body-medium-line-height);
-  color: var(--fg-base);
+  color: var(--fg-primary);
   background: transparent;
 }
 
@@ -71,10 +82,14 @@
 
 /* Search button — disabled override for surface-raised context */
 .search-btn:disabled {
-  background: var(--fill-disabled);
+  background: var(--action-disabled);
   color: var(--fg-disabled);
   opacity: 1;
   cursor: not-allowed;
+}
+
+.search-btn.btn--huge {
+  height: var(--height-1200);
 }
 
 /* File chip */
@@ -84,8 +99,8 @@
   align-items: center;
   padding: var(--spacing-200);
   border-radius: var(--border-radius-400);
-  border: var(--border-width-025) solid var(--border-subtle);
-  background: var(--surface-base);
+  border: var(--border-width-025) solid var(--border-base);
+  background: var(--bg-surface-secondary);
   max-width: 320px;
   position: relative;
 }
@@ -96,14 +111,14 @@
   justify-content: center;
   padding: var(--spacing-300);
   border-radius: var(--border-radius-200);
-  background: var(--fill-error-strong);
+  background: var(--action-solid-negative-idle);
 }
 
 .file-chip-name {
   font-family: var(--label-small-family);
   font-size: var(--label-small-font-size);
   font-weight: var(--label-small-semibold-weight);
-  color: var(--fg-base);
+  color: var(--fg-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -114,7 +129,7 @@
   font-family: var(--label-small-family);
   font-size: var(--label-small-font-size);
   font-weight: var(--label-small-medium-weight);
-  color: var(--fg-subtle);
+  color: var(--fg-tertiary);
 }
 
 .file-chip-close {
@@ -123,17 +138,26 @@
   right: 5px;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 2px;
+  border: 0;
   border-radius: var(--border-radius-full);
-  background: var(--fill-inverted);
+  background: var(--action-solid-inverted-idle);
   cursor: pointer;
-  color: var(--fg-inverted);
+  color: var(--fg-inverse);
 }
 
 @media (max-width: 640px) {
   .search-row {
     flex-direction: column;
     align-items: stretch;
-    border-radius: var(--border-radius-300);
+    max-width: 100%;
+    border-radius: var(--border-radius-600);
+  }
+
+  .search-row:not(.search-row--with-file) {
+    flex-direction: row;
+    align-items: center;
+    border-radius: var(--border-radius-full);
   }
 }

@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { File as FileIcon, Download } from 'lucide-react';
+import { Download, RotateCcw, CircleStop } from 'lucide-react';
 import './App.css';
 import { API_BASE } from './config';
 import Topbar from './components/Topbar';
@@ -9,6 +9,7 @@ import PatentUpload from './components/PatentUpload';
 import ClaimSelector from './components/ClaimSelector';
 import WorkflowProgress from './components/WorkflowProgress';
 import ReportViewer from './components/ReportViewer';
+import Button from './components/Button';
 
 const PHASE = {
   UPLOAD: 'upload',
@@ -73,6 +74,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [backendStatus, setBackendStatus] = useState<'checking' | 'waking' | 'ready'>('checking');
   const [sampleLoading, setSampleLoading] = useState<string | null>(null);
+  const activeRequestRef = useRef<AbortController | null>(null);
 
   // Wake-up probe: the backend lives on a free-tier host and sleeps when idle.
   // On mount we ping /api/health. If it doesn't respond within 2s we surface a
@@ -260,6 +262,8 @@ export default function App() {
   }, [phase, applyStreamEvent]);
 
   const resetApp = useCallback(() => {
+    activeRequestRef.current?.abort();
+    activeRequestRef.current = null;
     setPhase(PHASE.UPLOAD);
     setFile(null);
     setContext('');
@@ -282,9 +286,7 @@ export default function App() {
     setLoading(false);
   }, []);
 
-  // After upload the hero collapses to a compact "Current patent" row.
-  // Anything past UPLOAD counts as compact (analyzing/claims/searching/complete).
-  const isCompactHero = phase !== PHASE.UPLOAD;
+  const hasActivityHeader = phase !== PHASE.UPLOAD;
 
   const handleDownloadCurrentPatent = useCallback(() => {
     if (!file) return;
@@ -297,6 +299,33 @@ export default function App() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }, [file]);
+
+  const handleDownloadReport = useCallback(async () => {
+    if (!sessionId) return;
+
+    try {
+      const patentNum = metadata?.patent_number || 'patent';
+      const resp = await fetch(`${API_BASE}/api/download/${sessionId}/md`);
+      if (!resp.ok) throw new Error('Report download failed');
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Invalidity_Report_${patentNum.replace(/\s/g, '_')}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }, [metadata?.patent_number, sessionId]);
+
+  const handleStopSearch = useCallback(() => {
+    activeRequestRef.current?.abort();
+    activeRequestRef.current = null;
+    resetApp();
+  }, [resetApp]);
 
   const loadSamplePatent = useCallback(async (filename: string) => {
     setSampleLoading(filename);
@@ -315,6 +344,8 @@ export default function App() {
 
   const handleSearch = useCallback(async () => {
     if (!file) return;
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
     setLoading(true);
     setError(null);
 
@@ -322,7 +353,11 @@ export default function App() {
       // Upload
       const formData = new FormData();
       formData.append('file', file);
-      const uploadResp = await fetch(`${API_BASE}/api/upload`, { method: 'POST', body: formData });
+      const uploadResp = await fetch(`${API_BASE}/api/upload`, {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal,
+      });
       if (!uploadResp.ok) throw new Error('Upload failed');
       const { session_id } = await uploadResp.json();
       setSessionId(session_id);
@@ -331,7 +366,10 @@ export default function App() {
       // Analyze
       setPhase(PHASE.ANALYZING);
       setCurrentStep('analyzing');
-      const analyzeResp = await fetch(`${API_BASE}/api/analyze/${session_id}`, { method: 'POST' });
+      const analyzeResp = await fetch(`${API_BASE}/api/analyze/${session_id}`, {
+        method: 'POST',
+        signal: controller.signal,
+      });
       if (!analyzeResp.ok) throw new Error('Analysis failed');
       const { metadata: meta, claims: parsedClaims } = await analyzeResp.json();
       setMetadata(meta);
@@ -339,12 +377,19 @@ export default function App() {
       setPhase(PHASE.CLAIMS);
       setLoading(false);
     } catch (err) {
+      if ((err as Error).name === 'AbortError') return;
       setError((err as Error).message);
       setLoading(false);
+    } finally {
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+      }
     }
   }, [file]);
 
   const handleClaimSubmit = useCallback(async (selectedClaims: number[]) => {
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
     setPhase(PHASE.SEARCHING);
     setCurrentStep('analyzing');
     setError(null);
@@ -354,6 +399,7 @@ export default function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ selected_claims: selectedClaims, context }),
+        signal: controller.signal,
       });
 
       if (!resp.ok) throw new Error('Search request failed');
@@ -412,7 +458,12 @@ export default function App() {
         }
       }
     } catch (err) {
+      if ((err as Error).name === 'AbortError') return;
       setError((err as Error).message);
+    } finally {
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+      }
     }
   }, [sessionId, context, applyStreamEvent]);
 
@@ -422,32 +473,30 @@ export default function App() {
 
       <motion.main
         className="app-main"
-        animate={{ paddingTop: isCompactHero ? 72 : 184 }}
+        animate={{ paddingTop: hasActivityHeader ? 64 : 184 }}
         transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
       >
-        <div className="app-hero">
-          <motion.h1
-            className="app-hero-title"
-            animate={{
-              fontSize: isCompactHero ? 32 : 44,
-              lineHeight: isCompactHero ? '40px' : '54px',
-            }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          >
-            Patent Invalidity Search
-          </motion.h1>
-          <AnimatePresence mode="wait" initial={false}>
-            {!isCompactHero ? (
+        <AnimatePresence mode="wait" initial={false}>
+          {!hasActivityHeader ? (
+            <motion.div
+              key="launch-hero"
+              className="app-hero"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+            >
+              <h1 className="app-hero-title">
+                Researches validity of patent claims from prior art
+              </h1>
               <motion.p
-                key="subtitle"
                 className="app-hero-subtitle"
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
               >
-                Upload a patent and optionally provide additional context if needed.
-                {' '}Try{' '}
+                Try{' '}
                 <a
                   className={`app-sample-link${sampleLoading === 'US_20180209628_A1_I.pdf' ? ' is-loading' : ''}`}
                   onClick={() => loadSamplePatent('US_20180209628_A1_I.pdf')}
@@ -462,34 +511,50 @@ export default function App() {
                   paramotor with contrarotation
                 </a>.
               </motion.p>
-            ) : (
-              file && (
-                <motion.div
-                  key="current-patent"
-                  className="app-current-patent"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-                >
-                  <span className="app-current-patent-label">Current patent:</span>
-                  <div className="app-current-patent-row">
-                    <FileIcon size={16} className="app-current-patent-icon" aria-hidden="true" />
-                    <span className="app-current-patent-name">{file.name}</span>
-                    <button
-                      type="button"
-                      className="app-current-patent-download"
-                      onClick={handleDownloadCurrentPatent}
-                      aria-label="Download current patent"
-                    >
-                      <Download size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                </motion.div>
-              )
-            )}
-          </AnimatePresence>
-        </div>
+            </motion.div>
+          ) : (
+            file && (
+              <motion.div
+                key="activity-hero"
+                className="app-activity-hero"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+              >
+                <div className="app-activity-patent">
+                  <span className="app-activity-patent-label">Current patent:</span>
+                  <button
+                    type="button"
+                    className="app-activity-patent-file"
+                    onClick={handleDownloadCurrentPatent}
+                  >
+                    {file.name}
+                  </button>
+                </div>
+                <div className="app-activity-actions">
+                  {phase === PHASE.COMPLETE ? (
+                    <>
+                      <Button tone="default" variant="solid" size="medium" onClick={resetApp}>
+                        <RotateCcw size={16} aria-hidden="true" />
+                        Restart
+                      </Button>
+                      <Button tone="contrast" variant="solid" size="medium" onClick={() => { void handleDownloadReport(); }}>
+                        <Download size={16} aria-hidden="true" />
+                        Download report
+                      </Button>
+                    </>
+                  ) : (
+                    <Button tone="default" variant="solid" size="medium" onClick={handleStopSearch}>
+                      <CircleStop size={16} aria-hidden="true" />
+                      Stop search
+                    </Button>
+                  )}
+                </div>
+              </motion.div>
+            )
+          )}
+        </AnimatePresence>
 
         <div className="app-content">
           {backendStatus === 'waking' && (
@@ -562,7 +627,6 @@ export default function App() {
                 resultCount={resultCount}
                 sourceCounts={sourcesRevealed ? displayedSourceCounts : undefined}
                 done
-                onReset={resetApp}
               />
               <ReportViewer
                 report={report as any}

@@ -41,7 +41,7 @@ function PreviewApp() {
   };
 
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--bg-base)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
+    <div style={{ minHeight: '100dvh', background: 'var(--bg-app)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '48px 24px' }}>
       <div style={{ width: '100%', maxWidth: '790px' }}>
         <WorkflowProgress
           currentStep="searching"

@@ -1,11 +1,22 @@
-:root {
-  --shadow-raised: 0 2px 8px 0 rgba(0, 0, 0, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.06);
-  --shadow-float:  0 3px 12px 0 rgba(0, 0, 0, 0.09), 0 1px 4px 0 rgba(0, 0, 0, 0.06);
-  --shadow-sky:    0 4px 16px 0 rgba(0, 0, 0, 0.10), 0 2px 6px 0 rgba(0, 0, 0, 0.06);
+/**
+ * Shadow tokens — warm-neutral base in light (rgb(39, 33, 18)), cooler near-black
+ * in dark (rgb(0, 0, 0)) to avoid muddy shadows on dark surfaces.
+ *
+ * Scale: rest → raised → float → sky. Each tier roughly doubles perceived
+ * elevation. Geometry matches Figma "effects/shadow-*" semantic tokens.
+ */
+
+:root,
+[data-theme="light"] {
+  --shadow-rest:   0 1px 4px 0 rgba(39, 33, 18, 0.05);
+  --shadow-raised: 0 2px 6px 0 rgba(39, 33, 18, 0.10), 0 1px 2px 0 rgba(39, 33, 18, 0.05);
+  --shadow-float:  0 3px 12px 0 rgba(39, 33, 18, 0.09), 0 1px 4px 0 rgba(39, 33, 18, 0.06);
+  --shadow-sky:    0 20px 25px -5px rgba(39, 33, 18, 0.10), 0 10px 10px -5px rgba(39, 33, 18, 0.04);
 }
 
 [data-theme="dark"] {
-  --shadow-raised: 0 2px 8px 0 rgba(0, 0, 0, 0.20), 0 1px 3px 0 rgba(0, 0, 0, 0.16);
-  --shadow-float:  0 3px 12px 0 rgba(0, 0, 0, 0.24), 0 1px 4px 0 rgba(0, 0, 0, 0.16);
-  --shadow-sky:    0 4px 16px 0 rgba(0, 0, 0, 0.28), 0 2px 6px 0 rgba(0, 0, 0, 0.16);
+  --shadow-rest:   0 1px 4px 0 rgba(0, 0, 0, 0.20);
+  --shadow-raised: 0 2px 6px 0 rgba(0, 0, 0, 0.32), 0 1px 2px 0 rgba(0, 0, 0, 0.24);
+  --shadow-float:  0 3px 12px 0 rgba(0, 0, 0, 0.36), 0 1px 4px 0 rgba(0, 0, 0, 0.24);
+  --shadow-sky:    0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 10px 10px -5px rgba(0, 0, 0, 0.25);
 }

@@ -1,4 +1,5 @@
 @import './primitive-tokens.css';
+@import './alias-tokens.css';
 @import './semantic-tokens.css';
 @import './sizing-tokens.css';
 @import './typography-tokens.css';

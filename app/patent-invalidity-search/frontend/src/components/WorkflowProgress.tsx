@@ -64,7 +64,7 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
     <div className="workflow-progress">
       <div className={`workflow-card${collapsed ? ' workflow-card--collapsed' : ''}`}>
         {done && onReset && (
-          <Button className="workflow-reset-btn" tone="contrast" variant="outline" size="sm" onClick={onReset}>
+          <Button className="workflow-reset-btn" tone="contrast" variant="outline" size="small" onClick={onReset}>
             Try Another?
           </Button>
         )}

@@ -3,27 +3,27 @@
 
 @theme {
   /* Map Tailwind utilities to semantic tokens */
-  --color-bg-1: var(--surface-base);
-  --color-bg-brand: var(--fill-brand-strong);
-  --color-fg-1: var(--fg-base);
-  --color-fg-2: var(--fg-subtle);
+  --color-bg-1: var(--bg-surface);
+  --color-bg-brand: var(--action-solid-accent-idle);
+  --color-fg-1: var(--fg-primary);
+  --color-fg-2: var(--fg-tertiary);
   --color-border-2: var(--border-subtle);
   --color-border-3: var(--border-base);
-  --color-brand-100: var(--surface-brand-subtle);
-  --color-brand-a28: var(--border-brand-subtle);
-  --color-btn-disabled-bg: var(--fill-muted);
+  --color-brand-100: var(--accent-subtle);
+  --color-brand-a28: var(--accent-soft);
+  --color-btn-disabled-bg: var(--action-solid-neutral-idle);
   --color-btn-disabled-fg: var(--fg-disabled);
-  --color-success: var(--fill-success-strong);
-  --color-error: var(--fill-error-strong);
-  --color-fg-on-color: var(--fg-on-color);
+  --color-success: var(--positive);
+  --color-error: var(--action-solid-negative-idle);
+  --color-fg-on-color: var(--always-light);
 }
 
 body {
   margin: 0;
-  font-family: var(--font-family-system-ui);
+  font-family: var(--font-family-body);
   -webkit-font-smoothing: antialiased;
-  background: var(--bg-base);
-  color: var(--fg-base);
+  background: var(--bg-app);
+  color: var(--fg-primary);
 }
 
 button {
@@ -37,9 +37,9 @@ button {
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--fill-muted) 33%,
-    var(--fill-muted-hover) 50%,
-    var(--fill-muted) 67%
+    var(--action-solid-neutral-idle) 33%,
+    var(--action-solid-neutral-hover) 50%,
+    var(--action-solid-neutral-idle) 67%
   );
   background-size: 300% 100%;
   animation: shimmer 1.5s ease-in-out infinite;

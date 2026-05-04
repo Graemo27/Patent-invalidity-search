@@ -5,12 +5,10 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <span className="footer-copy">&copy;2026, You.com</span>
+        <span className="footer-copy">&copy;2026, Priorart.app</span>
         <nav className="footer-links">
-          <a href="#project-code">Project code</a>
-          <a href="#demos">More demos</a>
-          <a href="#docs">Docs</a>
-          <a href="#discord">Discord</a>
+          <a href="/">Home</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
         </nav>
       </div>
     </footer>

@@ -28,7 +28,7 @@ export default function ThemeToggle(): React.ReactElement {
 
   return (
     <button
-      className="theme-toggle btn btn--icon-only btn--sm btn--contrast-ghost"
+      className="theme-toggle btn btn--icon-only btn--small btn--contrast-ghost"
       onClick={toggle}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >

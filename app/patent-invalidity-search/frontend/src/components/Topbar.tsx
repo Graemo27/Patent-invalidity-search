@@ -12,13 +12,10 @@ export default function Topbar() {
           <Logo />
         </a>
         <div className="topbar-actions">
+          <Button tone="contrast" variant="outline" size="small" className="topbar-contact">
+            Contact us
+          </Button>
           <ThemeToggle />
-          <Button tone="contrast" variant="ghost" size="sm">
-            Pricing
-          </Button>
-          <Button tone="contrast" variant="solid" size="sm">
-            Try our APIs
-          </Button>
         </div>
       </div>
     </header>
