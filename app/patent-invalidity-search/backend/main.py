@@ -410,7 +410,7 @@ async def run_search(session_id: str, body: SearchRequest):
 
             # Step 5: Generate deliverables
             csv_data = generate_csv(report)
-            md_data = generate_markdown(report)
+            md_data = generate_markdown(report, patent_data.get("metadata"))
             session["csv_data"] = csv_data
             session["md_data"] = md_data
             session["status"] = "complete"
@@ -480,6 +480,93 @@ async def get_report(session_id: str):
         "strategy": session.get("strategy"),
         "metadata": session.get("patent_data", {}).get("metadata"),
     }
+
+
+import re
+
+_REF_ID_RE = re.compile(r"^[A-Za-z0-9]+$")
+_CITATION_PDF_RE = re.compile(
+    r'<meta[^>]+name=["\']citation_pdf_url["\'][^>]+content=["\']([^"\']+)["\']',
+    re.IGNORECASE,
+)
+
+
+def _collect_session_ref_ids(session: dict) -> set[str]:
+    """Pull all ref_ids referenced anywhere in the session's report."""
+    report = session.get("report") or {}
+    ref_ids: set[str] = set()
+    for claim in report.get("claim_chart") or []:
+        for lim in claim.get("limitations") or []:
+            for ref in lim.get("references") or []:
+                rid = ref.get("ref_id")
+                if rid:
+                    ref_ids.add(rid)
+    for c in report.get("section_102_candidates") or []:
+        rid = c.get("reference_number")
+        if rid:
+            ref_ids.add(rid)
+    for c in report.get("section_103_candidates") or []:
+        for rid in c.get("references") or []:
+            if rid:
+                ref_ids.add(rid)
+    return ref_ids
+
+
+@app.get("/api/reference-pdf/{session_id}/{ref_id}")
+async def download_reference_pdf(session_id: str, ref_id: str):
+    """Fetch the Google Patents PDF for a prior-art reference and stream it back.
+
+    Resolves the patent landing page, parses the `citation_pdf_url` meta tag,
+    then streams the PDF bytes through. Only references actually present in
+    this session's report are allowed.
+    """
+    session = sessions.get(session_id)
+    if not session or "report" not in session:
+        raise HTTPException(404, "Report not ready")
+
+    if not _REF_ID_RE.match(ref_id):
+        raise HTTPException(400, "Invalid reference id")
+
+    if ref_id not in _collect_session_ref_ids(session):
+        raise HTTPException(404, "Reference not found in this report")
+
+    import httpx
+
+    landing_url = f"https://patents.google.com/patent/{ref_id}/en"
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+        ),
+    }
+
+    async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+        try:
+            page = await client.get(landing_url, headers=headers)
+        except httpx.HTTPError as e:
+            raise HTTPException(502, f"Failed to reach Google Patents: {e}")
+
+        if page.status_code != 200:
+            raise HTTPException(404, f"Patent page returned {page.status_code}")
+
+        match = _CITATION_PDF_RE.search(page.text)
+        if not match:
+            raise HTTPException(404, "PDF not available for this reference")
+        pdf_url = match.group(1)
+
+        try:
+            pdf_resp = await client.get(pdf_url, headers=headers)
+        except httpx.HTTPError as e:
+            raise HTTPException(502, f"Failed to download PDF: {e}")
+
+        if pdf_resp.status_code != 200:
+            raise HTTPException(502, f"PDF fetch returned {pdf_resp.status_code}")
+
+    return Response(
+        content=pdf_resp.content,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{ref_id}.pdf"'},
+    )
 
 
 SAMPLE_DIR = pathlib.Path(__file__).resolve().parent.parent / "sample-patents"

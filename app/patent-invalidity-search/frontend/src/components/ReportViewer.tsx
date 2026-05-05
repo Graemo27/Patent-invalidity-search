@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
-import { FileText, Table2, Download, Maximize2, X, Lock, Unlock } from 'lucide-react';
+import { FileText, FileCode2, Table2, Download, Maximize2, X, Lock, Unlock } from 'lucide-react';
 import { API_BASE } from '../config';
 import type { LucideIcon } from 'lucide-react';
 import Button from './Button';
 import './ReportViewer.css';
 
+interface ClaimChartReference {
+  ref_id: string;
+  mapping: string;
+  priority_date?: string;
+  publication_date?: string;
+  title?: string;
+}
+
 interface ClaimChartLimitation {
   limitation: string;
-  references?: { ref_id: string; mapping: string }[];
+  references?: ClaimChartReference[];
 }
 
 interface ClaimChartEntry {
@@ -20,6 +28,7 @@ interface Section102Candidate {
   title: string;
   applicable_claims?: string[];
   key_mapping: string;
+  priority_date?: string;
   publication_date?: string;
   relevant_excerpt?: string;
   url?: string;
@@ -27,6 +36,7 @@ interface Section102Candidate {
 
 interface Section103Candidate {
   references?: string[];
+  reference_priority_dates?: Record<string, string>;
   combination_rationale: string;
   applicable_claims?: string[];
   key_mapping?: string;
@@ -85,10 +95,14 @@ function Section({ title, children, loading }: { title: string; children: React.
 }
 
 function FileCard({ name, icon: Icon, onClick }: { name: string; icon: LucideIcon; onClick: () => void }) {
-  const isSpreadsheet = /\.(csv|xlsx)$/i.test(name);
+  const iconVariant = /\.(csv|xlsx)$/i.test(name)
+    ? 'spreadsheet'
+    : /\.pdf$/i.test(name)
+      ? 'pdf'
+      : 'document';
   return (
     <button onClick={onClick} className="file-card">
-      <div className={`file-card__icon ${isSpreadsheet ? 'file-card__icon--spreadsheet' : 'file-card__icon--document'}`}>
+      <div className={`file-card__icon file-card__icon--${iconVariant}`}>
         <Icon size={16} />
       </div>
       <span className="file-card__name">{name}</span>
@@ -109,6 +123,7 @@ function ClaimChartTable({
   onToggleColumnsLocked: () => void;
 }) {
   const refs = getRefColumns(claimChart);
+  const priorityDates = getRefPriorityDates(claimChart);
   const LockIcon = columnsLocked ? Lock : Unlock;
 
   return (
@@ -133,6 +148,15 @@ function ClaimChartTable({
             </th>
             {refs.map((ref, i) => (
               <th key={i}>Ref {i + 1}: {ref}</th>
+            ))}
+          </tr>
+          <tr className="report-viewer__table-priority-row">
+            <th aria-hidden="true"></th>
+            <th scope="row" className="report-viewer__table-priority-label">Priority Date</th>
+            {refs.map((ref, i) => (
+              <th key={i} scope="col" className="report-viewer__table-priority-cell">
+                {priorityDates[ref] || '—'}
+              </th>
             ))}
           </tr>
         </thead>
@@ -215,6 +239,23 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
     URL.revokeObjectURL(url);
   };
 
+  const downloadReferencePdf = async (refId: string) => {
+    const resp = await fetch(`${API_BASE}/api/reference-pdf/${sessionId}/${refId}`, {
+      credentials: 'include',
+    });
+    if (!resp.ok) {
+      console.error(`Failed to download PDF for ${refId}: ${resp.status}`);
+      return;
+    }
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${refId}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (loading) {
     return (
       <div className="report-viewer">
@@ -239,7 +280,7 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
         <div className="report-viewer__deliverables">
           <FileCard
             name={`Invalidity_Report_${patentNum}.md`}
-            icon={FileText}
+            icon={FileCode2}
             onClick={() => downloadFile('md')}
           />
           <FileCard
@@ -247,6 +288,14 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
             icon={Table2}
             onClick={() => downloadFile('csv')}
           />
+          {getRefColumns(report.claim_chart).map((refId) => (
+            <FileCard
+              key={refId}
+              name={`${refId}.pdf`}
+              icon={FileText}
+              onClick={() => downloadReferencePdf(refId)}
+            />
+          ))}
         </div>
       </Section>
 
@@ -292,6 +341,9 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
       {/* Key Findings */}
       <Section title="Key Findings">
         <div className="report-viewer__findings">
+          {metadata?.patent_number && (
+            <p><strong>Patent Number:</strong> {metadata.patent_number}</p>
+          )}
           <p><strong>Priority Date:</strong> {kf.priority_date || 'N/A'}</p>
           <p><strong>Patent Summary:</strong> {kf.patent_summary || 'N/A'}</p>
           <p><strong>Claim Decomposition:</strong> {kf.claim_buckets_summary || 'N/A'}</p>
@@ -363,6 +415,9 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
                   <strong>{c.reference_number}</strong>
                   <span className="report-viewer__candidate-title">{c.title}</span>
                 </div>
+                {c.priority_date && (
+                  <p className="report-viewer__candidate-detail"><strong>Priority Date:</strong> {c.priority_date}</p>
+                )}
                 <p className="report-viewer__candidate-detail"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
                 <p className="report-viewer__candidate-detail"><strong>Key Mapping:</strong> {c.key_mapping}</p>
                 {c.publication_date && <p className="report-viewer__candidate-detail report-viewer__candidate-title">Published: {c.publication_date}</p>}
@@ -386,17 +441,33 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
           <p className="report-viewer__empty">No strong §103 candidates identified.</p>
         ) : (
           <div className="report-viewer__candidates">
-            {report.section_103_candidates!.map((c, i) => (
-              <div key={i} className="report-viewer__candidate">
-                <div className="report-viewer__candidate-header">
-                  <strong>Combination:</strong>
-                  <span>{(c.references || []).join(' + ')}</span>
+            {report.section_103_candidates!.map((c, i) => {
+              const refs = c.references || [];
+              const priorityDates = c.reference_priority_dates || {};
+              return (
+                <div key={i} className="report-viewer__candidate">
+                  <div className="report-viewer__candidate-header">
+                    <strong>Combination:</strong>
+                    <span>{refs.join(' + ')}</span>
+                  </div>
+                  {refs.length > 0 && (
+                    <ul className="report-viewer__candidate-refs">
+                      {refs.map((ref, ri) => (
+                        <li key={ri} className="report-viewer__candidate-ref">
+                          <strong>{ref}</strong>
+                          <span className="report-viewer__candidate-ref-date">
+                            Priority Date: {priorityDates[ref] || '—'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="report-viewer__candidate-detail"><strong>Rationale:</strong> {c.combination_rationale}</p>
+                  <p className="report-viewer__candidate-detail"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
+                  {c.key_mapping && <p className="report-viewer__candidate-detail"><strong>Key Mapping:</strong> {c.key_mapping}</p>}
                 </div>
-                <p className="report-viewer__candidate-detail"><strong>Rationale:</strong> {c.combination_rationale}</p>
-                <p className="report-viewer__candidate-detail"><strong>Applicable Claims:</strong> {(c.applicable_claims || []).join(', ')}</p>
-                {c.key_mapping && <p className="report-viewer__candidate-detail"><strong>Key Mapping:</strong> {c.key_mapping}</p>}
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </Section>
@@ -414,4 +485,18 @@ function getRefColumns(claimChart?: ClaimChartEntry[]) {
     }
   }
   return [...refs];
+}
+
+function getRefPriorityDates(claimChart?: ClaimChartEntry[]): Record<string, string> {
+  const dates: Record<string, string> = {};
+  for (const claim of claimChart || []) {
+    for (const lim of claim.limitations || []) {
+      for (const ref of lim.references || []) {
+        if (dates[ref.ref_id]) continue;
+        const date = ref.priority_date || ref.publication_date;
+        if (date) dates[ref.ref_id] = date;
+      }
+    }
+  }
+  return dates;
 }

@@ -42,7 +42,7 @@
 
 .report-viewer__deliverables {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
@@ -74,6 +74,10 @@
 }
 
 .file-card__icon--document {
+  background: var(--action-solid-accent-idle);
+}
+
+.file-card__icon--pdf {
   background: var(--action-solid-negative-idle);
 }
 
@@ -250,6 +254,11 @@
   min-width: 172px;
 }
 
+.report-viewer__table thead th {
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--border-soft);
+}
+
 .report-viewer__table-lock-header {
   display: flex;
   align-items: center;
@@ -304,6 +313,10 @@
   box-shadow: 1px 0 0 var(--border-soft);
 }
 
+.report-viewer__table--columns-locked thead th:nth-child(2) {
+  box-shadow: 1px 0 0 var(--border-soft), inset 0 -1px 0 var(--border-soft);
+}
+
 .report-viewer__table--columns-locked tbody tr:nth-child(even) td:first-child,
 .report-viewer__table--columns-locked tbody tr:nth-child(even) td:nth-child(2) {
   background: var(--bg-canvas);
@@ -351,6 +364,24 @@
 
 .report-viewer__table-cell--no {
   background: var(--negative-subtle);
+}
+
+.report-viewer__table-priority-row th {
+  top: 52px;
+  height: auto;
+  font-weight: var(--font-weight-regular);
+  color: var(--fg-secondary);
+  background: var(--bg-canvas);
+}
+
+.report-viewer__table-priority-label {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--fg-primary) !important;
+}
+
+.report-viewer__table--columns-locked .report-viewer__table-priority-row th:first-child,
+.report-viewer__table--columns-locked .report-viewer__table-priority-row th:nth-child(2) {
+  background: var(--bg-canvas);
 }
 
 .report-viewer__chart-modal {
@@ -440,6 +471,26 @@
 
 .report-viewer__candidate-detail {
   margin-top: 0.25rem;
+}
+
+.report-viewer__candidate-refs {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.report-viewer__candidate-ref {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+
+.report-viewer__candidate-ref-date {
+  color: var(--fg-tertiary);
 }
 
 .report-viewer__candidate-link {
