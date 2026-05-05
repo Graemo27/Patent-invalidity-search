@@ -74,7 +74,7 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
               className="search-input"
               value={context}
               onChange={(e) => setContext(e.target.value)}
-              placeholder="Provide additional context here..."
+              placeholder="Upload a patent, then add context if needed"
             />
           </div>
         </div>
