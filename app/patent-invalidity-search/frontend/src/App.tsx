@@ -56,13 +56,6 @@ export default function App() {
   const sourceBufferRef = useRef<Record<string, Array<{ title?: string; url?: string }>>>({});
   const [displayedSourceCounts, setDisplayedSourceCounts] = useState<Record<string, number>>({});
   const [displayedRecentSources, setDisplayedRecentSources] = useState<Record<string, { title: string; url: string }>>({});
-  // When backend emits step_done(searching), the source buffer may still have
-  // unrendered items. We hold all subsequent stream events in this queue and
-  // flip drainBeforeFlushRef so the ticker (a) accelerates the drain rate and
-  // (b) flushes the queue once every DB buffer is empty. This guarantees the
-  // user sees every counted source before the step transitions to determining.
-  const pendingEventsRef = useRef<Array<{ type: string; data: any }>>([]);
-  const drainBeforeFlushRef = useRef(false);
   // Controls whether the DB source sub-list is shown in WorkflowProgress.
   // We only flip this true (inside the same interval tick as the first drain)
   // so React batches it with the initial count updates → all four DB rows
@@ -158,9 +151,7 @@ export default function App() {
     };
   }, []);
 
-  // Applies a single SSE event to React state. Shared between the live SSE
-  // handler (normal path) and the ticker's flush logic (deferred path used
-  // when we hold events back until the source buffer drains).
+  // Applies a single SSE event to React state.
   const applyStreamEvent = useCallback((eventType: string, data: any) => {
     if (eventType === 'step') {
       setCurrentStep(data.step);
@@ -224,53 +215,23 @@ export default function App() {
 
       // Hold until every expected DB has buffered at least one source (or
       // the fallback timeout fires), so all databases reveal simultaneously.
-      // Once we're in flush mode (backend has signaled step_done(searching))
-      // searching is over — open the gate immediately so the drain isn't
-      // blocked by a DB that never returned any sources.
       if (!gateOpen) {
-        if (drainBeforeFlushRef.current) {
-          gateOpen = true;
-        } else {
-          const allReady = EXPECTED_DBS.every(
-            db => (sourceBufferRef.current[db]?.length ?? 0) > 0
-          );
-          if (allReady) gateOpen = true;
-          else return;
-        }
+        const allReady = EXPECTED_DBS.every(
+          db => (sourceBufferRef.current[db]?.length ?? 0) > 0
+        );
+        if (allReady) gateOpen = true;
+        else return;
       }
-
-      // While flushing the post-search backlog we drain faster so the user
-      // isn't waiting minutes for a long buffer to empty out.
-      const itemsPerDb = drainBeforeFlushRef.current ? 5 : 1;
 
       // Drain from EACH non-empty DB buffer this tick, so all databases tick
       // up in parallel rather than one finishing before the next starts.
       const drained: Array<{ db: string; title?: string; url?: string }> = [];
       for (const db of Object.keys(sourceBufferRef.current)) {
-        for (let i = 0; i < itemsPerDb; i++) {
-          const item = sourceBufferRef.current[db].shift();
-          if (!item) break;
-          drained.push({ db, ...item });
-        }
+        const item = sourceBufferRef.current[db].shift();
+        if (item) drained.push({ db, ...item });
       }
 
-      // If buffers are empty AND we're holding queued events, this tick is
-      // the moment to release them — searching counts have caught up to the
-      // backend's actual progress, so it's safe to advance the step.
       if (drained.length === 0) {
-        if (drainBeforeFlushRef.current) {
-          const allEmpty = Object.values(sourceBufferRef.current).every(
-            buf => buf.length === 0
-          );
-          if (allEmpty) {
-            const queued = pendingEventsRef.current;
-            pendingEventsRef.current = [];
-            drainBeforeFlushRef.current = false;
-            for (const ev of queued) {
-              applyStreamEvent(ev.type, ev.data);
-            }
-          }
-        }
         return;
       }
 
@@ -318,8 +279,6 @@ export default function App() {
     setStepData({});
     setResultCount(0);
     sourceBufferRef.current = {};
-    pendingEventsRef.current = [];
-    drainBeforeFlushRef.current = false;
     setDisplayedSourceCounts({});
     setDisplayedRecentSources({});
     setSourcesRevealed(false);
@@ -494,18 +453,8 @@ export default function App() {
                   title: data.title,
                   url: data.url,
                 });
-              } else if (drainBeforeFlushRef.current) {
-                // We're holding events back until the source buffer drains.
-                // Queue this one — the ticker will apply it once the UI has
-                // caught up to the real source count.
-                pendingEventsRef.current.push({ type: eventType, data });
               } else {
                 applyStreamEvent(eventType, data);
-                // step_done(searching) is the trigger to start holding back
-                // subsequent events until the buffer drains in the UI.
-                if (eventType === 'step_done' && data.step === 'searching') {
-                  drainBeforeFlushRef.current = true;
-                }
               }
             } catch {
               // Ignore parse errors in stream

@@ -26,11 +26,11 @@ interface WorkflowProgressProps {
 }
 
 const STEPS = [
-  { key: 'analyzing', icon: FileText, label: 'Analyzing patent' },
-  { key: 'thinking', icon: Brain, label: 'Determining search strategy' },
-  { key: 'searching', icon: Search, label: 'Searching for prior art' },
-  { key: 'determining', icon: Scale, label: 'Determining §102 and §103 candidates' },
-  { key: 'synthesizing', icon: AlignLeft, label: 'Synthesizing and responding' },
+  { key: 'analyzing', icon: FileText, label: 'Analyzing patent', completedLabel: 'Analyzed patent' },
+  { key: 'thinking', icon: Brain, label: 'Determining search strategy', completedLabel: 'Determined search strategy' },
+  { key: 'searching', icon: Search, label: 'Searching for prior art', completedLabel: 'Searched for prior art' },
+  { key: 'determining', icon: Scale, label: 'Determining §102 and §103 candidates', completedLabel: 'Determined §102 and §103 candidates' },
+  { key: 'synthesizing', icon: AlignLeft, label: 'Synthesizing and responding', completedLabel: 'Synthesized and responded' },
 ];
 
 function formatDuration(seconds: number): string {
@@ -99,15 +99,17 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
             if (!step) return null;
             const i = STEPS.findIndex(s => s.key === itemKey);
             const Icon = step.icon;
-            const isDone = i < currentIdx;
+            const isComplete = done || i < currentIdx || stepData?.[step.key]?.elapsed !== undefined;
             const isLastVisible = i === currentIdx;
                 const elapsed = stepData?.[step.key]?.elapsed;
                 let label = step.label;
-                if (isDone && elapsed) {
-                  label = `${step.label} for ${formatDuration(elapsed)}`;
+                if (isComplete) {
+                  label = elapsed !== undefined
+                    ? `${step.completedLabel} for ${formatDuration(elapsed)}`
+                    : step.completedLabel;
                 }
 
-                const isActive = isLastVisible && !done && !paused;
+                const isActive = isLastVisible && !isComplete && !paused;
                 if (isLastVisible && paused) {
                   label = `${step.label} — paused`;
                 }

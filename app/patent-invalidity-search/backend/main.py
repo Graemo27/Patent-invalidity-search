@@ -415,6 +415,7 @@ async def run_search(session_id: str, body: SearchRequest):
             session["md_data"] = md_data
             session["status"] = "complete"
 
+            yield _sse("step_done", {"step": "synthesizing", "elapsed": round(time.time() - step_start)})
             yield _sse("complete", {
                 "report": report,
                 "strategy": strategy,
