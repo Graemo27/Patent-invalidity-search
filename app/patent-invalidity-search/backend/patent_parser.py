@@ -1,13 +1,66 @@
+import base64
 import re
 import fitz  # PyMuPDF
+import httpx
+
+from backend.config import MISTRAL_API_KEY
+
+# Below this many extracted chars per page, we treat the PDF as a scan and OCR it.
+# Real patents extract thousands of chars/page; scanned PDFs typically <50 (page-number overlays).
+OCR_CHARS_PER_PAGE_THRESHOLD = 100
+MISTRAL_OCR_URL = "https://api.mistral.ai/v1/ocr"
+MISTRAL_OCR_MODEL = "mistral-ocr-latest"
+MISTRAL_OCR_TIMEOUT_SECONDS = 300.0
 
 
-def extract_text_from_pdf(file_path: str) -> str:
+def _extract_with_pymupdf(file_path: str) -> tuple[str, int]:
     doc = fitz.open(file_path)
     text = ""
     for page in doc:
         text += page.get_text()
+    page_count = len(doc)
     doc.close()
+    return text, page_count
+
+
+def _needs_ocr(text: str, page_count: int) -> bool:
+    if page_count == 0:
+        return False
+    return len(text.strip()) / page_count < OCR_CHARS_PER_PAGE_THRESHOLD
+
+
+def _extract_with_mistral_ocr(file_path: str) -> str:
+    if not MISTRAL_API_KEY:
+        raise RuntimeError(
+            "PDF has no embedded text layer (likely scanned) and MISTRAL_API_KEY is not set. "
+            "Set MISTRAL_API_KEY in the backend environment to enable OCR fallback."
+        )
+    with open(file_path, "rb") as f:
+        encoded = base64.b64encode(f.read()).decode("ascii")
+    payload = {
+        "model": MISTRAL_OCR_MODEL,
+        "document": {
+            "type": "document_url",
+            "document_url": f"data:application/pdf;base64,{encoded}",
+        },
+        "include_image_base64": False,
+    }
+    headers = {
+        "Authorization": f"Bearer {MISTRAL_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    with httpx.Client(timeout=MISTRAL_OCR_TIMEOUT_SECONDS) as client:
+        resp = client.post(MISTRAL_OCR_URL, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+    pages = data.get("pages", [])
+    return "\n\n".join(p.get("markdown", "") for p in pages)
+
+
+def extract_text_from_pdf(file_path: str) -> str:
+    text, page_count = _extract_with_pymupdf(file_path)
+    if _needs_ocr(text, page_count):
+        text = _extract_with_mistral_ocr(file_path)
     return text
 
 
