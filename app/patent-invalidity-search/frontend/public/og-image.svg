@@ -1,0 +1,19 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F7F9F8"/>
+  <g transform="translate(88 84)">
+    <g transform="scale(3.5)">
+      <path d="M5.34277 0.0118323L8.70599 0.00369896C10.4162 0.00166601 12.0442 -0.0969639 13.5401 0.872753C15.1241 1.89959 15.9207 3.44948 15.9749 5.3215C15.8663 8.39158 13.7167 10.5226 10.6517 10.6685L10.6544 5.32459C8.91847 5.32675 7.07498 5.35961 5.34749 5.32177L5.34277 0.0118323Z" fill="#27C490"/>
+      <path d="M0.0275621 5.32519L5.34766 5.32178L5.34589 10.6582C6.20268 10.6642 7.16827 10.6887 8.01561 10.6566C7.96433 12.3468 8.0042 14.2806 8.00827 15.9918C6.29246 15.9643 4.5053 15.9919 2.78424 15.9954L0.0244141 16L0.0275621 5.32519Z" fill="#27C490"/>
+    </g>
+    <text x="84" y="42" fill="#1A211E" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="600">priorart.app</text>
+  </g>
+  <text x="88" y="280" fill="#1A211E" font-family="Gelasio, Georgia, serif" font-size="72" font-weight="500">Patent invalidity search</text>
+  <text x="92" y="344" fill="#5F6563" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="400">Research patent claims against prior art sources.</text>
+  <rect x="88" y="432" width="1024" height="1" fill="#E1E5E3"/>
+  <g fill="#5F6563" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500">
+    <text x="88" y="500">Upload a patent PDF</text>
+    <text x="410" y="500">Select claims</text>
+    <text x="662" y="500">Search prior art</text>
+    <text x="940" y="500">Get a report</text>
+  </g>
+</svg>
