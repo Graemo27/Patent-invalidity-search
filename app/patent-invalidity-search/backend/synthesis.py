@@ -114,8 +114,9 @@ CLAIM_CHART_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
             {
               "ref_id": "US1234567",
               "title": "ref title",
-              "mapping": "Yes/No, col X, lines Y-Z, relevant quote",
-              "publication_date": "date"
+              "mapping": "Yes/No - <citation> disclose that <evidence>",
+              "priority_date": "YYYY-MM-DD",
+              "publication_date": "YYYY-MM-DD"
             }
           ]
         }
@@ -124,7 +125,23 @@ CLAIM_CHART_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
   ]
 }
 
-For EACH selected claim, break it into individual limitations and map every limitation to the most relevant prior art references with specific column/line citations where available. All prior art must predate the priority date.
+For EACH selected claim, break it into individual limitations and map every limitation to the most relevant prior art references with specific citations.
+
+CITATION GUIDANCE for the `mapping` field — your goal is to cite the most specific, locatable evidence in the prior-art reference. Prefer the following sources, roughly in this order, and combine them when more than one supports the limitation:
+
+  1. Claim numbers of the prior-art reference — e.g., "Claim 5 discloses…", "Claims 1 and 3 describe…"
+  2. Column and line numbers — e.g., "col. 3, lines 12-25 describe…", "col. 7, line 40 - col. 8, line 5"
+  3. Paragraph numbers (for published applications) — e.g., "¶[0042] describes…", "paragraphs [0017]-[0019]"
+  4. Figure references — e.g., "FIG. 4 shows…", "FIGs. 2A-2B illustrate…"
+  5. Abstract or specification (only when no narrower citation is locatable) — e.g., "Abstract discloses…", "Specification at the Background section…"
+
+A strong cell typically combines two or more of the above (e.g., "Yes - Claim 5 and col. 3, lines 12-25 disclose a battery-powered switch"). Do not default to "Abstract" or generic "specification" when the reference clearly contains a claim, figure, or numbered passage that maps directly to the limitation — read the search-result excerpts and use the most specific locator available.
+
+REQUIRED when citing a claim: include the claim number(s). Write "Claim 5" or "Claims 1, 2, and 4", never "Claims" without a number.
+
+If a reference does not disclose the limitation, set `mapping` to exactly the string "No".
+
+For EACH reference also provide its `priority_date` (earliest claimed priority / effective filing date, YYYY-MM-DD when known, otherwise the publication date). All prior art must predate the subject patent's priority date.
 
 Return ONLY valid JSON — no preamble, no markdown fences."""
 
@@ -132,7 +149,7 @@ Return ONLY valid JSON — no preamble, no markdown fences."""
 SECTION_102_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
 {
   "key_findings": {
-    "priority_date": "earliest effective date",
+    "priority_date": "earliest effective date of the SUBJECT patent",
     "patent_summary": "what the patent claims",
     "claim_buckets_summary": "how claims decompose",
     "strongest_invalidity_paths": "summary of best paths"
@@ -143,7 +160,8 @@ SECTION_102_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
       "title": "title",
       "applicable_claims": [1, 2],
       "key_mapping": "summary",
-      "publication_date": "date",
+      "priority_date": "YYYY-MM-DD",
+      "publication_date": "YYYY-MM-DD",
       "url": "link",
       "relevant_excerpt": "quote"
     }
@@ -151,8 +169,9 @@ SECTION_102_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
 }
 
 Identify the strongest §102 anticipation candidates — single references that disclose ALL elements of one or more selected claims. Cite specific quotes where possible.
+For each candidate provide BOTH `priority_date` (earliest claimed priority / effective filing date) and `publication_date`. Use YYYY-MM-DD format. If priority is unknown, use the publication date.
 Also produce key_findings: a concise summary of the patent and the strongest invalidity paths.
-All prior art must predate the priority date.
+All prior art must predate the priority date of the subject patent.
 
 Return ONLY valid JSON — no preamble, no markdown fences."""
 
@@ -173,6 +192,7 @@ SECTION_103_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
   "section_103_candidates": [
     {
       "references": ["US...", "US..."],
+      "reference_priority_dates": {"US...": "YYYY-MM-DD", "US...": "YYYY-MM-DD"},
       "combination_rationale": "why combine",
       "applicable_claims": [1, 2],
       "key_mapping": "summary"
@@ -181,8 +201,9 @@ SECTION_103_INSTRUCTIONS = """Produce a JSON object with EXACTLY this structure:
 }
 
 Identify §103 obviousness combinations — pairs or triples of references that together disclose all elements of one or more selected claims. Provide combination rationale grounded in motivation/teaching/suggestion.
+For each candidate, populate `reference_priority_dates` with one entry per reference number in `references` — keyed by the same string used in `references`, value is the earliest claimed priority / effective filing date in YYYY-MM-DD format (fall back to the publication date if priority is unknown).
 Also produce claim_buckets (logical groupings of claims) and a search_log summarizing the search terms, classes, and queries used.
-All prior art must predate the priority date.
+All prior art must predate the priority date of the subject patent.
 
 Return ONLY valid JSON — no preamble, no markdown fences."""
 

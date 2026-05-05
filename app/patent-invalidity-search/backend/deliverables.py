@@ -2,6 +2,21 @@ import csv
 import io
 
 
+def _collect_ref_priority_dates(claim_chart: list) -> dict:
+    """Pick the first non-empty priority_date / publication_date per ref_id."""
+    dates: dict[str, str] = {}
+    for claim in claim_chart:
+        for lim in claim.get("limitations", []):
+            for ref in lim.get("references", []):
+                rid = ref.get("ref_id")
+                if not rid or rid in dates:
+                    continue
+                date = ref.get("priority_date") or ref.get("publication_date")
+                if date:
+                    dates[rid] = date
+    return dates
+
+
 def generate_csv(report: dict) -> str:
     output = io.StringIO()
     writer = csv.writer(output)
@@ -23,12 +38,17 @@ def generate_csv(report: dict) -> str:
                     all_refs[ref_id] = ref.get("title", "")
 
     ref_ids = list(all_refs.keys())
+    priority_dates = _collect_ref_priority_dates(claim_chart)
 
     # Header row
     header = ["Claim", "Limitations"] + [
         f"Ref {i+1} : {rid}" for i, rid in enumerate(ref_ids)
     ]
     writer.writerow(header)
+
+    # Priority Date row (mirrors the UI)
+    priority_row = ["", "Priority Date"] + [priority_dates.get(rid, "") for rid in ref_ids]
+    writer.writerow(priority_row)
 
     # Data rows
     for claim in claim_chart:
@@ -56,15 +76,18 @@ def generate_csv(report: dict) -> str:
     return output.getvalue()
 
 
-def generate_markdown(report: dict) -> str:
+def generate_markdown(report: dict, metadata: dict | None = None) -> str:
     lines = []
 
     # Header
     kf = report.get("key_findings") or {}
+    metadata = metadata or {}
     lines.append("# Invalidity Report\n")
 
     # Key Findings
     lines.append("## Key Findings\n")
+    if metadata.get("patent_number"):
+        lines.append(f"**Patent Number:** {metadata['patent_number']}\n")
     if kf.get("priority_date"):
         lines.append(f"**Priority Date:** {kf['priority_date']}\n")
     if kf.get("patent_summary"):
@@ -111,10 +134,13 @@ def generate_markdown(report: dict) -> str:
                     if ref_id not in all_refs:
                         all_refs[ref_id] = ref.get("title", "")
         ref_ids = list(all_refs.keys())
+        priority_dates = _collect_ref_priority_dates(claim_chart)
 
         header_cols = ["Claim", "Limitation"] + [f"Ref {i+1}: {rid}" for i, rid in enumerate(ref_ids)]
         lines.append("| " + " | ".join(header_cols) + " |\n")
         lines.append("| " + " | ".join(["---"] * len(header_cols)) + " |\n")
+        priority_row = ["", "**Priority Date**"] + [priority_dates.get(rid, "—") for rid in ref_ids]
+        lines.append("| " + " | ".join(priority_row) + " |\n")
 
         for claim in claim_chart:
             claim_num = claim.get("claim_number", "")
@@ -144,6 +170,8 @@ def generate_markdown(report: dict) -> str:
             lines.append(f"### {c.get('reference_number', 'Unknown')}\n")
             if c.get("title"):
                 lines.append(f"**Title:** {c['title']}\n")
+            if c.get("priority_date"):
+                lines.append(f"**Priority Date:** {c['priority_date']}\n")
             if c.get("applicable_claims"):
                 lines.append(f"**Applicable Claims:** {', '.join(str(x) for x in c['applicable_claims'])}\n")
             if c.get("key_mapping"):
@@ -164,7 +192,12 @@ def generate_markdown(report: dict) -> str:
     else:
         for c in candidates_103:
             refs = c.get("references") or []
+            ref_dates = c.get("reference_priority_dates") or {}
             lines.append(f"### Combination: {' + '.join(refs)}\n")
+            if refs:
+                for r in refs:
+                    date = ref_dates.get(r) or "—"
+                    lines.append(f"- **{r}** — Priority Date: {date}\n")
             if c.get("combination_rationale"):
                 lines.append(f"**Rationale:** {c['combination_rationale']}\n")
             if c.get("applicable_claims"):
