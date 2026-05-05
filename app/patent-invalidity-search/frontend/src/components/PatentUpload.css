@@ -3,6 +3,17 @@
   max-width: 790px;
 }
 
+.patent-upload__error {
+  margin: var(--spacing-400) 0 0;
+  width: 100%;
+  font-family: var(--body-small-family);
+  font-size: var(--body-small-font-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  color: var(--negative);
+  text-align: center;
+}
+
 /* PatentUpload — search box container */
 .search-row {
   display: flex;

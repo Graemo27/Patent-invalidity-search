@@ -518,15 +518,15 @@ export default function App() {
               >
                 Try{' '}
                 <a
-                  className={`app-sample-link${sampleLoading === 'US_20180209628_A1_I.pdf' ? ' is-loading' : ''}`}
-                  onClick={() => loadSamplePatent('US_20180209628_A1_I.pdf')}
+                  className={`app-sample-link${sampleLoading === 'US_11149909_B2_I_web-optimized.pdf' ? ' is-loading' : ''}`}
+                  onClick={() => loadSamplePatent('US_11149909_B2_I_web-optimized.pdf')}
                 >
                   portable lighting devices
                 </a>
                 {' '}or{' '}
                 <a
-                  className={`app-sample-link${sampleLoading === 'US_20220024575_A1_I.pdf' ? ' is-loading' : ''}`}
-                  onClick={() => loadSamplePatent('US_20220024575_A1_I.pdf')}
+                  className={`app-sample-link${sampleLoading === 'US_11912406_B2_I_web-optimized.pdf' ? ' is-loading' : ''}`}
+                  onClick={() => loadSamplePatent('US_11912406_B2_I_web-optimized.pdf')}
                 >
                   paramotor with contrarotation
                 </a>.
