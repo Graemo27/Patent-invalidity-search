@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, FileText, Paperclip } from 'lucide-react';
 import Button from './Button';
 import './PatentUpload.css';
@@ -14,17 +14,23 @@ interface PatentUploadProps {
 
 export default function PatentUpload({ file, setFile, context, setContext, onSearch, loading }: PatentUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (file) setValidationError(null);
+  }, [file]);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
     if (selected && selected.name.toLowerCase().endsWith('.pdf')) {
       setFile(selected);
+      setValidationError(null);
     }
   };
 
   const handleSearchClick = () => {
     if (!file) {
-      fileInputRef.current?.click();
+      setValidationError('Must upload a patent, or choose a demo patent to begin search');
       return;
     }
 
@@ -74,7 +80,7 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
               className="search-input"
               value={context}
               onChange={(e) => setContext(e.target.value)}
-              placeholder="Provide additional context here..."
+              placeholder="Upload a patent, then add context if needed"
             />
           </div>
         </div>
@@ -89,6 +95,11 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
           {loading ? 'Searching...' : 'Search'}
         </Button>
       </div>
+      {validationError && (
+        <p className="patent-upload__error" role="alert">
+          {validationError}
+        </p>
+      )}
     </div>
   );
 }

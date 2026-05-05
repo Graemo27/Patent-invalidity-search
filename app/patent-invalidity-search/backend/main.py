@@ -262,7 +262,7 @@ async def analyze_patent(session_id: str):
         raise HTTPException(404, "Session not found")
 
     try:
-        patent_data = parse_patent(session["file_path"])
+        patent_data = await asyncio.to_thread(parse_patent, session["file_path"])
     except Exception as e:
         raise HTTPException(422, f"Failed to parse PDF: {e}")
     session["patent_data"] = patent_data
