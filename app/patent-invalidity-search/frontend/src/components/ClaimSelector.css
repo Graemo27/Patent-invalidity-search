@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-400);
-  margin-top: var(--spacing-900);
+  margin-top: var(--spacing-1000);
 }
 
 .claim-selector__heading {
@@ -25,9 +25,10 @@
   padding: 1rem;
   border-radius: 1rem;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-rest);
   text-align: left;
-  transition: border-color 150ms;
+  transition: border-color 150ms, box-shadow 150ms;
   cursor: pointer;
 }
 
@@ -36,8 +37,8 @@
 }
 
 .claim-selector__item--selected {
-  background: var(--action-tonal-accent-idle);
-  border-color: var(--accent);
+  background: var(--bg-raised);
+  border-color: var(--accent-secondary);
 }
 
 .claim-selector__item--selected:hover {

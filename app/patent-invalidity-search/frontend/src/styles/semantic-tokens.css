@@ -60,10 +60,10 @@
   --warning-subtle: var(--solids-warning-light-3);
 
   /* links */
-  --link: var(--solids-brand-light-10);
+  --link: var(--solids-brand-light-11);
   --link-alert: var(--solids-warning-light-10);
   --link-alert-hover: var(--solids-warning-light-11);
-  --link-hover: var(--solids-brand-light-11);
+  --link-hover: var(--solids-brand-light-12);
 
   /* theme-locked */
   --always-dark: var(--solids-neutral-light-12);
@@ -161,10 +161,10 @@
   --warning-subtle: var(--solids-warning-dark-3);
 
   /* links */
-  --link: var(--solids-brand-dark-10);
+  --link: var(--solids-brand-dark-11);
   --link-alert: var(--solids-warning-dark-10);
   --link-alert-hover: var(--solids-warning-dark-11);
-  --link-hover: var(--solids-brand-dark-11);
+  --link-hover: var(--solids-brand-dark-12);
 
   /* theme-locked */
   --always-dark: var(--solids-neutral-dark-1);

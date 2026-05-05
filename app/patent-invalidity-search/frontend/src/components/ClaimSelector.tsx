@@ -71,7 +71,7 @@ export default function ClaimSelector({ claims, onSubmit }: ClaimSelectorProps) 
         })}
 
         <div className="claim-selector__footer">
-          <Button tone="default" variant="outline" size="small" onClick={selectAll}>
+          <Button tone="contrast" variant="outline" size="small" onClick={selectAll}>
             <CheckCheck size={16} />
             {selected.size === claims.length ? 'Deselect all' : 'Select all'}
           </Button>

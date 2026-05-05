@@ -1,15 +1,31 @@
 import asyncio
+import base64
+import hashlib
+import hmac
 import json
 import os
 import pathlib
+import secrets
+import time
 import uuid
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse, Response
+from fastapi.responses import FileResponse, StreamingResponse, Response, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.config import validate_env, UPLOAD_DIR
+from backend.config import (
+    validate_env,
+    UPLOAD_DIR,
+    APP_ACCESS_PASSWORD,
+    APP_ACCESS_PASSWORD_HASH,
+    APP_ALLOWED_ORIGINS,
+    APP_COOKIE_SAMESITE,
+    APP_COOKIE_SECURE,
+    APP_SESSION_COOKIE_NAME,
+    APP_SESSION_SECRET,
+    APP_SESSION_TTL_SECONDS,
+)
 from backend.patent_parser import parse_patent
 from backend.search_strategy import generate_search_strategy
 from backend.prior_art_search import execute_search, ydc_research, extract_items
@@ -22,7 +38,7 @@ app = FastAPI(title="Patent Invalidity Search API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=APP_ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -30,12 +46,192 @@ app.add_middleware(
 
 # In-memory store for active sessions
 sessions: dict[str, dict] = {}
+failed_login_attempts: dict[str, list[float]] = {}
+
+PUBLIC_API_PATHS = {
+    "/api/health",
+    "/api/auth/login",
+    "/api/auth/status",
+    "/api/auth/logout",
+}
+UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+MAX_FAILED_LOGINS = 5
+FAILED_LOGIN_WINDOW_SECONDS = 15 * 60
+
+
+def _b64url_encode(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
+
+
+def _b64url_decode(data: str) -> bytes:
+    padding = "=" * (-len(data) % 4)
+    return base64.urlsafe_b64decode(data + padding)
+
+
+def _sign(value: str) -> str:
+    return _b64url_encode(
+        hmac.new(APP_SESSION_SECRET.encode("utf-8"), value.encode("utf-8"), hashlib.sha256).digest()
+    )
+
+
+def _make_session_token() -> tuple[str, str]:
+    csrf_token = secrets.token_urlsafe(32)
+    payload = {
+        "exp": int(time.time()) + APP_SESSION_TTL_SECONDS,
+        "csrf": csrf_token,
+        "nonce": secrets.token_urlsafe(16),
+    }
+    encoded_payload = _b64url_encode(
+        json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    )
+    return f"{encoded_payload}.{_sign(encoded_payload)}", csrf_token
+
+
+def _read_session(request: Request) -> dict | None:
+    token = request.cookies.get(APP_SESSION_COOKIE_NAME)
+    if not token or "." not in token:
+        return None
+    encoded_payload, signature = token.rsplit(".", 1)
+    if not hmac.compare_digest(_sign(encoded_payload), signature):
+        return None
+    try:
+        payload = json.loads(_b64url_decode(encoded_payload))
+    except (ValueError, json.JSONDecodeError):
+        return None
+    if int(payload.get("exp", 0)) < int(time.time()):
+        return None
+    if not isinstance(payload.get("csrf"), str):
+        return None
+    return payload
+
+
+def _cookie_secure(request: Request) -> bool:
+    if APP_COOKIE_SECURE == "true":
+        return True
+    if APP_COOKIE_SECURE == "false":
+        return False
+    return request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"
+
+
+def _set_session_cookie(response: Response, request: Request, token: str) -> None:
+    response.set_cookie(
+        key=APP_SESSION_COOKIE_NAME,
+        value=token,
+        max_age=APP_SESSION_TTL_SECONDS,
+        httponly=True,
+        secure=_cookie_secure(request),
+        samesite=APP_COOKIE_SAMESITE,
+        path="/",
+    )
+
+
+def _clear_session_cookie(response: Response, request: Request) -> None:
+    response.delete_cookie(
+        key=APP_SESSION_COOKIE_NAME,
+        secure=_cookie_secure(request),
+        samesite=APP_COOKIE_SAMESITE,
+        path="/",
+    )
+
+
+def _verify_password(password: str) -> bool:
+    if APP_ACCESS_PASSWORD_HASH:
+        try:
+            algorithm, iterations, salt, expected_hash = APP_ACCESS_PASSWORD_HASH.split("$", 3)
+            if algorithm != "pbkdf2_sha256":
+                return False
+            derived = hashlib.pbkdf2_hmac(
+                "sha256",
+                password.encode("utf-8"),
+                salt.encode("utf-8"),
+                int(iterations),
+            )
+            return hmac.compare_digest(_b64url_encode(derived), expected_hash)
+        except (ValueError, TypeError):
+            return False
+    if APP_ACCESS_PASSWORD:
+        return hmac.compare_digest(password, APP_ACCESS_PASSWORD)
+    return False
+
+
+def _too_many_login_attempts(client_key: str) -> bool:
+    now = time.time()
+    attempts = [
+        attempted_at
+        for attempted_at in failed_login_attempts.get(client_key, [])
+        if now - attempted_at < FAILED_LOGIN_WINDOW_SECONDS
+    ]
+    failed_login_attempts[client_key] = attempts
+    return len(attempts) >= MAX_FAILED_LOGINS
+
+
+def _record_failed_login(client_key: str) -> None:
+    now = time.time()
+    failed_login_attempts.setdefault(client_key, []).append(now)
+
+
+@app.middleware("http")
+async def require_app_access(request: Request, call_next):
+    path = request.url.path
+    if request.method == "OPTIONS" or not path.startswith("/api/") or path in PUBLIC_API_PATHS:
+        return await call_next(request)
+
+    session = _read_session(request)
+    if not session:
+        return JSONResponse({"detail": "Authentication required"}, status_code=401)
+
+    if request.method in UNSAFE_METHODS:
+        csrf_token = request.headers.get("x-csrf-token")
+        if not csrf_token or not hmac.compare_digest(csrf_token, session["csrf"]):
+            return JSONResponse({"detail": "Invalid CSRF token"}, status_code=403)
+
+    request.state.app_session = session
+    return await call_next(request)
 
 
 @app.get("/api/health")
 async def health():
     """Lightweight health check used by the frontend to detect cold starts."""
     return {"status": "ok"}
+
+
+from pydantic import BaseModel
+
+
+class LoginRequest(BaseModel):
+    password: str
+
+
+@app.get("/api/auth/status")
+async def auth_status(request: Request):
+    session = _read_session(request)
+    if not session:
+        return {"authenticated": False}
+    return {"authenticated": True, "csrf_token": session["csrf"]}
+
+
+@app.post("/api/auth/login")
+async def auth_login(request: Request, body: LoginRequest):
+    client_key = request.client.host if request.client else "unknown"
+    if _too_many_login_attempts(client_key):
+        raise HTTPException(429, "Too many attempts. Please try again later.")
+
+    if not _verify_password(body.password):
+        _record_failed_login(client_key)
+        raise HTTPException(401, "Incorrect password")
+
+    failed_login_attempts.pop(client_key, None)
+    session_token, csrf_token = _make_session_token()
+    response = JSONResponse({"authenticated": True, "csrf_token": csrf_token})
+    _set_session_cookie(response, request, session_token)
+    return response
+
+
+@app.post("/api/auth/logout")
+async def auth_logout(request: Request):
+    response = JSONResponse({"authenticated": False})
+    _clear_session_cookie(response, request)
+    return response
 
 
 @app.post("/api/upload")
@@ -76,9 +272,6 @@ async def analyze_patent(session_id: str):
         "metadata": patent_data["metadata"],
         "claims": patent_data["claims"],
     }
-
-
-from pydantic import BaseModel
 
 
 class SearchRequest(BaseModel):

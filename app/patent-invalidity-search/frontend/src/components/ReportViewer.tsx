@@ -1,7 +1,8 @@
-import React from 'react';
-import { FileText, Table2, Download } from 'lucide-react';
+import React, { useState } from 'react';
+import { FileText, Table2, Download, Maximize2, X, Lock, Unlock } from 'lucide-react';
 import { API_BASE } from '../config';
 import type { LucideIcon } from 'lucide-react';
+import Button from './Button';
 import './ReportViewer.css';
 
 interface ClaimChartLimitation {
@@ -96,11 +97,112 @@ function FileCard({ name, icon: Icon, onClick }: { name: string; icon: LucideIco
   );
 }
 
+function ClaimChartTable({
+  claimChart,
+  className = '',
+  columnsLocked,
+  onToggleColumnsLocked,
+}: {
+  claimChart?: ClaimChartEntry[];
+  className?: string;
+  columnsLocked: boolean;
+  onToggleColumnsLocked: () => void;
+}) {
+  const refs = getRefColumns(claimChart);
+  const LockIcon = columnsLocked ? Lock : Unlock;
+
+  return (
+    <div className={`report-viewer__claim-chart-scroll${className ? ` ${className}` : ''}`}>
+      <table className={`report-viewer__table${columnsLocked ? ' report-viewer__table--columns-locked' : ''}`}>
+        <thead>
+          <tr>
+            <th>Claim</th>
+            <th>
+              <span className="report-viewer__table-lock-header">
+                <span>Limitations</span>
+                <button
+                  type="button"
+                  className="report-viewer__table-lock-btn"
+                  aria-label={columnsLocked ? 'Unlock claim and limitations columns' : 'Lock claim and limitations columns'}
+                  aria-pressed={columnsLocked}
+                  onClick={onToggleColumnsLocked}
+                >
+                  <LockIcon size={14} />
+                </button>
+              </span>
+            </th>
+            {refs.map((ref, i) => (
+              <th key={i}>Ref {i + 1}: {ref}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {(claimChart || []).map((claim) =>
+            (claim.limitations || []).map((lim, j) => (
+              <tr key={`${claim.claim_number}-${j}`}>
+                <td className="report-viewer__table-claim">{j === 0 ? claim.claim_number : ''}</td>
+                <td>{lim.limitation}</td>
+                {refs.map((refId, ri) => {
+                  const match = (lim.references || []).find(r => r.ref_id === refId);
+                  const mapping = match?.mapping || 'No';
+                  const isYes = mapping.toLowerCase().startsWith('yes');
+                  const isNo = mapping.toLowerCase() === 'no';
+                  return (
+                    <td
+                      key={ri}
+                      className={isYes ? 'report-viewer__table-cell--yes' : isNo ? 'report-viewer__table-cell--no' : ''}
+                    >
+                      {mapping}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function ClaimChartCard({
+  claimChart,
+  onExpand,
+  columnsLocked,
+  onToggleColumnsLocked,
+}: {
+  claimChart?: ClaimChartEntry[];
+  onExpand: () => void;
+  columnsLocked: boolean;
+  onToggleColumnsLocked: () => void;
+}) {
+  return (
+    <section className="report-viewer__claim-chart-card" aria-labelledby="claim-chart-title">
+      <div className="report-viewer__claim-chart-header">
+        <h3 id="claim-chart-title" className="report-section__title">Claim Chart</h3>
+        <Button tone="default" size="small" onClick={onExpand}>
+          <Maximize2 size={16} />
+          Expand view
+        </Button>
+      </div>
+      <ClaimChartTable
+        claimChart={claimChart}
+        columnsLocked={columnsLocked}
+        onToggleColumnsLocked={onToggleColumnsLocked}
+      />
+    </section>
+  );
+}
+
 export default function ReportViewer({ report, metadata, sessionId, loading }: ReportViewerProps) {
+  const [claimChartExpanded, setClaimChartExpanded] = useState(false);
+  const [claimChartColumnsLocked, setClaimChartColumnsLocked] = useState(false);
   const patentNum = metadata?.patent_number || 'patent';
 
   const downloadFile = async (format: 'csv' | 'md') => {
-    const resp = await fetch(`${API_BASE}/api/download/${sessionId}/${format}`);
+    const resp = await fetch(`${API_BASE}/api/download/${sessionId}/${format}`, {
+      credentials: 'include',
+    });
     const blob = await resp.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -147,6 +249,45 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
           />
         </div>
       </Section>
+
+      <ClaimChartCard
+        claimChart={report.claim_chart}
+        onExpand={() => setClaimChartExpanded(true)}
+        columnsLocked={claimChartColumnsLocked}
+        onToggleColumnsLocked={() => setClaimChartColumnsLocked(prev => !prev)}
+      />
+
+      {claimChartExpanded && (
+        <div className="report-viewer__chart-modal" role="dialog" aria-modal="true" aria-labelledby="claim-chart-modal-title">
+          <div className="report-viewer__chart-modal-card">
+            <div className="report-viewer__chart-modal-header">
+              <h3 id="claim-chart-modal-title" className="report-section__title">Claim Chart</h3>
+              <div className="report-viewer__chart-modal-actions">
+                <Button tone="default" size="small" onClick={() => downloadFile('csv')}>
+                  <Download size={16} />
+                  Download
+                </Button>
+                <Button
+                  tone="default"
+                  variant="solid"
+                  size="small"
+                  iconOnly
+                  aria-label="Close claim chart"
+                  onClick={() => setClaimChartExpanded(false)}
+                >
+                  <X size={16} />
+                </Button>
+              </div>
+            </div>
+            <ClaimChartTable
+              claimChart={report.claim_chart}
+              className="report-viewer__claim-chart-scroll--fullscreen"
+              columnsLocked={claimChartColumnsLocked}
+              onToggleColumnsLocked={() => setClaimChartColumnsLocked(prev => !prev)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Key Findings */}
       <Section title="Key Findings">
@@ -207,50 +348,6 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
               ))}
             </div>
           )}
-        </div>
-      </Section>
-
-      {/* Claim Chart */}
-      <Section title="Claim Chart">
-        <div className="report-viewer__table-wrap">
-          <table className="report-viewer__table">
-            <thead>
-              <tr>
-                <th>Claim</th>
-                <th>Limitation</th>
-                {getRefColumns(report.claim_chart).map((ref, i) => (
-                  <th key={i}>Ref {i + 1}: {ref}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {(report.claim_chart || []).map((claim) =>
-                (claim.limitations || []).map((lim, j) => {
-                  const refs = getRefColumns(report.claim_chart);
-                  return (
-                    <tr key={`${claim.claim_number}-${j}`}>
-                      <td style={{ fontWeight: 600 }}>{j === 0 ? claim.claim_number : ''}</td>
-                      <td>{lim.limitation}</td>
-                      {refs.map((refId, ri) => {
-                        const match = (lim.references || []).find(r => r.ref_id === refId);
-                        const mapping = match?.mapping || 'No';
-                        const isYes = mapping.toLowerCase().startsWith('yes');
-                        const isNo = mapping.toLowerCase() === 'no';
-                        return (
-                          <td
-                            key={ri}
-                            className={isYes ? 'report-viewer__table-cell--yes' : isNo ? 'report-viewer__table-cell--no' : ''}
-                          >
-                            {mapping}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
         </div>
       </Section>
 
