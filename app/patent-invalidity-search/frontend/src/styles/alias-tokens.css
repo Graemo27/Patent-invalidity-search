@@ -1,0 +1,244 @@
+/**
+ * Alias tokens — role-based renames of primitives. This layer decouples
+ * intent ("brand", "neutral", "success") from concrete palette choices,
+ * so a future re-skin only edits this file. References primitive-tokens.css.
+ *
+ * Mapping mirrors the Figma "Alias" collection.
+ */
+
+:root {
+  /* ============================================================
+     FULL — pure black/white anchors (used for inverse surfaces)
+     ============================================================ */
+  --full-light: #ffffff;
+  --full-dark: #0d0d0c;
+
+  /* ============================================================
+     SOLIDS — neutral (= sand)
+     ============================================================ */
+  --solids-neutral-light-1: var(--solids-sand-light-1);
+  --solids-neutral-light-2: var(--solids-sand-light-2);
+  --solids-neutral-light-3: var(--solids-sand-light-3);
+  --solids-neutral-light-4: var(--solids-sand-light-4);
+  --solids-neutral-light-5: var(--solids-sand-light-5);
+  --solids-neutral-light-6: var(--solids-sand-light-6);
+  --solids-neutral-light-7: var(--solids-sand-light-7);
+  --solids-neutral-light-8: var(--solids-sand-light-8);
+  --solids-neutral-light-9: var(--solids-sand-light-9);
+  --solids-neutral-light-10: var(--solids-sand-light-10);
+  --solids-neutral-light-11: var(--solids-sand-light-11);
+  --solids-neutral-light-12: var(--solids-sand-light-12);
+
+  --solids-neutral-dark-1: var(--solids-sand-dark-1);
+  --solids-neutral-dark-2: var(--solids-sand-dark-2);
+  --solids-neutral-dark-3: var(--solids-sand-dark-3);
+  --solids-neutral-dark-4: var(--solids-sand-dark-4);
+  --solids-neutral-dark-5: var(--solids-sand-dark-5);
+  --solids-neutral-dark-6: var(--solids-sand-dark-6);
+  --solids-neutral-dark-7: var(--solids-sand-dark-7);
+  --solids-neutral-dark-8: var(--solids-sand-dark-8);
+  --solids-neutral-dark-9: var(--solids-sand-dark-9);
+  --solids-neutral-dark-10: var(--solids-sand-dark-10);
+  --solids-neutral-dark-11: var(--solids-sand-dark-11);
+  --solids-neutral-dark-12: var(--solids-sand-dark-12);
+
+  /* ============================================================
+     SOLIDS — brand (= jade)
+     ============================================================ */
+  --solids-brand-light-1: var(--solids-jade-light-1);
+  --solids-brand-light-2: var(--solids-jade-light-2);
+  --solids-brand-light-3: var(--solids-jade-light-3);
+  --solids-brand-light-4: var(--solids-jade-light-4);
+  --solids-brand-light-5: var(--solids-jade-light-5);
+  --solids-brand-light-6: var(--solids-jade-light-6);
+  --solids-brand-light-7: var(--solids-jade-light-7);
+  --solids-brand-light-8: var(--solids-jade-light-8);
+  --solids-brand-light-9: var(--solids-jade-light-9);
+  --solids-brand-light-10: var(--solids-jade-light-10);
+  --solids-brand-light-11: var(--solids-jade-light-11);
+  --solids-brand-light-12: var(--solids-jade-light-12);
+
+  --solids-brand-dark-1: var(--solids-jade-dark-1);
+  --solids-brand-dark-2: var(--solids-jade-dark-2);
+  --solids-brand-dark-3: var(--solids-jade-dark-3);
+  --solids-brand-dark-4: var(--solids-jade-dark-4);
+  --solids-brand-dark-5: var(--solids-jade-dark-5);
+  --solids-brand-dark-6: var(--solids-jade-dark-6);
+  --solids-brand-dark-7: var(--solids-jade-dark-7);
+  --solids-brand-dark-8: var(--solids-jade-dark-8);
+  --solids-brand-dark-9: var(--solids-jade-dark-9);
+  --solids-brand-dark-10: var(--solids-jade-dark-10);
+  --solids-brand-dark-11: var(--solids-jade-dark-11);
+  --solids-brand-dark-12: var(--solids-jade-dark-12);
+
+  /* ============================================================
+     SOLIDS — success (= grass)
+     ============================================================ */
+  --solids-success-light-1: var(--solids-grass-light-1);
+  --solids-success-light-2: var(--solids-grass-light-2);
+  --solids-success-light-3: var(--solids-grass-light-3);
+  --solids-success-light-4: var(--solids-grass-light-4);
+  --solids-success-light-5: var(--solids-grass-light-5);
+  --solids-success-light-6: var(--solids-grass-light-6);
+  --solids-success-light-7: var(--solids-grass-light-7);
+  --solids-success-light-8: var(--solids-grass-light-8);
+  --solids-success-light-9: var(--solids-grass-light-9);
+  --solids-success-light-10: var(--solids-grass-light-10);
+  --solids-success-light-11: var(--solids-grass-light-11);
+  --solids-success-light-12: var(--solids-grass-light-12);
+
+  --solids-success-dark-1: var(--solids-grass-dark-1);
+  --solids-success-dark-2: var(--solids-grass-dark-2);
+  --solids-success-dark-3: var(--solids-grass-dark-3);
+  --solids-success-dark-4: var(--solids-grass-dark-4);
+  --solids-success-dark-5: var(--solids-grass-dark-5);
+  --solids-success-dark-6: var(--solids-grass-dark-6);
+  --solids-success-dark-7: var(--solids-grass-dark-7);
+  --solids-success-dark-8: var(--solids-grass-dark-8);
+  --solids-success-dark-9: var(--solids-grass-dark-9);
+  --solids-success-dark-10: var(--solids-grass-dark-10);
+  --solids-success-dark-11: var(--solids-grass-dark-11);
+  --solids-success-dark-12: var(--solids-grass-dark-12);
+
+  /* ============================================================
+     SOLIDS — warning (= yellow)
+     ============================================================ */
+  --solids-warning-light-1: var(--solids-yellow-light-1);
+  --solids-warning-light-2: var(--solids-yellow-light-2);
+  --solids-warning-light-3: var(--solids-yellow-light-3);
+  --solids-warning-light-4: var(--solids-yellow-light-4);
+  --solids-warning-light-5: var(--solids-yellow-light-5);
+  --solids-warning-light-6: var(--solids-yellow-light-6);
+  --solids-warning-light-7: var(--solids-yellow-light-7);
+  --solids-warning-light-8: var(--solids-yellow-light-8);
+  --solids-warning-light-9: var(--solids-yellow-light-9);
+  --solids-warning-light-10: var(--solids-yellow-light-10);
+  --solids-warning-light-11: var(--solids-yellow-light-11);
+  --solids-warning-light-12: var(--solids-yellow-light-12);
+
+  --solids-warning-dark-1: var(--solids-yellow-dark-1);
+  --solids-warning-dark-2: var(--solids-yellow-dark-2);
+  --solids-warning-dark-3: var(--solids-yellow-dark-3);
+  --solids-warning-dark-4: var(--solids-yellow-dark-4);
+  --solids-warning-dark-5: var(--solids-yellow-dark-5);
+  --solids-warning-dark-6: var(--solids-yellow-dark-6);
+  --solids-warning-dark-7: var(--solids-yellow-dark-7);
+  --solids-warning-dark-8: var(--solids-yellow-dark-8);
+  --solids-warning-dark-9: var(--solids-yellow-dark-9);
+  --solids-warning-dark-10: var(--solids-yellow-dark-10);
+  --solids-warning-dark-11: var(--solids-yellow-dark-11);
+  --solids-warning-dark-12: var(--solids-yellow-dark-12);
+
+  /* ============================================================
+     SOLIDS — error (= red)
+     ============================================================ */
+  --solids-error-light-1: var(--solids-red-light-1);
+  --solids-error-light-2: var(--solids-red-light-2);
+  --solids-error-light-3: var(--solids-red-light-3);
+  --solids-error-light-4: var(--solids-red-light-4);
+  --solids-error-light-5: var(--solids-red-light-5);
+  --solids-error-light-6: var(--solids-red-light-6);
+  --solids-error-light-7: var(--solids-red-light-7);
+  --solids-error-light-8: var(--solids-red-light-8);
+  --solids-error-light-9: var(--solids-red-light-9);
+  --solids-error-light-10: var(--solids-red-light-10);
+  --solids-error-light-11: var(--solids-red-light-11);
+  --solids-error-light-12: var(--solids-red-light-12);
+
+  --solids-error-dark-1: var(--solids-red-dark-1);
+  --solids-error-dark-2: var(--solids-red-dark-2);
+  --solids-error-dark-3: var(--solids-red-dark-3);
+  --solids-error-dark-4: var(--solids-red-dark-4);
+  --solids-error-dark-5: var(--solids-red-dark-5);
+  --solids-error-dark-6: var(--solids-red-dark-6);
+  --solids-error-dark-7: var(--solids-red-dark-7);
+  --solids-error-dark-8: var(--solids-red-dark-8);
+  --solids-error-dark-9: var(--solids-red-dark-9);
+  --solids-error-dark-10: var(--solids-red-dark-10);
+  --solids-error-dark-11: var(--solids-red-dark-11);
+  --solids-error-dark-12: var(--solids-red-dark-12);
+
+  /* ============================================================
+     ALPHAS — dark (= black) / light (= white) / brand (= jade)
+     ============================================================ */
+  --alpha-dark-1: var(--alpha-black-1);
+  --alpha-dark-2: var(--alpha-black-2);
+  --alpha-dark-3: var(--alpha-black-3);
+  --alpha-dark-4: var(--alpha-black-4);
+  --alpha-dark-5: var(--alpha-black-5);
+  --alpha-dark-6: var(--alpha-black-6);
+  --alpha-dark-7: var(--alpha-black-7);
+  --alpha-dark-8: var(--alpha-black-8);
+  --alpha-dark-9: var(--alpha-black-9);
+  --alpha-dark-10: var(--alpha-black-10);
+  --alpha-dark-11: var(--alpha-black-11);
+  --alpha-dark-12: var(--alpha-black-12);
+
+  --alpha-light-1: var(--alpha-white-1);
+  --alpha-light-2: var(--alpha-white-2);
+  --alpha-light-3: var(--alpha-white-3);
+  --alpha-light-4: var(--alpha-white-4);
+  --alpha-light-5: var(--alpha-white-5);
+  --alpha-light-6: var(--alpha-white-6);
+  --alpha-light-7: var(--alpha-white-7);
+  --alpha-light-8: var(--alpha-white-8);
+  --alpha-light-9: var(--alpha-white-9);
+  --alpha-light-10: var(--alpha-white-10);
+  --alpha-light-11: var(--alpha-white-11);
+  --alpha-light-12: var(--alpha-white-12);
+
+  --alpha-brand-1: var(--solids-jade-alpha-1);
+  --alpha-brand-2: var(--solids-jade-alpha-2);
+  --alpha-brand-3: var(--solids-jade-alpha-3);
+  --alpha-brand-4: var(--solids-jade-alpha-4);
+  --alpha-brand-5: var(--solids-jade-alpha-5);
+  --alpha-brand-6: var(--solids-jade-alpha-6);
+  --alpha-brand-7: var(--solids-jade-alpha-7);
+  --alpha-brand-8: var(--solids-jade-alpha-8);
+  --alpha-brand-9: var(--solids-jade-alpha-9);
+  --alpha-brand-10: var(--solids-jade-alpha-10);
+  --alpha-brand-11: var(--solids-jade-alpha-11);
+  --alpha-brand-12: var(--solids-jade-alpha-12);
+
+  /* ============================================================
+     ALPHAS — intent renames (success=green, error=red, warning=yellow)
+     ============================================================ */
+  --alpha-success-1:  var(--alpha-green-1);
+  --alpha-success-2:  var(--alpha-green-2);
+  --alpha-success-3:  var(--alpha-green-3);
+  --alpha-success-4:  var(--alpha-green-4);
+  --alpha-success-5:  var(--alpha-green-5);
+  --alpha-success-6:  var(--alpha-green-6);
+  --alpha-success-7:  var(--alpha-green-7);
+  --alpha-success-8:  var(--alpha-green-8);
+  --alpha-success-9:  var(--alpha-green-9);
+  --alpha-success-10: var(--alpha-green-10);
+  --alpha-success-11: var(--alpha-green-11);
+  --alpha-success-12: var(--alpha-green-12);
+
+  --alpha-error-1:  var(--alpha-red-1);
+  --alpha-error-2:  var(--alpha-red-2);
+  --alpha-error-3:  var(--alpha-red-3);
+  --alpha-error-4:  var(--alpha-red-4);
+  --alpha-error-5:  var(--alpha-red-5);
+  --alpha-error-6:  var(--alpha-red-6);
+  --alpha-error-7:  var(--alpha-red-7);
+  --alpha-error-8:  var(--alpha-red-8);
+  --alpha-error-9:  var(--alpha-red-9);
+  --alpha-error-10: var(--alpha-red-10);
+  --alpha-error-11: var(--alpha-red-11);
+  --alpha-error-12: var(--alpha-red-12);
+
+  --alpha-warning-1:  var(--alpha-yellow-1);
+  --alpha-warning-2:  var(--alpha-yellow-2);
+  --alpha-warning-3:  var(--alpha-yellow-3);
+  --alpha-warning-4:  var(--alpha-yellow-4);
+  --alpha-warning-5:  var(--alpha-yellow-5);
+  --alpha-warning-6:  var(--alpha-yellow-6);
+  --alpha-warning-7:  var(--alpha-yellow-7);
+  --alpha-warning-8:  var(--alpha-yellow-8);
+  --alpha-warning-9:  var(--alpha-yellow-9);
+  --alpha-warning-10: var(--alpha-yellow-10);
+  --alpha-warning-11: var(--alpha-yellow-11);
+  --alpha-warning-12: var(--alpha-yellow-12);
+}

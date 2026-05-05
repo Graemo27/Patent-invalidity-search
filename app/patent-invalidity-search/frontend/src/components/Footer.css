@@ -5,8 +5,8 @@
   z-index: 100;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--surface-base) 76%, transparent) 30.52%,
-    color-mix(in srgb, var(--surface-base) 70%, transparent) 69.48%
+    color-mix(in srgb, var(--bg-surface) 76%, transparent) 30.52%,
+    color-mix(in srgb, var(--bg-surface) 70%, transparent) 69.48%
   );
   backdrop-filter: blur(7px);
   padding: var(--spacing-500) var(--spacing-800);
@@ -16,8 +16,8 @@
 [data-theme="dark"] .footer {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--surface-base) 76%, transparent) 30.52%,
-    color-mix(in srgb, var(--surface-base) 70%, transparent) 69.48%
+    color-mix(in srgb, var(--bg-surface) 76%, transparent) 30.52%,
+    color-mix(in srgb, var(--bg-surface) 70%, transparent) 69.48%
   );
   backdrop-filter: blur(7px);
 }
@@ -32,22 +32,22 @@
   font-size: var(--body-small-font-size);
   font-weight: var(--body-small-weight);
   line-height: var(--body-small-line-height);
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
 }
 
 .footer-links {
   display: flex;
-  gap: var(--spacing-500);
+  gap: var(--spacing-800);
 }
 
 .footer-links a {
   font-weight: var(--label-small-medium-weight);
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
   text-decoration: none;
 }
 
 .footer-links a:hover {
-  color: var(--fg-base);
+  color: var(--fg-primary);
   text-decoration: underline;
 }
 

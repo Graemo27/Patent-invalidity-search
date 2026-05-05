@@ -3,7 +3,7 @@ import './Button.css';
 
 export type ButtonTone = 'brand' | 'critical' | 'contrast' | 'default';
 export type ButtonVariant = 'solid' | 'outline' | 'ghost';
-export type ButtonSize = 'tiny' | 'sm' | 'md' | 'lg';
+export type ButtonSize = 'tiny' | 'small' | 'medium' | 'large' | 'huge';
 
 interface ButtonPropsBase
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
@@ -24,7 +24,7 @@ export type ButtonProps =
 export default function Button({
   tone = 'brand',
   variant = 'solid',
-  size = 'md',
+  size = 'medium',
   iconOnly = false,
   children,
   className = '',

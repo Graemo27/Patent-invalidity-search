@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg-base);
+  background: var(--bg-surface);
   padding: var(--spacing-400) var(--spacing-800);
 }
 
@@ -20,7 +20,7 @@
   align-items: center;
   gap: var(--spacing-200);
   text-decoration: none;
-  color: var(--fg-base);
+  color: var(--fg-primary);
   font-weight: 600;
   font-size: 1.125rem;
 }
@@ -35,6 +35,18 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-200);
+}
+
+.topbar-contact.btn--small {
+  height: var(--height-900);
+  padding-inline: var(--spacing-400);
+}
+
+.topbar .theme-toggle.btn--small {
+  width: var(--height-900);
+  height: var(--height-900);
+  min-width: var(--height-900);
+  min-height: var(--height-900);
 }
 
 
