@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, FileText, Paperclip } from 'lucide-react';
+import { X, FileText, Paperclip, Search, Loader2 } from 'lucide-react';
 import Button from './Button';
+import { useMatchMedia } from '../hooks/useMatchMedia';
 import './PatentUpload.css';
 
 interface PatentUploadProps {
@@ -15,6 +16,7 @@ interface PatentUploadProps {
 export default function PatentUpload({ file, setFile, context, setContext, onSearch, loading }: PatentUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const isNarrow = useMatchMedia('(max-width: 480px)');
 
   useEffect(() => {
     if (file) setValidationError(null);
@@ -80,7 +82,9 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
               className="search-input"
               value={context}
               onChange={(e) => setContext(e.target.value)}
-              placeholder="Upload a patent, then add context if needed"
+              placeholder={
+                isNarrow ? 'Upload patent, and add context' : 'Upload a patent, then add context if needed'
+              }
             />
           </div>
         </div>
@@ -88,11 +92,23 @@ export default function PatentUpload({ file, setFile, context, setContext, onSea
           tone="contrast"
           variant="solid"
           size="huge"
+          iconOnly={isNarrow}
           className="search-btn"
           onClick={handleSearchClick}
           disabled={loading}
+          aria-label={isNarrow ? (loading ? 'Searching…' : 'Search') : undefined}
         >
-          {loading ? 'Searching...' : 'Search'}
+          {isNarrow ? (
+            loading ? (
+              <Loader2 size={16} aria-hidden className="animate-spin" />
+            ) : (
+              <Search size={16} aria-hidden />
+            )
+          ) : loading ? (
+            'Searching...'
+          ) : (
+            'Search'
+          )}
         </Button>
       </div>
       {validationError && (

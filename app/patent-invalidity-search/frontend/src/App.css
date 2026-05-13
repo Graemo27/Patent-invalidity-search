@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* padding-top is animated by framer-motion (184px → 72px on upload). */
+  /* padding-top is animated by Motion; breakpoints mirror useResponsiveMainPaddingTop. */
   padding: 184px var(--spacing-800) var(--spacing-1600);
   background: var(--bg-surface);
 }
@@ -179,7 +179,11 @@
 
 @media (max-width: 640px) {
   .app-main {
-    padding-top: var(--spacing-2400);
+    padding: var(--spacing-2400) var(--spacing-400) var(--spacing-1200);
+  }
+
+  .app-hero {
+    margin-bottom: var(--spacing-1000);
   }
 
   .app-hero-title {
@@ -207,5 +211,27 @@
     width: 100%;
     justify-content: flex-end;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding-top: var(--spacing-1600);
+    padding-left: var(--spacing-400);
+    padding-right: var(--spacing-400);
+  }
+
+  .app-hero-title {
+    font-family: var(--heading-large-family);
+    font-weight: var(--heading-large-weight);
+    font-size: var(--heading-large-font-size);
+    line-height: var(--heading-large-line-height);
+  }
+
+  .app-hero-subtitle {
+    font-family: var(--body-small-family);
+    font-size: var(--body-small-font-size);
+    font-weight: var(--body-small-weight);
+    line-height: var(--body-small-line-height);
   }
 }

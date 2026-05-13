@@ -73,10 +73,13 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
           {['header', ...visibleSteps.map(step => step.key)].map(itemKey => {
             if (itemKey === 'header') {
               return (
-                <div key="header">
-                  <div className="workflow-row">
+                <div key="header" className="workflow-step">
+                  <div className="workflow-step-track">
                     {!showStaticLogo && <span className="workflow-you-icon" aria-hidden="true" />}
                     {showStaticLogo && <span className="workflow-static-logo" aria-hidden="true" />}
+                    {!collapsed && hasVisibleSteps && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
+                  </div>
+                  <div className="workflow-step-body">
                     <div
                       className={`workflow-header-left${done ? ' workflow-row--toggle' : ''}`}
                       onClick={done ? () => setExpanded(prev => !prev) : undefined}
@@ -89,7 +92,6 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                       )}
                     </div>
                   </div>
-                  {!collapsed && hasVisibleSteps && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
                 </div>
               );
             }
@@ -136,90 +138,91 @@ export default function WorkflowProgress({ currentStep, stepData, resultCount, s
                   : [];
 
             return (
-              <div key={step.key}>
-                    <div className="workflow-row">
-                      <Icon size={16} className="workflow-icon" />
-                      <div className="workflow-row-inner">
-                        <span className={`workflow-label${isActive ? ' workflow-label--shimmer' : ''}`}>{label}</span>
-                        {step.key === 'searching' && resultCount > 0 && !isActive && (
-                          <span className="workflow-label workflow-result-count">{resultCount} results</span>
-                        )}
-                        {topDbs.length > 0 && (
-                          <span className="workflow-top-favicons" aria-hidden="true">
-                            {topDbs.map(db => (
-                              <img
-                                key={db.key}
-                                className="workflow-top-favicon"
-                                src={db.favicon}
-                                alt=""
-                                width={16}
-                                height={16}
-                              />
-                            ))}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    {showDbList && (
-                      <div className="workflow-db-list">
-                        {DB_SOURCES.filter(db => (sourceCounts?.[db.key] ?? 0) > 0).map(db => {
-                          const count = sourceCounts?.[db.key] ?? 0;
-                          const recent = recentSources?.[db.key];
-                          // Show hostname + path (e.g. patents.google.com/patent/US20180209628A1)
-                          // so the user can see which specific document is being analyzed.
-                          // CSS truncates with ellipsis.
-                          const displayUrl = recent?.url
-                            ? recent.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
-                            : null;
-                          return (
-                            <div key={db.key} className="workflow-db-item">
-                              <div className="workflow-db-bullet-wrap">
-                                  <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
-                                  <div className="workflow-db-line-fill"></div>
-                                </div>
-                              <div className="workflow-db-item-inner">
-                                <div className="workflow-db-header">
-                                  <span className="workflow-db-label">{db.label}</span>
-                                </div>
-                                <div className="workflow-db-detail">
-                                  <span className="workflow-db-count">Analyzing {count} {count === 1 ? 'source' : 'sources'}...</span>
-                                  {recent?.url && (
-                                    <span key={recent.url} className="workflow-db-source workflow-db-source--animate">
-                                      <img className="workflow-db-favicon" src={db.favicon} alt="" aria-hidden="true" width={16} height={16} />
-                                      <span className="workflow-db-url">{displayUrl}</span>
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+              <div key={step.key} className="workflow-step">
+                <div className="workflow-step-track">
+                  <Icon size={16} className="workflow-icon" />
+                  {!isLastVisible && !showDbList && !showSynthList && (
+                    <div className="workflow-line-wrap"><div className="workflow-line" /></div>
+                  )}
+                </div>
+                <div className="workflow-step-body">
+                  <div className="workflow-row-inner">
+                    <span className={`workflow-label${isActive ? ' workflow-label--shimmer' : ''}`}>{label}</span>
+                    {step.key === 'searching' && resultCount > 0 && !isActive && (
+                      <span className="workflow-label workflow-result-count">{resultCount} results</span>
                     )}
-                    {showSynthList && (
-                      <div className="workflow-synth-list">
-                        {Object.entries(synthSubtasks!).map(([key, task]) => (
-                          <div key={key} className="workflow-synth-item">
+                    {topDbs.length > 0 && (
+                      <span className="workflow-top-favicons" aria-hidden="true">
+                        {topDbs.map(db => (
+                          <img
+                            key={db.key}
+                            className="workflow-top-favicon"
+                            src={db.favicon}
+                            alt=""
+                            width={16}
+                            height={16}
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                  {showDbList && (
+                    <div className="workflow-db-list">
+                      {DB_SOURCES.filter(db => (sourceCounts?.[db.key] ?? 0) > 0).map(db => {
+                        const count = sourceCounts?.[db.key] ?? 0;
+                        const recent = recentSources?.[db.key];
+                        const displayUrl = recent?.url
+                          ? recent.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
+                          : null;
+                        return (
+                          <div key={db.key} className="workflow-db-item">
                             <div className="workflow-db-bullet-wrap">
                               <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
                               <div className="workflow-db-line-fill"></div>
                             </div>
-                            <div className="workflow-synth-item-inner">
-                              {task.status === 'done' ? (
-                                <Check size={14} className="workflow-synth-icon workflow-synth-icon--done" aria-hidden="true" />
-                              ) : (
-                                <Loader2 size={14} className="workflow-synth-icon workflow-synth-icon--running" aria-hidden="true" />
-                              )}
-                              <span className={`workflow-synth-label${task.status === 'running' ? ' workflow-synth-label--running' : ''}`}>
-                                {task.label ?? key}
-                              </span>
+                            <div className="workflow-db-item-inner">
+                              <div className="workflow-db-header">
+                                <span className="workflow-db-label">{db.label}</span>
+                              </div>
+                              <div className="workflow-db-detail">
+                                <span className="workflow-db-count">Analyzing {count} {count === 1 ? 'source' : 'sources'}...</span>
+                                {recent?.url && (
+                                  <span key={recent.url} className="workflow-db-source workflow-db-source--animate">
+                                    <img className="workflow-db-favicon" src={db.favicon} alt="" aria-hidden="true" width={16} height={16} />
+                                    <span className="workflow-db-url">{displayUrl}</span>
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                    {!isLastVisible && <div className="workflow-line-wrap"><div className="workflow-line" /></div>}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                  {showSynthList && (
+                    <div className="workflow-synth-list">
+                      {Object.entries(synthSubtasks!).map(([key, task]) => (
+                        <div key={key} className="workflow-synth-item">
+                          <div className="workflow-db-bullet-wrap">
+                            <svg className="workflow-db-bullet" xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4" fill="none" aria-hidden="true"><circle cx="2" cy="2" r="2" fill="currentColor"/></svg>
+                            <div className="workflow-db-line-fill"></div>
+                          </div>
+                          <div className="workflow-synth-item-inner">
+                            {task.status === 'done' ? (
+                              <Check size={14} className="workflow-synth-icon workflow-synth-icon--done" aria-hidden="true" />
+                            ) : (
+                              <Loader2 size={14} className="workflow-synth-icon workflow-synth-icon--running" aria-hidden="true" />
+                            )}
+                            <span className={`workflow-synth-label${task.status === 'running' ? ' workflow-synth-label--running' : ''}`}>
+                              {task.label ?? key}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
             );
           })}
         </div>

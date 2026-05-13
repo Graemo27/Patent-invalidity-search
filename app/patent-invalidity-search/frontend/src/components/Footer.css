@@ -37,7 +37,7 @@
 
 .footer-links {
   display: flex;
-  gap: var(--spacing-800);
+  gap: var(--spacing-600);
 }
 
 .footer-links a {
@@ -53,12 +53,12 @@
 
 @media (max-width: 640px) {
   .footer {
-    padding-left: var(--spacing-400);
-    padding-right: var(--spacing-400);
+    padding-inline: var(--spacing-400);
+    padding-block: var(--spacing-400);
   }
 
   .footer-inner {
-    flex-direction: column;
+    flex-direction: row;
     gap: var(--spacing-300);
     text-align: center;
   }
