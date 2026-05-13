@@ -15,14 +15,69 @@
 .workflow-steps {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
 }
 
-.workflow-row {
+/* ── Stepper row: left track (icon + line) + right body ── */
+.workflow-step {
   display: flex;
-  align-items: center;
+  flex-direction: row;
   gap: 16px;
+  align-items: stretch;
   width: 100%;
+}
+
+.workflow-step-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 16px;
+}
+
+/* 4px nudge so the icon's visual center aligns with the 24px line-height text */
+.workflow-step-track > .workflow-icon {
+  margin-top: 8px;
+}
+
+.workflow-step-track > .workflow-you-icon,
+.workflow-step-track > .workflow-static-logo {
+  margin-top: 4px;
+}
+
+.workflow-step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.workflow-step:last-child .workflow-step-body {
+  padding-bottom: 0;
+}
+
+/* Line wrap inside track fills remaining track height */
+.workflow-step-track .workflow-line-wrap {
+  flex: 1;
+  width: 16px;
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+
+.workflow-step-track .workflow-line-wrap .workflow-line {
+  flex: 1;
+  min-height: 8px;
+}
+
+/* workflow-line-wrap standalone (keep for any residual use) */
+.workflow-line-wrap {
+  display: flex;
+  width: 16px;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  padding-top: 8px;
 }
 
 .workflow-row-inner {
@@ -140,11 +195,19 @@
 
 /* ========== PER-DATABASE SUB-LIST ========== */
 
+/* Pull the sub-list back so its bullet column aligns with the parent step's
+   icon column (track 16px + step gap 16px = 32px offset to undo). This keeps
+   the vertical line continuous from the parent icon through every sub-bullet. */
+.workflow-step-body > .workflow-db-list,
+.workflow-step-body > .workflow-synth-list {
+  margin-left: -32px;
+}
+
 .workflow-db-list {
   display: flex;
   flex-direction: column;
   gap: 0px;
-  padding-top: 6px;
+  padding-top: 0;
 }
 
 .workflow-db-item {
@@ -275,7 +338,7 @@
   display: flex;
   flex-direction: column;
   gap: 0px;
-  padding-top: 6px;
+  padding-top: 0;
 }
 
 .workflow-synth-item {
@@ -381,4 +444,49 @@
 
 .workflow-reset-btn.btn--contrast-outline:hover:not(:disabled) {
   background-color: var(--action-ghost-neutral-hover);
+}
+
+@media (max-width: 640px) {
+  .workflow-card {
+    padding: var(--spacing-400);
+    border-radius: 12px;
+  }
+
+  .workflow-card--collapsed {
+    padding: var(--spacing-400);
+  }
+
+  .workflow-step {
+    gap: 12px;
+  }
+
+  .workflow-reset-btn.btn--contrast-outline {
+    top: 8px;
+    right: 8px;
+  }
+
+  .workflow-db-url {
+    font-size: var(--body-xsmall-font-size);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Allow long labels to wrap */
+  .workflow-label {
+    white-space: normal;
+  }
+
+  /* Force step text to its own row so "N results + logos" wraps underneath */
+  .workflow-row-inner {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .workflow-row-inner > .workflow-label:not(.workflow-result-count) {
+    flex: 1 1 100%;
+  }
+
+  .workflow-result-count {
+    margin-left: 0;
+  }
 }

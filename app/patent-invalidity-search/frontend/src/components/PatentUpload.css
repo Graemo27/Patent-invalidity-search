@@ -172,3 +172,66 @@
     border-radius: var(--border-radius-full);
   }
 }
+
+@media (max-width: 480px) {
+  .search-row {
+    padding: var(--spacing-150);
+    gap: var(--spacing-150);
+  }
+
+  /* With a file: row layout with button bottom-aligned beside the input wrap, not below it */
+  .search-row--with-file {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .search-input-wrap {
+    height: var(--height-1000);
+    gap: 0;
+  }
+
+  .search-attach-btn {
+    width: var(--height-1000);
+    height: var(--height-1000);
+    min-width: var(--height-1000);
+    min-height: var(--height-1000);
+  }
+
+  .search-attach-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-input {
+    min-width: 0;
+    padding: var(--spacing-200) 0;
+    font-family: var(--body-small-family);
+    font-size: var(--body-small-font-size);
+    font-weight: var(--body-small-weight);
+    line-height: var(--body-small-line-height);
+  }
+
+  .search-btn.btn--huge {
+    width: var(--height-1000);
+    height: var(--height-1000);
+    min-width: var(--height-1000);
+    min-height: var(--height-1000);
+    padding-inline: 0;
+    font-size: var(--body-small-font-size);
+  }
+
+  .search-btn.btn--huge svg {
+    width: var(--height-400);
+    height: var(--height-400);
+  }
+
+  .file-chip {
+    max-width: 100%;
+  }
+
+  .file-chip-name {
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+}

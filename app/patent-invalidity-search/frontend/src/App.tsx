@@ -11,6 +11,8 @@ import WorkflowProgress from './components/WorkflowProgress';
 import ReportViewer from './components/ReportViewer';
 import Button from './components/Button';
 import PasswordGate from './components/PasswordGate';
+import { useMatchMedia } from './hooks/useMatchMedia';
+import { useResponsiveMainPaddingTop } from './hooks/useResponsiveMainPaddingTop';
 
 const PHASE = {
   UPLOAD: 'upload',
@@ -290,6 +292,8 @@ export default function App() {
   }, []);
 
   const hasActivityHeader = phase !== PHASE.UPLOAD;
+  const mainPaddingTop = useResponsiveMainPaddingTop(hasActivityHeader);
+  const narrowHeroTitle = useMatchMedia('(max-width: 480px)');
 
   const handleDownloadCurrentPatent = useCallback(() => {
     if (!file) return;
@@ -493,7 +497,7 @@ export default function App() {
 
       <motion.main
         className="app-main"
-        animate={{ paddingTop: hasActivityHeader ? 64 : 184 }}
+        animate={{ paddingTop: mainPaddingTop }}
         transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -507,7 +511,9 @@ export default function App() {
               transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
             >
               <h1 className="app-hero-title">
-                Researches validity of patent claims from prior art
+                {narrowHeroTitle
+                  ? 'Researches patent claim validity using prior art.'
+                  : 'Researches validity of patent claims from prior art'}
               </h1>
               <motion.p
                 className="app-hero-subtitle"
