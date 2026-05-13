@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "npm run dev --prefix app/patent-invalidity-search/frontend",
+    "dev:all": "bash app/patent-invalidity-search/start.sh",
+    "kill:frontend": "sh -c 'kill $(lsof -ti tcp:5173) 2>/dev/null || true'",
+    "kill:backend": "sh -c 'kill $(lsof -ti tcp:8000) 2>/dev/null || true'",
+    "kill:all": "npm run kill:frontend && npm run kill:backend",
     "build": "npm run build --prefix app/patent-invalidity-search/frontend"
   }
 }
