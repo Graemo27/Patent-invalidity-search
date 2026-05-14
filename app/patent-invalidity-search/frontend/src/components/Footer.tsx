@@ -7,8 +7,8 @@ export default function Footer() {
       <div className="footer-inner">
         <span className="footer-copy">&copy;2026, Priorart.app</span>
         <nav className="footer-links">
-          <a href="/">Home</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:graemdesign@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/graem-krietzman/" target="_blank" rel="noreferrer">LinkedIn</a>
         </nav>
       </div>
     </footer>
