@@ -9,6 +9,9 @@ import secrets
 import time
 import uuid
 
+import mimir
+mimir.instrument_anthropic()
+
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse, Response, JSONResponse
@@ -299,6 +302,7 @@ async def run_search(session_id: str, body: SearchRequest):
     session["status"] = "searching"
 
     async def event_stream():
+      with mimir.trace("Patent Invalidity Agent"):
         try:
             import time
             step_start = time.time()
