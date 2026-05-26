@@ -64,7 +64,17 @@ def _parse_json_response(text: str) -> dict:
             text = text[:-3]
     # Claude occasionally emits trailing commas before } or ] which are invalid JSON
     text = re.sub(r",\s*([}\]])", r"\1", text)
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as err:
+        # Most common cause: response hit max_tokens and got truncated mid-JSON.
+        # Surface the size + a window around the failure so it's diagnosable from logs.
+        window = text[max(0, err.pos - 120) : err.pos + 120]
+        raise ValueError(
+            f"Failed to parse LLM JSON response ({len(text)} chars, "
+            f"error at char {err.pos}): {err.msg}. "
+            f"Context: ...{window}..."
+        ) from err
 
 
 def _build_shared_context(
@@ -254,9 +264,12 @@ async def synthesize_report(
             )
 
     async def run_subtask(key: str, label: str, instructions: str) -> dict:
+        # claim_chart is the largest output (claims × limitations × refs) and
+        # was getting truncated at 8192. Sonnet 4.6 supports far more output.
+        max_tokens = 16000 if key == "claim_chart" else 8192
         message = await client.messages.create(
             model="claude-sonnet-4-6",
-            max_tokens=8192,
+            max_tokens=max_tokens,
             messages=[{
                 "role": "user",
                 "content": [

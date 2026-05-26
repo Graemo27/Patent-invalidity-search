@@ -181,6 +181,15 @@ export default function App() {
       setPhase(PHASE.COMPLETE);
     } else if (eventType === 'error') {
       setError(data.message);
+      // Clear any still-running synth subtasks so the spinner stops; the error
+      // banner below the workflow card carries the failure message.
+      setSynthSubtasks(prev => {
+        const next: typeof prev = {};
+        for (const [k, v] of Object.entries(prev)) {
+          if (v.status !== 'running') next[k] = v;
+        }
+        return next;
+      });
     }
   }, []);
 
