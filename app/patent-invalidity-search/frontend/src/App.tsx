@@ -10,7 +10,6 @@ import ClaimSelector from './components/ClaimSelector';
 import WorkflowProgress from './components/WorkflowProgress';
 import ReportViewer from './components/ReportViewer';
 import Button from './components/Button';
-import PasswordGate from './components/PasswordGate';
 import { useMatchMedia } from './hooks/useMatchMedia';
 import { useResponsiveMainPaddingTop } from './hooks/useResponsiveMainPaddingTop';
 
@@ -23,7 +22,6 @@ const PHASE = {
 } as const;
 
 type Phase = (typeof PHASE)[keyof typeof PHASE];
-type AuthStatus = 'checking' | 'locked' | 'unlocked';
 
 interface Claim {
   number: number;
@@ -39,8 +37,6 @@ interface PatentMetadata {
 }
 
 export default function App() {
-  const [authStatus, setAuthStatus] = useState<AuthStatus>('checking');
-  const [csrfToken, setCsrfToken] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>(PHASE.UPLOAD);
   const [file, setFile] = useState<File | null>(null);
   const [context, setContext] = useState('');
@@ -74,46 +70,6 @@ export default function App() {
   const [backendStatus, setBackendStatus] = useState<'checking' | 'waking' | 'ready'>('checking');
   const [sampleLoading, setSampleLoading] = useState<string | null>(null);
   const activeRequestRef = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const checkAccess = async () => {
-      try {
-        const resp = await fetch(`${API_BASE}/api/auth/status`, {
-          cache: 'no-store',
-          credentials: 'include',
-        });
-        if (cancelled) return;
-
-        if (!resp.ok) {
-          setAuthStatus('locked');
-          return;
-        }
-
-        const data = await resp.json();
-        if (data?.authenticated && data?.csrf_token) {
-          setCsrfToken(data.csrf_token);
-          setAuthStatus('unlocked');
-        } else {
-          setAuthStatus('locked');
-        }
-      } catch {
-        if (!cancelled) setAuthStatus('locked');
-      }
-    };
-
-    void checkAccess();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const handleAuthenticated = useCallback((nextCsrfToken: string) => {
-    setCsrfToken(nextCsrfToken);
-    setAuthStatus('unlocked');
-  }, []);
 
   // Wake-up probe: the backend lives on a free-tier host and sleeps when idle.
   // On mount we ping /api/health. If it doesn't respond within 2s we surface a
@@ -322,7 +278,6 @@ export default function App() {
     try {
       const patentNum = metadata?.patent_number || 'patent';
       const resp = await fetch(`${API_BASE}/api/download/${sessionId}/md`, {
-        credentials: 'include',
       });
       if (!resp.ok) throw new Error('Report download failed');
       const blob = await resp.blob();
@@ -350,7 +305,6 @@ export default function App() {
     setError(null);
     try {
       const resp = await fetch(`${API_BASE}/api/sample-patents/${filename}`, {
-        credentials: 'include',
       });
       if (!resp.ok) throw new Error(`Failed to load sample (${resp.status})`);
       const blob = await resp.blob();
@@ -363,7 +317,7 @@ export default function App() {
   }, []);
 
   const handleSearch = useCallback(async () => {
-    if (!file || !csrfToken) return;
+    if (!file) return;
     const controller = new AbortController();
     activeRequestRef.current = controller;
     setLoading(true);
@@ -375,8 +329,6 @@ export default function App() {
       formData.append('file', file);
       const uploadResp = await fetch(`${API_BASE}/api/upload`, {
         method: 'POST',
-        credentials: 'include',
-        headers: { 'X-CSRF-Token': csrfToken },
         body: formData,
         signal: controller.signal,
       });
@@ -390,8 +342,6 @@ export default function App() {
       setCurrentStep('analyzing');
       const analyzeResp = await fetch(`${API_BASE}/api/analyze/${session_id}`, {
         method: 'POST',
-        credentials: 'include',
-        headers: { 'X-CSRF-Token': csrfToken },
         signal: controller.signal,
       });
       if (!analyzeResp.ok) throw new Error('Analysis failed');
@@ -409,11 +359,9 @@ export default function App() {
         activeRequestRef.current = null;
       }
     }
-  }, [csrfToken, file]);
+  }, [file]);
 
   const handleClaimSubmit = useCallback(async (selectedClaims: number[]) => {
-    if (!csrfToken) return;
-
     const controller = new AbortController();
     activeRequestRef.current = controller;
     setPhase(PHASE.SEARCHING);
@@ -423,10 +371,8 @@ export default function App() {
     try {
       const resp = await fetch(`${API_BASE}/api/search/${sessionId}`, {
         method: 'POST',
-        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
         },
         body: JSON.stringify({ selected_claims: selectedClaims, context }),
         signal: controller.signal,
@@ -485,20 +431,7 @@ export default function App() {
         activeRequestRef.current = null;
       }
     }
-  }, [sessionId, context, csrfToken, applyStreamEvent]);
-
-  if (authStatus !== 'unlocked') {
-    return (
-      <div className="app">
-        <Topbar />
-        <PasswordGate
-          checking={authStatus === 'checking'}
-          onAuthenticated={handleAuthenticated}
-        />
-        <Footer />
-      </div>
-    );
-  }
+  }, [sessionId, context, applyStreamEvent]);
 
   return (
     <div className="app">

@@ -12,13 +12,5 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: APP_ACCESS_PASSWORD_HASH
-        sync: false
-      - key: APP_SESSION_SECRET
-        sync: false
       - key: APP_ALLOWED_ORIGINS
         sync: false
-      - key: APP_COOKIE_SAMESITE
-        value: none
-      - key: APP_COOKIE_SECURE
-        value: "true"

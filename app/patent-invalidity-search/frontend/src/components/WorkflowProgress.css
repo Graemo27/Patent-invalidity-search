@@ -138,12 +138,13 @@
   white-space: nowrap;
 }
 
+/* The sweep runs from the label's own colour to the primary text colour: darker in light mode, lighter in dark. */
 .workflow-label--shimmer {
   background: linear-gradient(
     100deg,
     var(--fg-secondary) 0%,
     var(--fg-secondary) 34%,
-    #f7f9f8 50%,
+    var(--fg-primary) 50%,
     var(--fg-secondary) 66%,
     var(--fg-secondary) 100%
   );
@@ -153,17 +154,6 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: shimmer-smooth 3s linear infinite;
-}
-
-[data-theme="dark"] .workflow-label--shimmer {
-  background-image: linear-gradient(
-    100deg,
-    var(--fg-secondary) 0%,
-    var(--fg-secondary) 34%,
-    var(--fg-primary) 50%,
-    var(--fg-secondary) 66%,
-    var(--fg-secondary) 100%
-  );
 }
 
 @keyframes shimmer-smooth {
