@@ -10,7 +10,7 @@
   font-size: var(--body-small-font-size);
   font-weight: var(--body-small-weight);
   line-height: var(--body-small-line-height);
-  color: var(--negative);
+  color: var(--negative-text);
   text-align: center;
 }
 

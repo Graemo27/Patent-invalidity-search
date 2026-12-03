@@ -52,12 +52,16 @@
   --negative-secondary: var(--alpha-error-9);
   --negative-soft: var(--solids-error-light-1);
   --negative-subtle: var(--solids-error-light-2);
+  /* text in the negative colour (messages, labels): step 11, Radix's readable step; step 10 is for fills */
+  --negative-text: var(--solids-error-light-11);
 
   /* intent — warning */
   --warning: var(--solids-warning-light-10);
   --warning-secondary: var(--alpha-warning-9);
   --warning-soft: var(--solids-warning-light-2);
   --warning-subtle: var(--solids-warning-light-3);
+  /* text in the warning colour: step 12: yellow's step 11 is too light to read in light mode */
+  --warning-text: var(--solids-warning-light-12);
 
   /* links */
   --link: var(--solids-brand-light-11);
@@ -153,12 +157,16 @@
   --negative-secondary: var(--alpha-error-9);
   --negative-soft: var(--solids-error-dark-1);
   --negative-subtle: var(--solids-error-dark-2);
+  /* text in the negative colour (messages, labels): step 11, Radix's readable step; step 10 is for fills */
+  --negative-text: var(--solids-error-dark-11);
 
   /* intent — warning */
   --warning: var(--solids-warning-dark-10);
   --warning-secondary: var(--alpha-warning-9);
   --warning-soft: var(--solids-warning-dark-2);
   --warning-subtle: var(--solids-warning-dark-3);
+  /* text in the warning colour: step 11, Radix's readable step */
+  --warning-text: var(--solids-warning-dark-11);
 
   /* links */
   --link: var(--solids-brand-dark-11);

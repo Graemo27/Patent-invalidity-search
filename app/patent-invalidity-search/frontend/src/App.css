@@ -135,7 +135,7 @@
   width: 100%;
   font-family: var(--body-small-family);
   font-size: var(--body-small-font-size);
-  color: var(--warning);
+  color: var(--warning-text);
 }
 
 .app-warming-spinner {
@@ -174,7 +174,7 @@
   width: 100%;
   font-family: var(--body-small-family);
   font-size: var(--body-small-font-size);
-  color: var(--negative);
+  color: var(--negative-text);
 }
 
 @media (max-width: 640px) {

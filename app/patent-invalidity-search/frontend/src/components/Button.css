@@ -110,7 +110,7 @@
 
 .btn--critical-outline {
   background: transparent;
-  color: var(--negative);
+  color: var(--negative-text);
   border-color: var(--border-soft);
 }
 .btn--critical-outline:hover:not(:disabled) {
