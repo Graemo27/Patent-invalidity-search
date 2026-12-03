@@ -36,6 +36,15 @@ interface PatentMetadata {
   abstract?: string;
 }
 
+/** The server's own message when it refuses for the hourly limit (429); otherwise the given fallback. */
+async function failure(resp: Response, fallback: string): Promise<Error> {
+  if (resp.status === 429) {
+    const detail = await resp.json().then((d) => d?.detail, () => null);
+    if (typeof detail === 'string') return new Error(detail);
+  }
+  return new Error(fallback);
+}
+
 export default function App() {
   const [phase, setPhase] = useState<Phase>(PHASE.UPLOAD);
   const [file, setFile] = useState<File | null>(null);
@@ -332,7 +341,7 @@ export default function App() {
         body: formData,
         signal: controller.signal,
       });
-      if (!uploadResp.ok) throw new Error('Upload failed');
+      if (!uploadResp.ok) throw await failure(uploadResp, 'Upload failed');
       const { session_id } = await uploadResp.json();
       setSessionId(session_id);
       setBackendStatus('ready');
@@ -378,7 +387,7 @@ export default function App() {
         signal: controller.signal,
       });
 
-      if (!resp.ok) throw new Error('Search request failed');
+      if (!resp.ok) throw await failure(resp, 'Search request failed');
 
       // Read SSE stream
       const reader = resp.body!.getReader();

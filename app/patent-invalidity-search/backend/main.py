@@ -8,7 +8,7 @@ import uuid
 import mimir
 mimir.instrument_anthropic()
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -38,6 +38,45 @@ app.add_middleware(
 # In-memory store for active sessions
 sessions: dict[str, dict] = {}
 
+# Per-visitor limits. The app is open to anyone, and a search spends API credits, so each visitor (by IP address)
+# gets a few an hour. Kept in memory: a restart clears the counts, which is fine for a demo.
+RATE_WINDOW_SECONDS = 60 * 60
+RATE_LIMITS = {"search": 5, "upload": 20}
+_recent: dict[tuple[str, str], list[float]] = {}
+
+
+def _visitor(request: Request) -> str:
+    # Render sits behind Cloudflare, which sets the caller's address in headers a caller can't forge; X-Forwarded-For
+    # (whose first entry a caller can) is the fallback.
+    for header in ("cf-connecting-ip", "true-client-ip"):
+        if request.headers.get(header):
+            return request.headers[header].strip()
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _rate_limit(request: Request, action: str) -> None:
+    """Count one `action` for this visitor, or refuse with 429 if they are over the hour's limit."""
+    now = time.time()
+    key = (action, _visitor(request))
+    recent = [t for t in _recent.get(key, []) if now - t < RATE_WINDOW_SECONDS]
+    if len(recent) >= RATE_LIMITS[action]:
+        _recent[key] = recent
+        minutes = max(1, round((RATE_WINDOW_SECONDS - (now - recent[0])) / 60))
+        raise HTTPException(
+            429,
+            f"You've reached the limit of {RATE_LIMITS[action]} per hour for this demo. Try again in about {minutes} min.",
+            headers={"Retry-After": str(minutes * 60)},
+        )
+    recent.append(now)
+    _recent[key] = recent
+    # Don't let the table grow without bound: drop visitors with nothing recent.
+    if len(_recent) > 5000:
+        for k in [k for k, v in _recent.items() if not v or now - v[-1] >= RATE_WINDOW_SECONDS]:
+            del _recent[k]
+
 
 @app.get("/api/health")
 async def health():
@@ -49,9 +88,10 @@ from pydantic import BaseModel
 
 
 @app.post("/api/upload")
-async def upload_patent(file: UploadFile = File(...)):
+async def upload_patent(request: Request, file: UploadFile = File(...)):
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Only PDF files are accepted")
+    _rate_limit(request, "upload")
 
     session_id = str(uuid.uuid4())
     file_path = os.path.join(UPLOAD_DIR, f"{session_id}.pdf")
@@ -94,7 +134,7 @@ class SearchRequest(BaseModel):
 
 
 @app.post("/api/search/{session_id}")
-async def run_search(session_id: str, body: SearchRequest):
+async def run_search(request: Request, session_id: str, body: SearchRequest):
     """Start search - returns SSE stream of progress updates."""
     selected_claims = body.selected_claims
     context = body.context
@@ -108,6 +148,7 @@ async def run_search(session_id: str, body: SearchRequest):
 
     if not chosen_claims:
         raise HTTPException(400, "No valid claims selected")
+    _rate_limit(request, "search")
 
     session["selected_claims"] = chosen_claims
     session["status"] = "searching"
