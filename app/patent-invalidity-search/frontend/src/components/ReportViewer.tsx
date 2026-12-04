@@ -224,9 +224,7 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
   const patentNum = metadata?.patent_number || 'patent';
 
   const downloadFile = async (format: 'csv' | 'md') => {
-    const resp = await fetch(`${API_BASE}/api/download/${sessionId}/${format}`, {
-      credentials: 'include',
-    });
+    const resp = await fetch(`${API_BASE}/api/download/${sessionId}/${format}`);
     const blob = await resp.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -240,9 +238,7 @@ export default function ReportViewer({ report, metadata, sessionId, loading }: R
   };
 
   const downloadReferencePdf = async (refId: string) => {
-    const resp = await fetch(`${API_BASE}/api/reference-pdf/${sessionId}/${refId}`, {
-      credentials: 'include',
-    });
+    const resp = await fetch(`${API_BASE}/api/reference-pdf/${sessionId}/${refId}`);
     if (!resp.ok) {
       console.error(`Failed to download PDF for ${refId}: ${resp.status}`);
       return;
